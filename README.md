@@ -1,0 +1,64 @@
+<p align="center"><img src="icon.png" width="96" alt="Verus"></p>
+
+# Verus
+
+A bit-perfect music player and library for macOS and Windows. Verus plays SACD rips, DSD and
+FLAC exactly as they were mastered, straight into your DAC, and tells you the moment anything
+in the chain would change a sample.
+
+Version 1.0 is free for personal use.
+
+## Download
+
+Installers are on the [Releases](../../releases) page.
+
+| System | File | Needs |
+|---|---|---|
+| macOS | `Verus_<version>_aarch64.dmg` | macOS 11 or later, Apple Silicon |
+| Windows | `Verus_<version>_x64-setup.exe` | Windows 10 or 11, 64-bit |
+
+## What it does
+
+- **Nothing touches a sample the device can take.** A rate your DAC supports goes out exactly
+  as decoded: CoreAudio hog and integer mode on the Mac, exclusive WASAPI on Windows.
+- **Every conversion is visible.** DSD to PCM, a resample, a software volume: each is a stage
+  in the signal path, and it turns the bit-perfect lamp off with a reason.
+- **DSD goes out native.** DSD64 and DSD128 travel as DoP to any DAC that takes it.
+- **The formats collectors have.** SACD ISO (stereo and multichannel, DST), DSF, DFF, Nero
+  images, cue sheets, FLAC, ALAC, WAV, AIFF, and MP3, AAC, Opus and Vorbis for comparison.
+- **A library for a real collection.** Artwork, corrections that survive rescans, merging of
+  box sets, removable and network drives, lyrics, and an audio scan that measures each file's
+  real bit depth and bandwidth.
+- **Any browser on your network is a remote**, or a player of its own.
+
+The [brochure](Verus-brochure.pdf) has the pictures.
+
+## Installing
+
+The installers are not yet signed, so both systems ask before they run them.
+
+**macOS.** Open the DMG and drag Verus to Applications. The first time, right-click Verus and
+choose Open; if macOS still refuses, go to System Settings, Privacy and Security, and choose
+Open Anyway.
+
+**Windows.** Run the installer. If SmartScreen shows "Windows protected your PC", choose More
+info, then Run anyway.
+
+## Privacy
+
+No account and no telemetry. The only requests Verus makes beyond your own network are
+lyrics lookups for tracks that carry none (LRCLIB; a switch in Settings turns them off) and
+the cover searches you ask for (MusicBrainz and the Cover Art Archive).
+
+## Feedback
+
+Problems and requests are welcome under [Issues](../../issues), or by mail to
+michael@vigildq.com. Reports from unusual DACs and difficult rips are especially useful:
+please say which system, which DAC and which kind of file.
+
+## Licence
+
+Verus is developed by Michael Browne. Copyright © 2026 Michael Browne. All rights reserved.
+The applications are provided under the terms in [EULA.txt](EULA.txt); the libraries they
+use are credited in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). The source code is
+not part of this repository.

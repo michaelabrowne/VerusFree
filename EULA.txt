@@ -1,0 +1,53 @@
+Verus end-user licence (version 1.0)
+
+This is a draft for review. It is not legal advice; have it checked before the
+first public release.
+
+1. Parties. This licence is between you and Michael Browne ("the developer"),
+   the copyright holder of Verus.
+
+2. What you may do. For this version the developer grants you a
+   personal, non-exclusive, non-transferable licence, free of charge, to
+   install and use the Verus applications on devices you own or control, for
+   your own use. Later versions may be offered on other terms; this licence
+   covers only the version it came with.
+
+3. What you may not do. You may not copy the applications for others,
+   distribute them, offer them for download, rent, lend or sell them, modify
+   them, or reverse engineer, decompile or disassemble them except where the
+   law expressly allows it despite this clause (in the EU, for example, to
+   achieve interoperability under Directive 2009/24/EC).
+
+4. Your music. Verus plays files you already have. It does not copy, upload or
+   share them, and it makes no claim on them. You are responsible for having
+   the right to play and store the recordings in your library.
+
+5. Online services. The applications make two kinds of request outside your
+   own network, and no others. Lyrics: to lrclib.net, only when "Look lyrics
+   up online" is on in Settings, sending a track's title, artist, album and
+   length. Covers: to musicbrainz.org and coverartarchive.org, only when you
+   ask Verus to find a cover for an album, sending that album's title and
+   artist. The applications send no telemetry.
+
+6. Updates and feedback. The developer may release updates but is under no
+   obligation to. Feedback and suggestions you send may be used freely to
+   improve Verus.
+
+7. No warranty. The applications are provided "as is", without warranties of any
+   kind, to the extent the law allows. Bit-perfect playback depends on your
+   device, drivers and settings; the signal path in the application reports
+   what it can see, not what hardware does beyond it.
+
+8. Liability. To the extent the law allows, the developer is not liable for
+   indirect or consequential loss arising from use of the applications. Nothing in
+   this licence limits liability that cannot be limited by law, or the rights
+   you have as a consumer under the law of your country of residence.
+
+9. Term. This licence lasts until you stop using the applications or breach
+   it; on breach it ends at once and you must delete your copies.
+
+10. Law. This licence is governed by the law of the developer's country of
+    establishment in the European Union, without prejudice to mandatory
+    consumer protection where you live.
+
+Copyright (c) 2026 Michael Browne. All rights reserved.
