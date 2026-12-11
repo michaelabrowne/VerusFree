@@ -31,7 +31,7 @@ Installers are on the [Releases](../../releases) page.
   real bit depth and bandwidth.
 - **Any browser on your network is a remote**, or a player of its own.
 
-The [brochure](Verus-brochure.pdf) has the pictures.
+The [brochure](Verus-brochure.pdf) has the pictures, and the [user guide](Verus-user-guide.pdf) explains everything in detail.
 
 ## Installing
 
