@@ -35,14 +35,12 @@ The [brochure](Verus-brochure.pdf) has the pictures, and the [user guide](Verus-
 
 ## Installing
 
-The installers are not yet signed, so both systems ask before they run them.
+**macOS.** Open the DMG and drag Verus to Applications. The app is signed with an Apple
+Developer ID and notarised by Apple, so it opens like any other download: macOS asks once
+whether to open an app from the internet.
 
-**macOS.** Open the DMG and drag Verus to Applications. The first time, right-click Verus and
-choose Open; if macOS still refuses, go to System Settings, Privacy and Security, and choose
-Open Anyway.
-
-**Windows.** Run the installer. If SmartScreen shows "Windows protected your PC", choose More
-info, then Run anyway.
+**Windows.** Run the installer. It is not yet signed, so SmartScreen shows "Windows protected
+your PC": choose More info, then Run anyway.
 
 ## Privacy
 
