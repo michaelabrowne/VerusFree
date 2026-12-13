@@ -25,7 +25,7 @@ Installers are on the [Releases](../../releases) page.
   in the signal path, and it turns the bit-perfect lamp off with a reason.
 - **DSD goes out native.** DSD64 and DSD128 travel as DoP to any DAC that takes it.
 - **The formats collectors have.** SACD ISO (stereo and multichannel, DST), DSF, DFF, Nero
-  images, cue sheets, FLAC, ALAC, WAV, AIFF, and MP3, AAC, Opus and Vorbis for comparison.
+  images, cue sheets, FLAC, ALAC, WAV, AIFF, and MP3, AAC and Vorbis for comparison.
 - **A library for a real collection.** Artwork, corrections that survive rescans, merging of
   box sets, removable and network drives, lyrics, and an audio scan that measures each file's
   real bit depth and bandwidth.
