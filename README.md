@@ -29,8 +29,9 @@ Installers are on the [Releases](../../releases) page.
 - **The formats collectors have.** SACD ISO (stereo and multichannel, DST), DSF, DFF, Nero
   images, cue sheets, FLAC, ALAC, WAV, AIFF, and MP3, AAC and Vorbis for comparison.
 - **A library for a real collection.** Artwork, corrections that survive rescans, merging of
-  box sets, removable and network drives, lyrics, and an audio scan that measures each file's
-  real bit depth and bandwidth.
+  box sets, removable and network drives, folders watched for changes, one search across
+  everything, lyrics, and an audio scan that measures each file's real bit depth and bandwidth.
+- **In English, German, Spanish and French.**
 - **Any browser on your network is a remote**, or a player of its own.
 
 The [brochure](Verus-brochure.pdf) has the pictures, and the [user guide](Verus-user-guide.pdf) explains everything in detail.

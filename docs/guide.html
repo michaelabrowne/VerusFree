@@ -68,7 +68,7 @@
     h2 { break-after: avoid; } h3, dt { break-after: avoid; } dd, li, tr { break-inside: avoid; }
     footer { padding: 0; }
   }
-  @page { size: A4; margin: 18mm 18mm 20mm; }
+  @page { size: A4; margin: 18mm; }
 </style>
 </head>
 <body>
@@ -96,7 +96,7 @@
     </a>
   <h1>User guide</h1>
   <p class="lede">How to install Verus, add your music, play it bit for bit and put the library right.</p>
-  <p class="version">For version 1.0 on macOS and Windows</p>
+  <p class="version">For version 1.0.4 on macOS and Windows</p>
 </header>
 <div class="wrap">
   <nav aria-label="Contents"><ol><li><a href="#start">Getting started</a></li><li><a href="#browse">Finding music</a></li><li><a href="#play">Playing</a></li><li><a href="#lamp">The bit-perfect lamp</a></li><li><a href="#fix">Putting the library right</a></li><li><a href="#lists">Playlists</a></li><li><a href="#remote">Phones, browsers and other rooms</a></li><li><a href="#platform">What to expect on each platform</a></li><li><a href="#data">Your data and privacy</a></li><li><a href="#trouble">When something is not right</a></li></ol></nav>
@@ -107,14 +107,16 @@
 <dt>Mac</dt><dd>Open the disk image and drag Verus onto Applications. The app is signed and notarised by Apple, so it opens like any other download: macOS asks once whether to open an app from the internet.</dd>
 <dt>Windows</dt><dd>Run the setup program. It installs for everyone into <span class="m">C:\Program Files\Verus</span> and asks for administrator rights. Version 1.0 is not signed, so SmartScreen shows "Windows protected your PC": choose More info, then Run anyway.</dd>
 </dl>
+<h3>Language</h3>
+<p>Verus follows the language of your system: English, German, Spanish or French. The flag on the top bar changes it. The wording of the signal path stays English.</p>
 <h3>Adding your music</h3>
 <ol>
-<li>Open <b>Settings</b> and find the Library section.</li>
-<li>Press <b>Choose a folder</b> (or type the path) and then <b>Add and scan</b>.</li>
+<li>Open <b>Music folders</b> at the foot of the sidebar.</li>
+<li>Press <b>Choose a folder</b> (or type the path) and then <b>Add and scan</b>. The folder button on the top bar opens the same chooser from any page.</li>
 <li>Verus reads the tags, the SACD tables of contents and the cover art. The banner at the top shows progress, and albums appear as they are read.</li>
 </ol>
 <h3>Music on a NAS or another computer</h3>
-<p>Verus plays from a shared folder once your computer is connected to it. In Settings, under Library, <b>Network storage</b> lists what Verus has found on your network and what is already connected.</p>
+<p>Verus plays from a shared folder once your computer is connected to it. On the Music folders page, <b>Network storage</b> lists what Verus has found on your network and what is already connected.</p>
 <ol>
 <li>Press <b>Connect</b> beside a NAS in the list, or type its name or address (<span class="m">nas</span>, <span class="m">nas/music</span>) and press Connect.</li>
 <li>The system's own window opens on the computer running Verus. Sign in and choose the share. The system keeps the password; Verus never sees it.</li>
@@ -122,30 +124,32 @@
 </ol>
 <p>After that Verus connects the share again by itself when it starts. If the NAS is off, its albums step aside and return when it is back; a <b>Reconnect</b> button appears beside the folder. Expect the first scan to take longer than from a disk inside the computer, more so over Wi-Fi.</p>
 <p>You can add as many folders as you like. <b>Scan for changes</b> reads only files that are new or changed. <b>Rescan everything</b> reads every file again and looks for artwork again.</p>
+<p>Press <b>Watch</b> beside a folder and Verus looks at it every half minute and adds what has changed by itself, including what changed while Verus was closed. A file rewritten in place without its folder changing is not noticed; Scan for changes picks that up.</p>
 <p class="note">Verus never moves, renames or deletes your music files. It only changes a file when you switch on tag writing (see <a href="#fix">Putting the library right</a>).</p>
 </section><section id="browse"><h2>Finding music</h2>
-<p>The sidebar has <b>Albums</b>, <b>Artists</b>, <b>Tracks</b>, <b>Search</b> and <b>Playlists</b>. On a phone the same choices sit along the bottom.</p>
+<p>The sidebar is in sections: <b>Library</b> (Albums, Artists, Tracks and Overview), <b>Listening</b> (Now playing and Queue), your <b>Playlists</b>, and at the foot Music folders and Settings. Search is the field on the bar along the top. On a phone the main choices sit along the bottom.</p>
 <dl>
 <dt>Albums</dt><dd>Sort by title (the order Verus starts with), by artist, by year or by recently added; your choice is remembered. The heading and filters stay in view while you scroll, and coming back from an album returns you to the same place. The <b>Show</b> filter narrows the grid to SACD and DSD, hi-res, CD quality or lossy.</dd>
 <dt>Marks on covers</dt><dd>An amber <b>Hi-Res</b> mark means PCM above 16 bit or above 48 kHz. A steel <b>SACD</b> or <b>DSD</b> mark means a DSD source.</dd>
 <dt>A to Z</dt><dd>Long lists carry a strip of letters down the side. Click a letter, or drag along the strip, to jump there. A dimmed letter has nothing under it and takes you to the next one that has. On Albums the strip appears when you sort by artist or title.</dd>
 <dt>Tracks</dt><dd>Every track in the library, one letter at a time.</dd>
 <dt>Filter</dt><dd>Albums, Artists, Tracks and Playlists each have a small <b>Filter</b> field at the top right. Type a few letters and the list narrows as you type; Escape or the cross clears it. Each filter looks at one thing: album names on Albums, artist names on Artists, track titles on Tracks, playlist names on Playlists. On Tracks it looks through every title, whatever its letter, and shows up to 300 matches. To look for a word anywhere at once, use Search.</dd>
-<dt>Search</dt><dd>Finds albums, artists and tracks as you type.</dd>
+<dt>Search</dt><dd>The field on the top bar finds albums, artists and tracks together as you type. <span class="m">Cmd K</span> on a Mac or <span class="m">Ctrl K</span> on Windows goes straight to it; Escape clears it.</dd>
+<dt>Overview</dt><dd>The library in figures: albums, artists and tracks, playing time, size on disk and how the albums divide by quality, with the albums added most recently underneath.</dd>
 </dl>
 </section><section id="play"><h2>Playing</h2>
-<p>Open an album and press <b>Play</b>, or press <b>Add to queue</b> to put it after what is already lined up. Any single track can be played or queued from its row.</p>
+<p>Open an album and press <b>Play</b>, or press <b>Add to queue</b> to put it after what is already lined up. Any single track can be played or queued from its row. A cover or a track's row under the pointer carries a small queue button too, and so does a playlist's page.</p>
 <p>On an album's page the heading stays where it is and the tracks scroll beneath it. As the music moves on, the list scrolls just far enough to keep the playing track in view.</p>
 <p>The bar along the bottom shows what is playing: the cover, title and artist, and a line with the file's format and the time. Click the cover or the title to go to where the music is playing from: its album and track list, or the playlist if you started it from one, with the playing track brought into view. In the middle are previous, play or pause, next and stop. On the right is the signal chain as a row of small labels, each with a lit dot (green for a link that leaves the samples alone, amber for one that changes them), then the bit-perfect lamp; below them the volume. When several things change the samples they are counted in one label ("3 changes"), and in a narrow window only that label is shown. The bar opens three panels:</p>
 <dl>
-<dt>Queue</dt><dd>What plays next. Remove items one by one or clear the lot.</dd>
+<dt>Queue</dt><dd>What plays next. Open it from <b>Queue</b> in the sidebar, which also shows how many tracks are lined up, or from the player bar. Remove items one by one or clear the lot.</dd>
 <dt>Lyrics</dt><dd>Words from the file's tags, or from an <span class="m">.lrc</span> or <span class="m">.txt</span> file beside it. Timed lyrics follow the music. With <b>Look lyrics up online</b> on in Settings, Verus also asks LRCLIB.</dd>
 <dt>Signal path</dt><dd>Press the chain or the lamp. Every stage between the file and the device, in full, in the column on the right; with the queue or the lyrics open it sits beneath them. See <a href="#lamp">The bit-perfect lamp</a>.</dd>
 </dl>
 <p>Playback is gapless: tracks that run into each other on the record run into each other here, from files, cue sheets and disc images alike.</p>
 <h3>Repeat and random order</h3>
 <h3>The now-playing screen</h3>
-<p>The button on the player bar that looks like a stack of cards opens a screen given over to what is playing. A row along its top chooses how to look at it, and Verus remembers the choice:</p>
+<p><b>Now playing</b> in the sidebar, or the button on the player bar that looks like a stack of cards, opens a screen given over to what is playing. A row along its top chooses how to look at it, and Verus remembers the choice:</p>
 <dl>
 <dt>Artwork</dt><dd>The cover as large as the window allows, with the title, artist and format beneath.</dd>
 <dt>Artwork and tracks</dt><dd>The cover beside the queue, the playing track marked. Click a track to play it.</dd>
@@ -226,10 +230,10 @@
 <p>The Verus on your Mac or PC serves its own interface, so anything on the same network can control it.</p>
 <dl>
 <dt>A browser</dt><dd>In Settings, under Other devices, switch on listening on every network interface and restart Verus. Settings then shows the address to open on a laptop, tablet or phone. Your computer's firewall may ask whether to allow incoming connections.</dd>
-<dt>Play on</dt><dd>The button on the player bar that names where the music is playing. It lists the computer running Verus (the DAC), the network players Verus has found and, in a browser, <b>This device</b>, which plays through the browser or phone in your hand.</dd>
+<dt>Where it plays</dt><dd>The button on the top bar that names the output in use. It lists the outputs of the computer running Verus (choose your DAC here), the network players Verus has found and, in a browser, <b>This device</b>, which plays through the browser or phone in your hand.</dd>
 </dl>
 <h3>Streamers and network DACs</h3>
-<p>Verus can send the music to a player on your network that speaks UPnP or DLNA, which most streamers and network DACs do. Press <b>Play on</b> in the player bar; Verus looks for players for about three seconds and lists them. Choose one and the queue moves across to it, stopped, ready for you to press play. Choose the computer again to come back.</p>
+<p>Verus can send the music to a player on your network that speaks UPnP or DLNA, which most streamers and network DACs do. Open the output list on the top bar; Verus looks for players for about three seconds and lists them. Choose one and the queue moves across to it, stopped, ready for you to press play. Choose the computer again to come back.</p>
 <p>The player fetches each track from your computer, so Verus has to be listening on every network interface (Settings, Other devices) and the two must be on the same network. FLAC, WAV, AIFF, ALAC, MP3 and AAC files are sent exactly as they are; other formats are sent as the same samples in a WAV; DSD is converted to PCM first. Tracks join without a gap on players that support being told the next track in advance. The volume control sets the player's own volume.</p>
 <p class="note">The lamp is never lit for a network player. Verus can vouch for what it sends, and the signal path says <b>Sent untouched</b> when the player is given the file's own samples, but what the player does with them afterwards is out of its sight. This has been tested against a software player; reports from real streamers are welcome.</p>
 <p class="note">Playing on This device goes through the browser's or the phone's own audio system and is not bit-perfect. The lamp tells the truth about it.</p>
