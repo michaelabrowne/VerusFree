@@ -16,7 +16,7 @@ Installers are on the [Releases](../../releases) page.
 
 | System | File | Needs |
 |---|---|---|
-| macOS | `Verus_<version>_aarch64.dmg` | macOS 11 or later, Apple Silicon |
+| macOS | `Verus_<version>_aarch64.pkg` (installer) or `.dmg` (disk image) | macOS 11 or later, Apple Silicon |
 | Windows | `Verus_<version>_x64-setup.exe` | Windows 10 or 11, 64-bit |
 
 ## What it does
@@ -38,9 +38,10 @@ The [brochure](Verus-brochure.pdf) has the pictures, and the [user guide](Verus-
 
 ## Installing
 
-**macOS.** Open the DMG and drag Verus to Applications. The app is signed with an Apple
-Developer ID and notarised by Apple, so it opens like any other download: macOS asks once
-whether to open an app from the internet.
+**macOS.** Open the installer (`.pkg`) and follow the steps: it closes a running Verus,
+replaces an earlier version and leaves your library as it is. Or open the disk image (`.dmg`)
+and drag Verus to Applications. Both are signed with an Apple Developer ID and notarised by
+Apple, so they open like any other download.
 
 **Windows.** Run the installer. It is not yet signed, so SmartScreen shows "Windows protected
 your PC": choose More info, then Run anyway.

@@ -332,9 +332,9 @@
       <div class="downloads">
         <div class="dl">
           <div class="name">macOS<small>Apple Silicon, macOS 11 or later</small></div>
-          <p>A disk image with the app, signed and notarised by Apple.</p>
+          <p>An installer that replaces an earlier version by itself, signed and notarised by Apple.</p>
           <div class="get">
-            <a class="btn primary" href="https://github.com/michaelabrowne/VerusFree/releases/latest" data-asset=".dmg">Download for Mac</a>
+            <a class="btn primary" href="https://github.com/michaelabrowne/VerusFree/releases/latest" data-asset=".pkg .dmg">Download for Mac</a>
             <span class="ver">Latest release</span>
           </div>
         </div>
@@ -381,10 +381,15 @@
         if (!release || !Array.isArray(release.assets)) return;
         var version = String(release.tag_name || "").replace(/^v/, "");
         Array.prototype.forEach.call(buttons, function (button) {
-          var ending = button.getAttribute("data-asset");
-          var file = release.assets.filter(function (a) {
-            return typeof a.name === "string" && a.name.slice(-ending.length) === ending;
-          })[0];
+          // the endings a button will take, the one it would rather have first
+          var endings = button.getAttribute("data-asset").split(" ");
+          var file;
+          for (var i = 0; i < endings.length && !file; i++) {
+            var ending = endings[i];
+            file = release.assets.filter(function (a) {
+              return typeof a.name === "string" && a.name.slice(-ending.length) === ending;
+            })[0];
+          }
           if (!file || String(file.browser_download_url).indexOf(files) !== 0) return;
           button.href = file.browser_download_url;
           var note = button.parentNode.querySelector(".ver");
