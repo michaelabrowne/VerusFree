@@ -8,6 +8,8 @@ in the chain would change a sample.
 
 Version 1.0 is free for personal use.
 
+Website: https://michaelabrowne.github.io/VerusFree/
+
 ## Download
 
 Installers are on the [Releases](../../releases) page.

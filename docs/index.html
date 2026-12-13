@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verus, a bit-perfect music player and library for Mac and Windows</title>
+<meta name="description" content="Verus is a bit-perfect music player and library for Mac and Windows: SACD ISO, DSD, FLAC and the rest, straight to your DAC. Version 1.0 is free for personal use.">
+<meta name="author" content="Michael Browne">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Verus">
+<meta property="og:description" content="A bit-perfect music player and library for Mac and Windows. Version 1.0 is free for personal use.">
+<meta property="og:url" content="https://michaelabrowne.github.io/VerusFree/">
+<meta property="og:image" content="https://michaelabrowne.github.io/VerusFree/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  /* Layout: one left-aligned column, 1120px at most. The hero is the product's own display
+     panel (artwork, signal path, the bit-perfect lamp, live LED meters) on dark glass; the
+     sections below are quiet type with mono readouts for the figures audiophiles care about. */
+  :root {
+    color-scheme: dark;
+    --ink-0: #111114;
+    --ink-1: #17171b;
+    --ink-2: #1f1f25;
+    --ink-3: #2a2a32;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-2: rgba(255, 255, 255, 0.14);
+    --text: #ececf1;
+    --text-2: #a9a9b4;
+    --text-3: #70707b;
+    --amber: #e0a848;
+    --amber-dim: #6b5226;
+    --steel: #8fb7c9;
+    --led-g: #35f26b;
+    --led-a: #ffb400;
+    --led-r: #ff2a2a;
+    --display: "Sora", "Avenir Next", system-ui, sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ink-0);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+  h2 { font-size: clamp(26px, 3.2vw, 36px); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+  h3 { font-size: 17px; font-weight: 600; line-height: 1.3; }
+  p { margin: 0; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .readout { font-family: var(--mono); font-size: 12px; color: var(--text-3); letter-spacing: 0.02em; }
+
+  /* header */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 22px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: 0.01em; }
+  .brand svg { width: 34px; height: 34px; display: block; }
+  nav { display: flex; gap: 26px; font-size: 14px; color: var(--text-2); }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--text); }
+  @media (max-width: 640px) { nav { display: none; } }
+
+  /* hero */
+  .hero { padding-block: 44px 28px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 24px; } }
+  .hero h1 { font-size: clamp(38px, 5.4vw, 64px); font-weight: 600; line-height: 1.02; letter-spacing: -0.025em; }
+  .hero h1 span { color: var(--amber); }
+  .lede { margin-top: 22px; font-size: 18px; color: var(--text-2); max-width: 44ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 8px; text-decoration: none;
+    font-weight: 500; font-size: 15px; border: 1px solid var(--line-2); color: var(--text); background: var(--ink-1);
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .btn:hover { background: var(--ink-2); border-color: rgba(255,255,255,.22); }
+  .btn.primary { background: var(--amber); border-color: var(--amber); color: #1a1408; }
+  .btn.primary:hover { background: #ebb75e; border-color: #ebb75e; }
+  .platforms { margin-top: 18px; font-size: 13px; color: var(--text-3); }
+
+  /* the display panel */
+  .panel {
+    background: linear-gradient(180deg, #1b1b21 0%, #15151a 100%);
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 30px 80px -40px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.04);
+    min-width: 0;
+  }
+  .now { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px; align-items: center; }
+  .cover { width: 96px; height: 96px; border-radius: 8px; overflow: hidden; background: var(--ink-3); box-shadow: 0 10px 30px -14px rgba(0,0,0,.9); }
+  .cover canvas { display: block; width: 100%; height: 100%; }
+  .title { font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1.25; }
+  .artist { color: var(--text-2); font-size: 14px; margin-top: 3px; }
+  .format { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-2); }
+  .format b { color: var(--text); font-weight: 500; }
+  .path { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .stage { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; background: var(--ink-2); border: 1px solid var(--line); font-size: 12px; color: var(--text-2); white-space: nowrap; }
+  .stage i { width: 6px; height: 6px; border-radius: 50%; background: var(--led-g); box-shadow: 0 0 6px var(--led-g); }
+  .arrow { color: var(--text-3); font-size: 12px; }
+  .lamp { margin-left: auto; display: inline-flex; align-items: center; gap: 9px; font-size: 13px; color: var(--text); }
+  .lamp i { width: 11px; height: 11px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px 2px rgba(224,168,72,.65), 0 0 24px 6px rgba(224,168,72,.25); }
+  @media (max-width: 520px) { .lamp { margin-left: 0; width: 100%; } }
+  .meters { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: end; }
+  @media (max-width: 520px) { .meters { grid-template-columns: 1fr; } }
+  .meters canvas { display: block; max-width: 100%; }
+  .transport { display: flex; gap: 6px; color: var(--text-2); }
+  .transport span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--ink-2); }
+  .transport span.play { background: var(--text); color: var(--ink-0); }
+  .transport svg { width: 14px; height: 14px; fill: currentColor; }
+  .caption { margin-top: 14px; font-size: 12px; color: var(--text-3); }
+
+  /* sections */
+  section { padding-block: 72px; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { section { padding-block: 52px; } }
+  .section-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: end; margin-bottom: 40px; }
+  @media (max-width: 800px) { .section-head { grid-template-columns: 1fr; gap: 14px; } }
+  .section-head p { color: var(--text-2); max-width: 52ch; }
+  .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
+  @media (max-width: 800px) { .rules { grid-template-columns: 1fr; gap: 28px; } }
+  .rule .readout { display: block; margin-bottom: 12px; }
+  .rule p { margin-top: 10px; color: var(--text-2); font-size: 15px; }
+
+  .formats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  @media (max-width: 800px) { .formats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .formats { grid-template-columns: 1fr; } }
+  .fmt { padding: 22px 22px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+  .fmt .mono { font-size: 15px; color: var(--text); font-weight: 500; }
+  .fmt .spec { font-family: var(--mono); font-size: 12px; color: var(--amber); margin-top: 4px; }
+  .fmt p { margin-top: 10px; font-size: 14px; color: var(--text-2); }
+
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; gap: 40px; } }
+  .two h3 { font-size: 22px; margin-bottom: 14px; }
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; font-size: 15px; color: var(--text-2); }
+  .list li b { color: var(--text); font-weight: 500; }
+  .list li i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; margin-top: 3px; }
+  .list li i::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+
+  .downloads { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .dl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) auto; gap: 20px; align-items: center; padding-block: 20px; border-bottom: 1px solid var(--line); }
+  @media (max-width: 800px) { .dl { grid-template-columns: 1fr; gap: 10px; } }
+  .dl .name { font-family: var(--display); font-weight: 600; font-size: 17px; }
+  .dl .name small { display: block; font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--text-3); margin-top: 4px; }
+  .dl p { color: var(--text-2); font-size: 14px; }
+  .dl .btn { justify-self: start; white-space: nowrap; }
+  .dl .get { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 204px; }
+  .dl .get .btn { align-self: stretch; justify-content: center; }
+  @media (max-width: 800px) { .dl .get .btn { align-self: flex-start; } }
+  .dl .ver { font-family: var(--mono); font-size: 12px; color: var(--text-3); }
+  .fine { margin-top: 22px; font-size: 13px; color: var(--text-3); max-width: 70ch; }
+  .fine a { color: var(--text-2); }
+
+  footer { border-top: 1px solid var(--line); padding-block: 32px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 13px; color: var(--text-3); }
+  footer a { color: var(--text-2); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Verus">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="vg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8fb7c9"/>
+            <stop offset="1" stop-color="#e0a848"/>
+          </linearGradient>
+          <radialGradient id="lg">
+            <stop offset="0" stop-color="#ffd27a"/>
+            <stop offset="0.5" stop-color="#e0a848"/>
+            <stop offset="1" stop-color="#e0a848" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect x="2" y="2" width="60" height="60" rx="15" fill="#1b1b20" stroke="rgba(255,255,255,.1)"/>
+        <circle cx="32" cy="32" r="23" fill="none" stroke="#8fb7c9" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="0.1 4.6" stroke-linecap="round"/>
+        <path d="M19 20 L32 42 L45 20" fill="none" stroke="url(#vg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="32" cy="43" r="9" fill="url(#lg)" opacity=".9"/>
+        <circle cx="32" cy="43" r="3.6" fill="#ffd27a"/>
+      </svg>
+      Verus
+    </a>
+    <nav aria-label="Sections">
+      <a href="#why">Why</a>
+      <a href="#formats">Formats</a>
+      <a href="#library">Library</a>
+      <a href="#download">Download</a>
+      <a href="#feedback">Feedback</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>The music,<br>bit for <span>bit</span>.</h1>
+        <p class="lede">Verus plays your SACD rips, DSD and FLAC exactly as they were mastered, straight into your DAC, and tells you the moment anything in the chain would change a sample.</p>
+        <div class="actions">
+          <a class="btn primary" href="#download">Download for Mac or Windows</a>
+          <a class="btn" href="#why">How it works</a>
+        </div>
+        <p class="platforms">macOS and Windows. Version 1.0 is free for personal use.</p>
+      </div>
+
+      <div class="panel" aria-label="What the Verus player shows while playing">
+        <div class="now">
+          <div class="cover"><canvas id="cover" width="192" height="192" aria-hidden="true"></canvas></div>
+          <div style="min-width:0">
+            <div class="title">Low Tide, Third Take</div>
+            <div class="artist">The Harbour Quartet, Sessions at the Boathouse</div>
+            <div class="format mono"><span><b>FLAC</b> 24 bit</span><span><b>96</b> kHz</span><span><b>2</b> ch</span><span><b>5:42</b></span></div>
+          </div>
+        </div>
+        <div class="path" aria-label="Signal path">
+          <span class="stage"><i></i>Source 24/96</span>
+          <span class="arrow">&rarr;</span>
+          <span class="stage"><i></i>No conversion</span>
+          <span class="arrow">&rarr;</span>
+          <span class="stage"><i></i>DAC 96 kHz, exclusive, integer</span>
+          <span class="lamp"><i></i>Bit-perfect</span>
+        </div>
+        <div class="meters">
+          <canvas id="meters" aria-label="Level meters, left and right, in dB below full scale"></canvas>
+          <div class="transport" aria-hidden="true">
+            <span><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></span>
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></span>
+          </div>
+        </div>
+        <p class="caption">The lamp lights only when a lossless source leaves untouched through an exclusive stream with the device volume at 100%. Otherwise it says what changed, and why.</p>
+      </div>
+    </div>
+
+    <section id="why">
+      <div class="section-head">
+        <h2>Bit-perfect is a rule here, not a setting.</h2>
+        <p>Most players can be configured to leave the audio alone. Verus is built so that it cannot do otherwise without telling you.</p>
+      </div>
+      <div class="rules">
+        <div class="rule">
+          <span class="readout">Rule 1</span>
+          <h3>Nothing touches a sample the device can take</h3>
+          <p>A rate your DAC supports goes out exactly as decoded, through CoreAudio in hog and integer mode on the Mac and exclusive WASAPI on Windows. Resampling happens only when the device cannot run at the music's rate, and then to the closest rate in the same family. Nothing is upsampled for its own sake.</p>
+        </div>
+        <div class="rule">
+          <span class="readout">Rule 2</span>
+          <h3>Every conversion is visible</h3>
+          <p>DSD to PCM, a resample, a software volume, a float source: each one is a stage in the signal path marked as a change, and it turns the lamp off with a reason. The volume moves the device's own control first, so the samples stay whole. A Bluetooth or AirPlay output keeps the lamp off whatever the file, because the link itself compresses the audio.</p>
+        </div>
+        <div class="rule">
+          <span class="readout">Rule 3</span>
+          <h3>DSD goes out native</h3>
+          <p>DSD64 and DSD128 travel as DoP to any DAC that takes it, markers intact and never scaled. When a DAC has no DSD path, Verus converts at a rate the device actually has and says so on the lamp.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="formats">
+      <div class="section-head">
+        <h2>The formats collectors actually have.</h2>
+        <p>Disc images stay as images. Verus reads the table of contents and plays the tracks out of them, so a shelf of ISOs becomes a library without a single conversion on disk.</p>
+      </div>
+      <div class="formats">
+        <div class="fmt"><div class="mono">SACD ISO</div><div class="spec">DSD64, DST compressed</div><p>Stereo and multichannel areas, titles and performers from the disc text, played track by track from the image.</p></div>
+        <div class="fmt"><div class="mono">DSF, DFF</div><div class="spec">DSD64, DSD128</div><p>Single-track DSD files with their tags and artwork, out as DoP or converted at 88.2 or 176.4 kHz by your choice.</p></div>
+        <div class="fmt"><div class="mono">Nero NRG</div><div class="spec">SACD and audio CD images</div><p>An SACD in a Nero wrapper reads like the ISO it carries; an audio CD image plays its tracks with the gaps where the disc had them.</p></div>
+        <div class="fmt"><div class="mono">CUE sheets</div><div class="spec">Single-file rips</div><p>One FLAC or WAV and a cue sheet become the album's tracks, cut without re-decoding, gapless across the joins.</p></div>
+        <div class="fmt"><div class="mono">FLAC, ALAC, WAV, AIFF</div><div class="spec">16 and 24 bit, to 384 kHz</div><p>Lossless PCM goes out bit for bit. Tags, embedded covers and folder art come along.</p></div>
+        <div class="fmt"><div class="mono">MP3, AAC, Vorbis</div><div class="spec">Lossy, for comparison</div><p>Plays, and plays well, with the lamp off: the signal path says the source itself is lossy.</p></div>
+      </div>
+    </section>
+
+    <section id="library">
+      <div class="section-head">
+        <h2>A library that keeps up with a real collection.</h2>
+        <p>Drives come and go, tags are wrong, box sets arrive as six albums. Verus is built for the collection as it is.</p>
+      </div>
+      <div class="two">
+        <div>
+          <h3>In the library</h3>
+          <ul class="list">
+            <li><i></i><span><b>Merging.</b> Drag one cover onto another to join a box set's discs or a split album; the target keeps its title and cover, every track keeps its artist, and the catalogue remembers. A compilation whose tracks name different artists is one album from the start.</span></li>
+            <li><i></i><span><b>Corrections that survive rescans.</b> Fix a title, an artist, a year or a cover on the album and it trickles down to the tracks. An untagged album can take its title, artist, year and track names from its folder and file names, offered when Verus can read them. Writing fixes into the files' tags is a switch, off by default.</span></li>
+            <li><i></i><span><b>Artwork that follows the music.</b> Covers are matched to the files themselves, and for albums that have none Verus finds suggestions online for you to accept or skip.</span></li>
+            <li><i></i><span><b>Find anything fast.</b> Albums, artists, tracks and playlists, each with an A to Z index and a filter that narrows the list as you type, and on Albums a choice of SACD and DSD, hi-res, CD quality or lossy. Hi-res and SACD albums carry a mark on the cover.</span></li>
+            <li><i></i><span><b>Audio scan.</b> Measures what a file really holds: the bits in use and how far up the signal goes. A CD master resold as hi-res is found and marked.</span></li>
+            <li><i></i><span><b>Removable drives.</b> Albums on a disconnected drive disappear from the shelves and come back when it does; nothing is forgotten and nothing is played into a missing file.</span></li>
+            <li><i></i><span><b>Network storage.</b> Verus finds the NAS boxes on your network, hands the sign-in to the system, and takes a shared folder into the library like any other; it reconnects the share when it starts.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>While it plays</h3>
+          <ul class="list">
+            <li><i></i><span><b>A screen for what is playing.</b> The cover large, the lyrics, the meters across the whole screen, the signal path or the album's booklet, in the window or full screen.</span></li>
+            <li><i></i><span><b>Level meters.</b> LED ladders of twenty-eight segments, read from the decoded music itself before any volume control: the lit run is the loudness, a transient kicks it up to the peak, and the peak holds as a single segment. Green to -6 dB, amber to 0, red over.</span></li>
+            <li><i></i><span><b>Gapless, always.</b> Live albums and continuous mixes play through without a seam, from files, cue sheets or disc images alike.</span></li>
+            <li><i></i><span><b>Repeat and random order.</b> Repeat a track or the whole queue, or take the queue in a random order, each track once, and go back to its own order when you have had enough.</span></li>
+            <li><i></i><span><b>Lyrics while playing.</b> From the file's tags, an .lrc beside it, or LRCLIB online, timed to the music when the source has timings. When the words are missing or wrong, search LRCLIB from the track editor, read the versions and choose one.</span></li>
+            <li><i></i><span><b>Volume levelling, if you want it.</b> Albums or tracks at the same loudness, off by default, and the lamp goes out while it is on.</span></li>
+            <li><i></i><span><b>Streamers and network DACs.</b> Send the queue to a UPnP or DLNA player on your network. It is given the file untouched, and the signal path says so.</span></li>
+            <li><i></i><span><b>Any browser.</b> The interface is served from the player itself, so a laptop or a tablet on the same network is a controller too.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="section-head">
+        <h2>Version 1.0, free for personal use</h2>
+        <p>Version 1.0 is free, for personal use on your own devices, with nothing held back. Later versions may be offered on other terms. What this one asks in return is your feedback.</p>
+      </div>
+      <div class="downloads">
+        <div class="dl">
+          <div class="name">macOS<small>Apple Silicon, macOS 11 or later</small></div>
+          <p>A disk image with the app, signed and notarised by Apple.</p>
+          <div class="get">
+            <a class="btn primary" href="https://github.com/michaelabrowne/VerusFree/releases/latest" data-asset=".dmg">Download for Mac</a>
+            <span class="ver">Latest release</span>
+          </div>
+        </div>
+        <div class="dl">
+          <div class="name">Windows<small>Windows 10 and 11, 64 bit</small></div>
+          <p>An installer with exclusive-mode WASAPI output. It is not signed yet, so SmartScreen asks for "More info, Run anyway" the first time.</p>
+          <div class="get">
+            <a class="btn primary" href="https://github.com/michaelabrowne/VerusFree/releases/latest" data-asset="-setup.exe">Download for Windows</a>
+            <span class="ver">Latest release</span>
+          </div>
+        </div>
+      </div>
+      <p class="fine">Version 1.0 of the applications is free to use for personal purposes and may not be redistributed; the full terms are in the licence that comes with each download. Verus reaches outside your own network for two things only, both of which you control: lyrics from lrclib.net while that switch is on, and cover suggestions from MusicBrainz when you ask for them. There is no telemetry.</p>
+      <p class="fine" style="margin-top:10px">Earlier versions, and what changed in each, are on <a href="https://github.com/michaelabrowne/VerusFree/releases">GitHub</a>. The <a href="guide.html">user guide</a> covers installing, adding your music and putting the library right; the <a href="Verus-brochure.pdf">brochure</a> is the two-page version.</p>
+    </section>
+
+    <section id="feedback">
+      <div class="section-head">
+        <h2>Tell me what you hear.</h2>
+        <p>Verus is made by one developer, Michael Browne, for a collection much like yours. Version 1.0 is free because what Verus needs most now is to be used: which DACs behave, which rips do not open, what the meters should show.</p>
+      </div>
+      <p class="fine" style="margin-top:0">Write to <span class="mono" style="color:var(--text)">michael@vigildq.com</span> with the version, your platform and your DAC. Replies come from the developer, not a form.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Verus. Copyright &copy; 2026 Michael Browne. All rights reserved.</span>
+    <span><a href="guide.html">User guide</a> &nbsp;&middot;&nbsp; <a href="Verus-brochure.pdf">Brochure</a> &nbsp;&middot;&nbsp; <a href="#download">Download</a> &nbsp;&middot;&nbsp; <a href="#feedback">Feedback</a></span>
+  </footer>
+</div>
+
+<script>
+  // The download buttons lead to the latest release on GitHub. When GitHub answers, each
+  // button is pointed at its own file there, with the version and size under it, so the page
+  // needs no edit when a release comes out. Without an answer the buttons keep their link
+  // to the release page, which is always the current one.
+  (function () {
+    var buttons = document.querySelectorAll("a[data-asset]");
+    if (!buttons.length || !window.fetch) return;
+    var files = "https://github.com/michaelabrowne/VerusFree/releases/download/";
+    fetch("https://api.github.com/repos/michaelabrowne/VerusFree/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (release) {
+        if (!release || !Array.isArray(release.assets)) return;
+        var version = String(release.tag_name || "").replace(/^v/, "");
+        Array.prototype.forEach.call(buttons, function (button) {
+          var ending = button.getAttribute("data-asset");
+          var file = release.assets.filter(function (a) {
+            return typeof a.name === "string" && a.name.slice(-ending.length) === ending;
+          })[0];
+          if (!file || String(file.browser_download_url).indexOf(files) !== 0) return;
+          button.href = file.browser_download_url;
+          var note = button.parentNode.querySelector(".ver");
+          if (note && version) note.textContent = "Version " + version + ", " + (file.size / 1048576).toFixed(1) + " MB";
+        });
+      })
+      .catch(function () {});
+  })();
+
+  // The artwork tile: a quiet generative cover, so the panel shows a real-looking album
+  // without borrowing anyone's.
+  (function () {
+    var c = document.getElementById("cover"), ctx = c.getContext("2d"), w = c.width, h = c.height;
+    var g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#1f3340"); g.addColorStop(1, "#0d1216");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    for (var i = 0; i < 9; i++) {
+      ctx.beginPath();
+      ctx.arc(w * 0.62, h * 0.58, 14 + i * 13, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.strokeStyle = "rgba(143,183,201," + (0.55 - i * 0.05) + ")";
+      ctx.lineWidth = 2.2; ctx.stroke();
+    }
+    var sun = ctx.createRadialGradient(w * 0.3, h * 0.32, 2, w * 0.3, h * 0.32, 46);
+    sun.addColorStop(0, "rgba(224,168,72,.95)"); sun.addColorStop(1, "rgba(224,168,72,0)");
+    ctx.fillStyle = sun; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "rgba(236,236,241,.85)";
+    ctx.font = "500 11px IBM Plex Mono, monospace";
+    ctx.fillText("LOW TIDE", 14, h - 16);
+  })();
+
+  // The level meters: the same hi-fi ladder Verus draws, fed by a made-up programme rather
+  // than the engine. Twenty-eight segments per channel, dense near the top and sparse below,
+  // green to -6 dB, amber to 0, red over, with a held peak.
+  (function () {
+    var el = document.getElementById("meters");
+    var ctx = el.getContext("2d");
+    var LADDER = [-60, -50, -45, -40, -35, -30, -25, -20, -18, -16, -14, -12, -10, -9, -8, -7, -6, -5, -4, -3, -2.5, -2, -1.5, -1, -0.5, 0, 1, 2], TOP = 3, FLOOR = -60;
+    var LABELS = [[0, "0"], [-3, "-3"], [-6, "-6"], [-10, "-10"], [-20, "-20"], [-60, "-∞"]];
+    var colours = { g: "#35f26b", a: "#ffb400", r: "#ff2a2a", text: "#70707b", line: "rgba(255,255,255,.1)" };
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var ch = [{ rms: -14, peak: -8, hold: -6, holdUntil: 0 }, { rms: -16, peak: -9, hold: -7, holdUntil: 0 }];
+    var bar = 9, gap = 5, letter = 14, labelsH = 14;
+    var t0 = performance.now(), last = t0;
+
+    function programme(now, c) {
+      // a slow phrase with a beat on top; the channels differ a little
+      var t = now / 1000 + c * 0.37;
+      var phrase = -16 + 7 * Math.sin(t * 0.35) + 2.5 * Math.sin(t * 1.1 + c);
+      var beat = Math.max(0, Math.sin(t * 2.2 * Math.PI)) ;
+      beat = Math.pow(beat, 6) * 9;
+      return { rms: phrase + beat * 0.6, peak: phrase + beat + 5 + 1.5 * Math.sin(t * 3.3) };
+    }
+
+    function size() {
+      var width = Math.min(el.parentElement.clientWidth, 420);
+      var dpr = window.devicePixelRatio || 1;
+      var height = labelsH + 2 * bar + gap + 6;
+      el.width = Math.round(width * dpr); el.height = Math.round(height * dpr);
+      el.style.width = width + "px"; el.style.height = height + "px";
+      return { width: width, height: height, dpr: dpr };
+    }
+
+    function draw(now) {
+      var s = size();
+      var dt = Math.min(0.1, (now - last) / 1000); last = now;
+      ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
+      ctx.clearRect(0, 0, s.width, s.height);
+      var n = LADDER.length, start = letter, len = s.width - letter - 6, pitch = len / n, seg = pitch * 0.72;
+      ctx.font = "500 10px IBM Plex Mono, monospace"; ctx.textBaseline = "middle"; ctx.textAlign = "center";
+      LABELS.forEach(function (l) {
+        var x = Math.round(start + LADDER.indexOf(l[0]) * pitch) + 0.5;
+        ctx.strokeStyle = colours.line; ctx.beginPath(); ctx.moveTo(x, labelsH - 3); ctx.lineTo(x, labelsH - 1); ctx.stroke();
+        ctx.fillStyle = colours.text; ctx.fillText(l[1], x, 6);
+      });
+      for (var c = 0; c < 2; c++) {
+        var m = ch[c];
+        if (!still) {
+          var p = programme(now, c);
+          m.rms = p.rms > m.rms ? m.rms + (p.rms - m.rms) * Math.min(1, dt * 40) : Math.max(p.rms, m.rms - 24 * dt);
+          m.peak = p.peak > m.peak ? p.peak : Math.max(p.peak, m.peak - 30 * dt);
+          if (p.peak >= m.hold - 0.01) { m.hold = p.peak; m.holdUntil = now + 1500; }
+          else if (now > m.holdUntil) m.hold = Math.max(FLOOR, m.hold - 12 * dt);
+        }
+        var y = labelsH + c * (bar + gap);
+        for (var i = 0; i < n; i++) {
+          var low = LADDER[i], high = i + 1 < n ? LADDER[i + 1] : TOP;
+          var colour = low >= -0.001 ? colours.r : low >= -6.001 ? colours.a : colours.g;
+          var lit = m.rms > low, held = m.hold >= low && m.hold < high;
+          var x = start + i * pitch + (pitch - seg) / 2;
+          ctx.shadowBlur = 0;
+          if (lit || held) { ctx.shadowColor = colour; ctx.shadowBlur = 8; ctx.globalAlpha = 1; }
+          else ctx.globalAlpha = 0.14;
+          ctx.fillStyle = colour; ctx.fillRect(x, y, seg, bar);
+        }
+        ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+        ctx.fillStyle = colours.text; ctx.textAlign = "left";
+        ctx.fillText(c === 0 ? "L" : "R", 1, y + bar / 2);
+        ctx.textAlign = "center";
+      }
+      if (!still) requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+    window.addEventListener("resize", function () { if (still) requestAnimationFrame(draw); });
+  })();
+</script>
+</body>
+</html>

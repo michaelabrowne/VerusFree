@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verus user guide</title>
+<meta name="description" content="How to install Verus, add your music, play it bit for bit and put the library right.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  /* The guide: a contents column that stays put on wide screens and one measure of text.
+     Dark like the site on screen; black on white when printed or saved as a PDF. */
+  :root {
+    color-scheme: dark;
+    --bg: #111114; --panel: #17171b; --line: rgba(255,255,255,.1);
+    --text: #ececf1; --text-2: #b4b4be; --text-3: #7c7c88; --amber: #e0a848; --steel: #8fb7c9;
+    --display: "Sora", "Avenir Next", system-ui, sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+  a { color: var(--amber); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+  header { max-width: 1040px; margin: 0 auto; padding: 28px 24px 0; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-family: var(--display); font-weight: 600; font-size: 18px; }
+  .brand svg { width: 34px; height: 34px; display: block; }
+  h1 { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 6vw, 52px); line-height: 1.08; letter-spacing: -0.02em; margin: 56px 0 12px; }
+  .lede { color: var(--text-2); font-size: 18px; max-width: 60ch; margin: 0; }
+  .version { font-family: var(--mono); font-size: 13px; color: var(--text-3); margin-top: 14px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 24px 80px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; }
+  nav { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+  nav ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+  nav a { display: block; padding: 5px 0 5px 16px; color: var(--text-2); text-decoration: none; }
+  nav a:hover { color: var(--amber); }
+  main { max-width: 68ch; }
+  section { padding-top: 8px; margin-bottom: 44px; scroll-margin-top: 16px; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: 26px; letter-spacing: -0.01em; margin: 0 0 14px; padding-top: 28px; border-top: 1px solid var(--line); }
+  section:first-child h2 { border-top: 0; padding-top: 0; }
+  h3 { font-family: var(--display); font-weight: 600; font-size: 17px; margin: 26px 0 8px; }
+  p, ul, ol, dl { margin: 0 0 14px; color: var(--text-2); }
+  b { color: var(--text); font-weight: 500; }
+  ul, main ol { padding-left: 22px; }
+  li { margin-bottom: 5px; }
+  dt { color: var(--text); font-weight: 500; margin-top: 12px; }
+  dd { margin: 2px 0 0; }
+  .m { font-family: var(--mono); font-size: 0.88em; color: var(--steel); overflow-wrap: anywhere; }
+  .note { border-left: 2px solid var(--amber); padding: 2px 0 2px 14px; color: var(--text); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); color: var(--text-2); }
+  th { color: var(--text-3); font-weight: 500; }
+  footer { max-width: 1040px; margin: 0 auto; padding: 0 24px 48px; color: var(--text-3); font-size: 13px; }
+  @media (max-width: 800px) {
+    .wrap { grid-template-columns: 1fr; gap: 28px; }
+    nav { position: static; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print {
+    :root { color-scheme: light; --bg: #fff; --line: #d6d6dc; --text: #111114; --text-2: #2c2c33; --text-3: #6a6a74; --amber: #8a5a00; --steel: #1f5a73; }
+    body { font-size: 10.5pt; line-height: 1.5; }
+    header { padding: 0; }
+    h1 { margin-top: 36pt; }
+    .wrap { display: block; padding: 20pt 0 0; }
+    nav { position: static; margin-bottom: 20pt; break-after: page; }
+    main { max-width: none; }
+    h2 { break-after: avoid; } h3, dt { break-after: avoid; } dd, li, tr { break-inside: avoid; }
+    footer { padding: 0; }
+  }
+  @page { size: A4; margin: 18mm 18mm 20mm; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html" aria-label="Verus">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="vg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8fb7c9"/>
+            <stop offset="1" stop-color="#e0a848"/>
+          </linearGradient>
+          <radialGradient id="lg">
+            <stop offset="0" stop-color="#ffd27a"/>
+            <stop offset="0.5" stop-color="#e0a848"/>
+            <stop offset="1" stop-color="#e0a848" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect x="2" y="2" width="60" height="60" rx="15" fill="#1b1b20" stroke="rgba(255,255,255,.1)"/>
+        <circle cx="32" cy="32" r="23" fill="none" stroke="#8fb7c9" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="0.1 4.6" stroke-linecap="round"/>
+        <path d="M19 20 L32 42 L45 20" fill="none" stroke="url(#vg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="32" cy="43" r="9" fill="url(#lg)" opacity=".9"/>
+        <circle cx="32" cy="43" r="3.6" fill="#ffd27a"/>
+      </svg>
+      Verus
+    </a>
+  <h1>User guide</h1>
+  <p class="lede">How to install Verus, add your music, play it bit for bit and put the library right.</p>
+  <p class="version">For version 1.0 on macOS and Windows</p>
+</header>
+<div class="wrap">
+  <nav aria-label="Contents"><ol><li><a href="#start">Getting started</a></li><li><a href="#browse">Finding music</a></li><li><a href="#play">Playing</a></li><li><a href="#lamp">The bit-perfect lamp</a></li><li><a href="#fix">Putting the library right</a></li><li><a href="#lists">Playlists</a></li><li><a href="#remote">Phones, browsers and other rooms</a></li><li><a href="#platform">What to expect on each platform</a></li><li><a href="#data">Your data and privacy</a></li><li><a href="#trouble">When something is not right</a></li></ol></nav>
+  <main><section id="start"><h2>Getting started</h2>
+<p>Verus is a music player for a collection you keep on your own disks. It plays each file exactly as it was made, shows you the whole path from the file to the DAC, and tells you when anything on that path changes a sample.</p>
+<h3>Installing</h3>
+<dl>
+<dt>Mac</dt><dd>Open the disk image and drag Verus onto Applications. The app is signed and notarised by Apple, so it opens like any other download: macOS asks once whether to open an app from the internet.</dd>
+<dt>Windows</dt><dd>Run the setup program. It installs for everyone into <span class="m">C:\Program Files\Verus</span> and asks for administrator rights. Version 1.0 is not signed, so SmartScreen shows "Windows protected your PC": choose More info, then Run anyway.</dd>
+</dl>
+<h3>Adding your music</h3>
+<ol>
+<li>Open <b>Settings</b> and find the Library section.</li>
+<li>Press <b>Choose a folder</b> (or type the path) and then <b>Add and scan</b>.</li>
+<li>Verus reads the tags, the SACD tables of contents and the cover art. The banner at the top shows progress, and albums appear as they are read.</li>
+</ol>
+<h3>Music on a NAS or another computer</h3>
+<p>Verus plays from a shared folder once your computer is connected to it. In Settings, under Library, <b>Network storage</b> lists what Verus has found on your network and what is already connected.</p>
+<ol>
+<li>Press <b>Connect</b> beside a NAS in the list, or type its name or address (<span class="m">nas</span>, <span class="m">nas/music</span>) and press Connect.</li>
+<li>The system's own window opens on the computer running Verus. Sign in and choose the share. The system keeps the password; Verus never sees it.</li>
+<li>The share appears under "Connected to this computer". Press <b>Add and scan</b>.</li>
+</ol>
+<p>After that Verus connects the share again by itself when it starts. If the NAS is off, its albums step aside and return when it is back; a <b>Reconnect</b> button appears beside the folder. Expect the first scan to take longer than from a disk inside the computer, more so over Wi-Fi.</p>
+<p>You can add as many folders as you like. <b>Scan for changes</b> reads only files that are new or changed. <b>Rescan everything</b> reads every file again and looks for artwork again.</p>
+<p class="note">Verus never moves, renames or deletes your music files. It only changes a file when you switch on tag writing (see <a href="#fix">Putting the library right</a>).</p>
+</section><section id="browse"><h2>Finding music</h2>
+<p>The sidebar has <b>Albums</b>, <b>Artists</b>, <b>Tracks</b>, <b>Search</b> and <b>Playlists</b>. On a phone the same choices sit along the bottom.</p>
+<dl>
+<dt>Albums</dt><dd>Sort by title (the order Verus starts with), by artist, by year or by recently added; your choice is remembered. The heading and filters stay in view while you scroll, and coming back from an album returns you to the same place. The <b>Show</b> filter narrows the grid to SACD and DSD, hi-res, CD quality or lossy.</dd>
+<dt>Marks on covers</dt><dd>An amber <b>Hi-Res</b> mark means PCM above 16 bit or above 48 kHz. A steel <b>SACD</b> or <b>DSD</b> mark means a DSD source.</dd>
+<dt>A to Z</dt><dd>Long lists carry a strip of letters down the side. Click a letter, or drag along the strip, to jump there. A dimmed letter has nothing under it and takes you to the next one that has. On Albums the strip appears when you sort by artist or title.</dd>
+<dt>Tracks</dt><dd>Every track in the library, one letter at a time.</dd>
+<dt>Filter</dt><dd>Albums, Artists, Tracks and Playlists each have a small <b>Filter</b> field at the top right. Type a few letters and the list narrows as you type; Escape or the cross clears it. Each filter looks at one thing: album names on Albums, artist names on Artists, track titles on Tracks, playlist names on Playlists. On Tracks it looks through every title, whatever its letter, and shows up to 300 matches. To look for a word anywhere at once, use Search.</dd>
+<dt>Search</dt><dd>Finds albums, artists and tracks as you type.</dd>
+</dl>
+</section><section id="play"><h2>Playing</h2>
+<p>Open an album and press <b>Play</b>, or press <b>Add to queue</b> to put it after what is already lined up. Any single track can be played or queued from its row.</p>
+<p>On an album's page the heading stays where it is and the tracks scroll beneath it. As the music moves on, the list scrolls just far enough to keep the playing track in view.</p>
+<p>The bar along the bottom shows what is playing: the cover, title and artist, and a line with the file's format and the time. Click the cover or the title to go to where the music is playing from: its album and track list, or the playlist if you started it from one, with the playing track brought into view. In the middle are previous, play or pause, next and stop. On the right is the signal chain as a row of small labels, each with a lit dot (green for a link that leaves the samples alone, amber for one that changes them), then the bit-perfect lamp; below them the volume. When several things change the samples they are counted in one label ("3 changes"), and in a narrow window only that label is shown. The bar opens three panels:</p>
+<dl>
+<dt>Queue</dt><dd>What plays next. Remove items one by one or clear the lot.</dd>
+<dt>Lyrics</dt><dd>Words from the file's tags, or from an <span class="m">.lrc</span> or <span class="m">.txt</span> file beside it. Timed lyrics follow the music. With <b>Look lyrics up online</b> on in Settings, Verus also asks LRCLIB.</dd>
+<dt>Signal path</dt><dd>Press the chain or the lamp. Every stage between the file and the device, in full, in the column on the right; with the queue or the lyrics open it sits beneath them. See <a href="#lamp">The bit-perfect lamp</a>.</dd>
+</dl>
+<p>Playback is gapless: tracks that run into each other on the record run into each other here, from files, cue sheets and disc images alike.</p>
+<h3>Repeat and random order</h3>
+<h3>The now-playing screen</h3>
+<p>The button on the player bar that looks like a stack of cards opens a screen given over to what is playing. A row along its top chooses how to look at it, and Verus remembers the choice:</p>
+<dl>
+<dt>Artwork</dt><dd>The cover as large as the window allows, with the title, artist and format beneath.</dd>
+<dt>Artwork and tracks</dt><dd>The cover beside the queue, the playing track marked. Click a track to play it.</dd>
+<dt>Lyrics</dt><dd>The words large and centred. Timed lyrics follow the music.</dd>
+<dt>Artwork and lyrics</dt><dd>The cover on one side, the words on the other.</dd>
+<dt>Meters</dt><dd>The two level meters drawn across the whole screen.</dd>
+<dt>Signal</dt><dd>The signal path as a chain of boxes from the file to the DAC, under the lamp, with the buffer figures and the file being played.</dd>
+<dt>Booklet</dt><dd>The other pictures kept with the album: the back cover, booklet scans. Verus looks in the album's own folder and in subfolders named Scans, Artwork, Booklet, Covers and the like. Step through them with the arrows, the arrow keys or the strip underneath.</dd>
+</dl>
+<p><b>Full screen</b> gives any of these the whole screen, for a television or a second monitor; the controls fade after a few seconds without the pointer moving and return when it does. Escape leaves full screen, and a second Escape closes the screen. Going to Albums or anywhere else in the sidebar closes it too.</p>
+<p>Two small buttons sit on the player bar beside what is playing, and again on every list of tracks: the album and playlist pages, the Tracks list and the queue. They are the same two switches wherever you press them, and Verus remembers them.</p>
+<dl>
+<dt>Random order</dt><dd>Plays what is queued in a random order, each track once. What has already played stays where it is, so Previous still goes back. With it on, <b>Play</b> on an album or playlist starts on any track; double-clicking a track starts on that one. Switching it off puts the queue back in its own order.</dd>
+<dt>Repeat</dt><dd>Press once to repeat the whole queue, again to repeat the playing track, again for off. A repeated track or album runs on without a gap, like any other join.</dd>
+</dl>
+<h3>Level meters</h3>
+<p>Two LED ladders of twenty-eight segments each show the level of the music as decoded, before any volume control, so they read the recording and not your listening level. Green runs up to -6 dB, amber from -6 to 0, red above 0; the steps are half a decibel near the top, where it matters, and wider lower down. The lit run is the loudness. A sudden peak throws it up to the peak for an instant, the way a fast meter's needle kicks, and it falls straight back; the peak itself stays as a single lit segment, held for a moment before it falls. In Settings choose whether they stand at the top right, lie above the player bar, or are off.</p>
+</section><section id="lamp"><h2>The bit-perfect lamp</h2>
+<p>The lamp lights only when all of these are true:</p>
+<ul>
+<li>the source is lossless, integer, and no more than 24 bit;</li>
+<li>nothing converts it on the way: no resampling, no DSD to PCM, no software volume;</li>
+<li>the output is exclusive, so no other application is mixed in;</li>
+<li>the device volume is at 100%;</li>
+<li>the device is on a wire. Bluetooth and AirPlay compress the audio on its way, so the lamp stays off for them whatever the file.</li>
+</ul>
+<p>When the lamp is off, the signal path panel names the stage that changed the samples and why. Nothing is hidden: if Verus converts, it says so.</p>
+<h3>Output settings</h3>
+<dl>
+<dt>Output device</dt><dd>Pick your DAC. Changes apply to the next track, or at once while something is playing.</dd>
+<dt>Exclusive access</dt><dd>Takes the device for Verus alone, so the sample rate follows the music. Leave it on for a DAC.</dd>
+<dt>Resample if needed</dt><dd>When the device cannot run at the music's rate, Verus converts to the nearest rate it has instead of refusing the track. The lamp stays off and the signal path shows it. Verus never resamples a rate the device can take.</dd>
+<dt>Device volume</dt><dd>The slider moves the device's own control. At 100% the samples pass untouched. A DAC or amplifier with its own knob is best left here.</dd>
+<dt>Software volume</dt><dd>The slider scales the samples before the device. For devices with no control of their own. It is never bit-perfect below 100%, and it does not touch DSD sent as DoP.</dd><dt>Volume levelling</dt><dd>Off unless you switch it on. <b>By album</b> plays albums equally loud and keeps the balance between the tracks of each; <b>By track</b> plays every track equally loud, which suits mixed queues and playlists. It works from the loudness the <a href="#fix">audio scan</a> measures, so measure the library first: tracks not yet measured play as they are. Loud music is turned down to -18 LUFS; quiet music is turned up only as far as its peaks allow, so nothing clips. Levelling changes the samples, so the lamp is off for every track it touches and the signal path names the gain. It applies from the next track, on the computer's own output; DSD sent as DoP and music sent to a network player are never touched.</dd>
+</dl>
+<h3>DSD</h3>
+<dl>
+<dt>DoP</dt><dd>The DSD stream travels unchanged inside PCM frames. The DAC must accept DoP, as most USB DACs do. DSD64 runs at 176.4 kHz and DSD128 at 352.8 kHz.</dd>
+<dt>Convert to PCM</dt><dd>For a DAC without DSD input. The conversion is lossy by nature and is marked in the signal path.</dd>
+</dl>
+</section><section id="fix"><h2>Putting the library right</h2>
+<p>Open an album and press <b>Edit</b> to correct its title, album artist, year, genre or cover. Each track has its own edit for title, artist, composer, track number and disc. Corrections are kept in Verus's catalogue and survive every rescan.</p>
+<h3>Names from folders and files</h3>
+<p>When an album has no tags, Verus lists it under its folder's name with "Unknown Artist", and its tracks under their file names. If the names are usable, the Edit dialog makes two separate offers:</p>
+<dl>
+<dt>The folder name suggests</dt><dd>A title, album artist and year read from the folder, for example from <span class="m">Miles Davis - Kind of Blue (1959)</span> or <span class="m">Miles Davis/Kind of Blue</span>. <b>Fill in below</b> puts them in the fields, where you can still change them before saving.</dd>
+<dt>The file names give the tracks a title or number</dt><dd>Read from names such as <span class="m">01 - So What</span>, <span class="m">02. Freddie Freeloader</span> or <span class="m">2-05 Title</span>. The button names those tracks at once.</dd>
+</dl>
+<p>Only gaps are filled. Anything that came from a tag is left alone. Albums held in a single file (SACD images, cue sheet rips) get no track offer.</p>
+<h3>Lyrics</h3>
+<p>When the words are missing or wrong, open a track's edit dialog (More, Edit) and press <b>Find lyrics online</b>. Verus lists the entries LRCLIB has for the title and artist, with the album, the length and whether the words are timed to the music; the entry whose length matches your track comes first. Read the words on the right, then press <b>Accept</b>. <b>Forget stored lyrics</b> drops what is kept for the track, so the next look starts again from the file's own words.</p>
+<h3>Covers</h3>
+<dl>
+<dt>Choose a cover image</dt><dd>Any JPEG, PNG or WebP of your own.</dd>
+<dt>Find a cover online</dt><dd>Suggestions from MusicBrainz and the Cover Art Archive. A search can take up to half a minute, and a counter shows that it is still at work. The search sends the album's title and artist and nothing else.</dd>
+<dt>Albums without a cover</dt><dd>When some albums have no artwork, the Albums page offers to find covers for all of them. Each album is shown in turn with its suggestions: pick one and press <b>Accept</b>, press <b>Skip</b> to leave that album as it is, or <b>Stop</b> to finish.</dd>
+<dt>Use the cover found next to the music</dt><dd>Goes back to the folder's own artwork.</dd>
+</dl>
+<h3>Audio scan: what the files really hold</h3>
+<p>A file labelled 24-bit, 96 kHz is not always what it says. Some are CD masters resampled to a higher rate and sold again. The label cannot tell you; the samples can. On an album's page press <b>Measure</b>, or in Settings, under Library, <b>Measure the library</b>. Verus reads each lossless track from end to end and measures:</p>
+<dl>
+<dt>The bits in use</dt><dd>A 24-bit file whose lowest eight bits are never used holds 16-bit audio.</dd>
+<dt>How far up the signal goes</dt><dd>Audio resampled up from 44.1 kHz stops dead near 22 kHz, however high the file's rate. A lossless file made from an MP3 stops dead near 16 kHz.</dd>
+<dt>Loudness and peak</dt><dd>Shown under <b>Show file</b> on a track's menu.</dd>
+</dl>
+<p>Each track's row then says what was found, and the album's cover carries a mark when something is wrong: <b>Upsampled</b>, <b>16-bit inside</b>, <b>Upsampled CD</b> (both) or <b>Lossy source?</b>. Such an album loses its Hi-Res mark and is no longer counted as hi-res by the filter. An album measured and found to have real content above 24 kHz keeps the mark.</p>
+<p class="note">The scan reports what it measures, not what a recording is worth. It cannot tell music from noise above the audible range, so a transfer from DSD reads as wide; a quiet track can read narrower than it is; and plenty of fine recordings have nothing above 20 kHz. DSD is not measured. Measuring a large library takes a while and carries on in the background.</p>
+<h3>Merging, removing, tags</h3>
+<dl>
+<dt>Merge albums into this</dt><dd>Joins a box set's discs or a split album into one. The album you start from keeps its title and cover, and every track keeps its own artist. Albums must be on the same drive. On the Albums page you can also drag one cover onto another and confirm.</dd>
+<dt>Compilations</dt><dd>Files in one folder that share an album name but have different artists are listed as one album by Various Artists, with each track showing who plays. A library scanned by an earlier version needs <b>Rescan everything</b> once to bring split compilations together.</dd>
+<dt>Remove from library</dt><dd>Hides an album and keeps it out of scans. The files stay. Settings lists removed albums so you can restore them.</dd>
+<dt>Write corrections into the files' tags</dt><dd>Off by default. When on, your edits are also written into the files, for the formats that allow it.</dd>
+</dl>
+</section><section id="lists"><h2>Playlists</h2>
+<p>Create a playlist under <b>Playlists</b>, then add tracks from the More menu on any track's row. A playlist plays like an album. Double-click its name to rename it, remove tracks from their rows, or delete the whole playlist; the music itself is never touched.</p>
+</section><section id="remote"><h2>Phones, browsers and other rooms</h2>
+<p>The Verus on your Mac or PC serves its own interface, so anything on the same network can control it.</p>
+<dl>
+<dt>A browser</dt><dd>In Settings, under Other devices, switch on listening on every network interface and restart Verus. Settings then shows the address to open on a laptop, tablet or phone. Your computer's firewall may ask whether to allow incoming connections.</dd>
+<dt>Play on</dt><dd>The button on the player bar that names where the music is playing. It lists the computer running Verus (the DAC), the network players Verus has found and, in a browser, <b>This device</b>, which plays through the browser or phone in your hand.</dd>
+</dl>
+<h3>Streamers and network DACs</h3>
+<p>Verus can send the music to a player on your network that speaks UPnP or DLNA, which most streamers and network DACs do. Press <b>Play on</b> in the player bar; Verus looks for players for about three seconds and lists them. Choose one and the queue moves across to it, stopped, ready for you to press play. Choose the computer again to come back.</p>
+<p>The player fetches each track from your computer, so Verus has to be listening on every network interface (Settings, Other devices) and the two must be on the same network. FLAC, WAV, AIFF, ALAC, MP3 and AAC files are sent exactly as they are; other formats are sent as the same samples in a WAV; DSD is converted to PCM first. Tracks join without a gap on players that support being told the next track in advance. The volume control sets the player's own volume.</p>
+<p class="note">The lamp is never lit for a network player. Verus can vouch for what it sends, and the signal path says <b>Sent untouched</b> when the player is given the file's own samples, but what the player does with them afterwards is out of its sight. This has been tested against a software player; reports from real streamers are welcome.</p>
+<p class="note">Playing on This device goes through the browser's or the phone's own audio system and is not bit-perfect. The lamp tells the truth about it.</p>
+</section><section id="platform"><h2>What to expect on each platform</h2>
+<dl>
+<dt>macOS</dt><dd>Exclusive (hog) mode and integer mode through CoreAudio. This is the most tested platform.</dd>
+<dt>Windows</dt><dd>Exclusive WASAPI. If the device refuses the music's format in exclusive mode, Verus plays in shared mode and says so in the signal path; the Windows mixer may then convert the rate. Windows has had less testing than the Mac, and reports from real DACs are welcome.</dd>
+</dl>
+</section><section id="data"><h2>Your data and privacy</h2>
+<p>There is no account and no telemetry. Verus reaches outside your own network for two things only, both of which you control: lyrics from lrclib.net when the Settings switch is on, and cover suggestions from musicbrainz.org and coverartarchive.org when you ask for them.</p>
+<table>
+<tr><th></th><th>macOS</th><th>Windows</th></tr>
+<tr><td>The app</td><td class="m">/Applications/Verus.app</td><td class="m">C:\Program Files\Verus</td></tr>
+<tr><td>Settings, library, covers, lyrics</td><td class="m">~/Library/Application Support/Verus/</td><td class="m">C:\Users\&lt;you&gt;\AppData\Roaming\Verus\</td></tr>
+</table>
+<p>Updating or uninstalling the app leaves the second row alone, so your library, corrections and settings survive.</p>
+</section><section id="trouble"><h2>When something is not right</h2>
+<dl>
+<dt>A track plays something other than what its row says</dt><dd>On the track's row choose More, then <b>Show file</b>, to see the exact file Verus plays for it; the signal path panel shows the file that is playing now. If the two agree, the file's own tags are wrong: correct them with Edit. If a track's file is missing, Verus now says so and does not start the next track in its place.</dd>
+<dt>The lamp is off</dt><dd>Open the signal path. The stage marked as a change is the reason: a lossy file, a rate the device cannot take, software volume, device volume below 100%, or an output that is not exclusive.</dd>
+<dt>"Not exclusive" on Windows</dt><dd>The device refused that rate or channel count in exclusive mode. Try another file at 44.1 or 48 kHz, and check that no other program holds the device.</dd>
+<dt>No sound from DSD</dt><dd>The DAC may not accept DoP. Switch DSD to Convert to PCM in Settings.</dd>
+<dt>Albums have vanished</dt><dd>Albums on a drive that is not connected step aside and return when the drive does.</dd>
+<dt>A drive came back under another letter</dt><dd>On Windows, Verus recognises the drive and moves the library folder to the new letter by itself, keeping corrections, covers and playlists. To stop the letter changing at all, give the drive a fixed letter in Disk Management (Change Drive Letter and Paths).</dd>
+<dt>A cover would not download</dt><dd>Try again, or pick another suggestion. Some archive entries are very large or slow.</dd>
+<dt>A new version looks like the old one</dt><dd>An older Verus is still running. Quit every Verus and start the new one. Settings shows the version of the Verus you are looking at, under its heading.</dd>
+<dt>The phone cannot find Verus</dt><dd>Both must be on the same network, and Verus must be listening on every interface (see above). Otherwise enter the address by hand.</dd>
+</dl>
+<p>For anything else, or to report how Verus behaves with your DAC: <a href="mailto:michael@vigildq.com">michael@vigildq.com</a>.</p>
+</section></main>
+</div>
+<footer>Verus is developed by Michael Browne. Copyright &copy; 2026 Michael Browne. All rights reserved.</footer>
+</body>
+</html>
