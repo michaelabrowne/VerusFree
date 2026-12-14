@@ -41,6 +41,13 @@ Installers are on the [Releases](../../releases) page.
 
 The [brochure](Verus-brochure.pdf) has the pictures, and the [user guide](Verus-user-guide.pdf) explains everything in detail.
 
+| | Brochure | User guide |
+|---|---|---|
+| English | [PDF](Verus-brochure.pdf) | [PDF](Verus-user-guide.pdf) |
+| Deutsch | [PDF](Verus-brochure.de.pdf) | [PDF](Verus-user-guide.de.pdf) |
+| Español | [PDF](Verus-brochure.es.pdf) | [PDF](Verus-user-guide.es.pdf) |
+| Français | [PDF](Verus-brochure.fr.pdf) | [PDF](Verus-user-guide.fr.pdf) |
+
 ## Installing
 
 **macOS.** Open the installer (`.pkg`) and follow the steps: it closes a running Verus,
