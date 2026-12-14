@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+
+<html data-version-word="Version" lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Verus, ein bitperfekter Musikplayer mit Bibliothek für Mac und Windows</title>
+<meta content="Verus ist ein bitperfekter Musikplayer mit Bibliothek für Mac und Windows: SACD-ISO, DSD, FLAC und alles Übrige, direkt an Ihren DAC. Version 1.0 ist für den privaten Gebrauch kostenlos." name="description"/>
+<meta content="Michael Browne" name="author"/>
+<meta content="website" property="og:type"/>
+<meta content="Verus" property="og:title"/>
+<meta content="Ein bitperfekter Musikplayer mit Bibliothek für Mac und Windows. Version 1.0 ist für den privaten Gebrauch kostenlos." property="og:description"/>
+<meta content="https://michaelabrowne.github.io/VerusFree/" property="og:url"/>
+<meta content="https://michaelabrowne.github.io/VerusFree/card.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="icon.svg" rel="icon" type="image/svg+xml"/>
+<link href="icon.png" rel="apple-touch-icon"/>
+<link href="fonts.css" rel="stylesheet"/>
+<style>
+  /* Layout: one left-aligned column, 1120px at most. The hero is the product's own display
+     panel (artwork, signal path, the bit-perfect lamp, live LED meters) on dark glass; the
+     sections below are quiet type with mono readouts for the figures audiophiles care about. */
+  :root {
+    color-scheme: dark;
+    --ink-0: #111114;
+    --ink-1: #17171b;
+    --ink-2: #1f1f25;
+    --ink-3: #2a2a32;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-2: rgba(255, 255, 255, 0.14);
+    --text: #ececf1;
+    --text-2: #a9a9b4;
+    --text-3: #70707b;
+    --amber: #e0a848;
+    --amber-dim: #6b5226;
+    --steel: #8fb7c9;
+    --led-g: #35f26b;
+    --led-a: #ffb400;
+    --led-r: #ff2a2a;
+    --display: "Sora", "Avenir Next", system-ui, sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ink-0);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+  h2 { font-size: clamp(26px, 3.2vw, 36px); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+  h3 { font-size: 17px; font-weight: 600; line-height: 1.3; }
+  p { margin: 0; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .readout { font-family: var(--mono); font-size: 12px; color: var(--text-3); letter-spacing: 0.02em; }
+
+  /* header */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 22px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: 0.01em; }
+  .brand svg { width: 34px; height: 34px; display: block; }
+  nav { display: flex; gap: 26px; font-size: 14px; color: var(--text-2); }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--text); }
+  @media (max-width: 640px) { nav { display: none; } }
+  /* the page in the other languages */
+  .langs { display: flex; justify-content: flex-end; gap: 18px; font-size: 13px; color: var(--text-3); margin-top: -8px; }
+  .langs a { text-decoration: none; }
+  .langs a:hover { color: var(--text); }
+
+  /* hero */
+  .hero { padding-block: 44px 28px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 24px; } }
+  .hero h1 { font-size: clamp(38px, 5.4vw, 64px); font-weight: 600; line-height: 1.02; letter-spacing: -0.025em; }
+  .hero h1 span { color: var(--amber); }
+  .lede { margin-top: 22px; font-size: 18px; color: var(--text-2); max-width: 44ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 8px; text-decoration: none;
+    font-weight: 500; font-size: 15px; border: 1px solid var(--line-2); color: var(--text); background: var(--ink-1);
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .btn:hover { background: var(--ink-2); border-color: rgba(255,255,255,.22); }
+  .btn.primary { background: var(--amber); border-color: var(--amber); color: #1a1408; }
+  .btn.primary:hover { background: #ebb75e; border-color: #ebb75e; }
+  .platforms { margin-top: 18px; font-size: 13px; color: var(--text-3); }
+
+  /* the display panel */
+  .panel {
+    background: linear-gradient(180deg, #1b1b21 0%, #15151a 100%);
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 30px 80px -40px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.04);
+    min-width: 0;
+  }
+  .now { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px; align-items: center; }
+  .cover { width: 96px; height: 96px; border-radius: 8px; overflow: hidden; background: var(--ink-3); box-shadow: 0 10px 30px -14px rgba(0,0,0,.9); }
+  .cover canvas { display: block; width: 100%; height: 100%; }
+  .title { font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1.25; }
+  .artist { color: var(--text-2); font-size: 14px; margin-top: 3px; }
+  .format { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-2); }
+  .format b { color: var(--text); font-weight: 500; }
+  .path { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .stage { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; background: var(--ink-2); border: 1px solid var(--line); font-size: 12px; color: var(--text-2); white-space: nowrap; }
+  .stage i { width: 6px; height: 6px; border-radius: 50%; background: var(--led-g); box-shadow: 0 0 6px var(--led-g); }
+  .arrow { color: var(--text-3); font-size: 12px; }
+  .lamp { margin-left: auto; display: inline-flex; align-items: center; gap: 9px; font-size: 13px; color: var(--text); }
+  .lamp i { width: 11px; height: 11px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px 2px rgba(224,168,72,.65), 0 0 24px 6px rgba(224,168,72,.25); }
+  @media (max-width: 520px) { .lamp { margin-left: 0; width: 100%; } }
+  .meters { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: end; }
+  @media (max-width: 520px) { .meters { grid-template-columns: 1fr; } }
+  .meters canvas { display: block; max-width: 100%; }
+  .transport { display: flex; gap: 6px; color: var(--text-2); }
+  .transport span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--ink-2); }
+  .transport span.play { background: var(--text); color: var(--ink-0); }
+  .transport svg { width: 14px; height: 14px; fill: currentColor; }
+  .caption { margin-top: 14px; font-size: 12px; color: var(--text-3); }
+
+  /* sections */
+  section { padding-block: 72px; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { section { padding-block: 52px; } }
+  .section-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: end; margin-bottom: 40px; }
+  @media (max-width: 800px) { .section-head { grid-template-columns: 1fr; gap: 14px; } }
+  .section-head p { color: var(--text-2); max-width: 52ch; }
+  .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
+  @media (max-width: 800px) { .rules { grid-template-columns: 1fr; gap: 28px; } }
+  .rule .readout { display: block; margin-bottom: 12px; }
+  .rule p { margin-top: 10px; color: var(--text-2); font-size: 15px; }
+
+  .formats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  @media (max-width: 800px) { .formats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .formats { grid-template-columns: 1fr; } }
+  .fmt { padding: 22px 22px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+  .fmt .mono { font-size: 15px; color: var(--text); font-weight: 500; }
+  .fmt .spec { font-family: var(--mono); font-size: 12px; color: var(--amber); margin-top: 4px; }
+  .fmt p { margin-top: 10px; font-size: 14px; color: var(--text-2); }
+
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; gap: 40px; } }
+  .two h3 { font-size: 22px; margin-bottom: 14px; }
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; font-size: 15px; color: var(--text-2); }
+  .list li b { color: var(--text); font-weight: 500; }
+  .list li i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; margin-top: 3px; }
+  .list li i::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+
+  .downloads { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .dl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) auto; gap: 20px; align-items: center; padding-block: 20px; border-bottom: 1px solid var(--line); }
+  @media (max-width: 800px) { .dl { grid-template-columns: 1fr; gap: 10px; } }
+  .dl .name { font-family: var(--display); font-weight: 600; font-size: 17px; }
+  .dl .name small { display: block; font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--text-3); margin-top: 4px; }
+  .dl p { color: var(--text-2); font-size: 14px; }
+  .dl .btn { justify-self: start; white-space: nowrap; }
+  .dl .get { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 204px; }
+  .dl .get .btn { align-self: stretch; justify-content: center; }
+  @media (max-width: 800px) { .dl .get .btn { align-self: flex-start; } }
+  .dl .ver { font-family: var(--mono); font-size: 12px; color: var(--text-3); }
+  .fine { margin-top: 22px; font-size: 13px; color: var(--text-3); max-width: 70ch; }
+  .fine a { color: var(--text-2); }
+
+  footer { border-top: 1px solid var(--line); padding-block: 32px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 13px; color: var(--text-3); }
+  footer a { color: var(--text-2); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a aria-label="Verus" class="brand" href="#top">
+<svg aria-hidden="true" viewbox="0 0 64 64">
+<defs>
+<lineargradient id="vg" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#8fb7c9"></stop>
+<stop offset="1" stop-color="#e0a848"></stop>
+</lineargradient>
+<radialgradient id="lg">
+<stop offset="0" stop-color="#ffd27a"></stop>
+<stop offset="0.5" stop-color="#e0a848"></stop>
+<stop offset="1" stop-color="#e0a848" stop-opacity="0"></stop>
+</radialgradient>
+</defs>
+<rect fill="#1b1b20" height="60" rx="15" stroke="rgba(255,255,255,.1)" width="60" x="2" y="2"></rect>
+<circle cx="32" cy="32" fill="none" r="23" stroke="#8fb7c9" stroke-dasharray="0.1 4.6" stroke-linecap="round" stroke-opacity=".55" stroke-width="1.6"></circle>
+<path d="M19 20 L32 42 L45 20" fill="none" stroke="url(#vg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path>
+<circle cx="32" cy="43" fill="url(#lg)" opacity=".9" r="9"></circle>
+<circle cx="32" cy="43" fill="#ffd27a" r="3.6"></circle>
+</svg>
+      Verus
+    </a>
+<nav aria-label="Abschnitte"><a href="#why">Warum</a> <a href="#formats">Formate</a> <a href="#library">Bibliothek</a> <a href="#download">Download</a> <a href="#feedback">Rückmeldung</a></nav>
+</header>
+<div class="langs" data-keep=""><a data-lang="" href="index.html">English</a><a data-lang="" href="index.de.html">Deutsch</a><a data-lang="" href="index.es.html">Español</a><a data-lang="" href="index.fr.html">Français</a></div>
+<main id="top">
+<div class="hero">
+<div>
+<h1>Die Musik,<br/>Bit für <span>Bit</span>.</h1>
+<p class="lede">Verus spielt Ihre SACD-Rips, DSD und FLAC genau so, wie sie gemastert wurden, direkt in Ihren DAC, und sagt Ihnen sofort, wenn irgendetwas in der Kette ein Sample verändern würde.</p>
+<div class="actions"><a class="btn primary" href="#download">Download für Mac oder Windows</a> <a class="btn" href="#why">So funktioniert es</a></div>
+<p class="platforms">macOS und Windows. Version 1.0 ist für den privaten Gebrauch kostenlos.</p>
+</div>
+<div aria-label="Was der Verus-Player beim Abspielen zeigt" class="panel">
+<div class="now">
+<div class="cover"><canvas aria-hidden="true" height="192" id="cover" width="192"></canvas></div>
+<div style="min-width:0">
+<div class="title">Low Tide, Third Take</div>
+<div class="artist">The Harbour Quartet, Sessions at the Boathouse</div>
+<div class="format mono"><span><b>FLAC</b> 24 bit</span><span><b>96</b> kHz</span><span><b>2</b> ch</span><span><b>5:42</b></span></div>
+</div>
+</div>
+<div aria-label="Signalweg" class="path"><span class="stage"><i></i>Quelle 24/96</span> <span class="arrow">→</span> <span class="stage"><i></i>Keine Umwandlung</span> <span class="arrow">→</span> <span class="stage"><i></i>DAC 96 kHz, exklusiv, Integer</span> <span class="lamp"><i></i>Bitperfekt</span></div>
+<div class="meters">
+<canvas aria-label="Level meters, left and right, in dB below full scale" id="meters"></canvas>
+<div aria-hidden="true" class="transport">
+<span><svg viewbox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"></path></svg></span>
+<span class="play"><svg viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span>
+<span><svg viewbox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"></path></svg></span>
+</div>
+</div>
+<p class="caption">Die Lampe leuchtet nur, wenn eine verlustfreie Quelle unberührt über einen exklusiven Stream hinausgeht und die Gerätelautstärke auf 100 % steht. Andernfalls sagt sie, was sich geändert hat und warum.</p>
+</div>
+</div>
+<section id="why">
+<div class="section-head">
+<h2>Bitperfekt ist hier eine Regel, keine Einstellung.</h2>
+<p>Die meisten Player lassen sich so einstellen, dass sie den Ton in Ruhe lassen. Verus ist so gebaut, dass es nicht anders kann, ohne es Ihnen zu sagen.</p>
+</div>
+<div class="rules">
+<div class="rule">
+<span class="readout">Regel 1</span>
+<h3>Nichts berührt ein Sample, das das Gerät annehmen kann</h3>
+<p>Eine Abtastrate, die Ihr DAC unterstützt, geht genau so hinaus, wie sie dekodiert wurde: über CoreAudio im Hog- und Integer-Modus auf dem Mac und über exklusives WASAPI unter Windows. Resampling gibt es nur, wenn das Gerät die Rate der Musik nicht beherrscht, und dann auf die nächstliegende Rate derselben Familie. Nichts wird um seiner selbst willen hochgerechnet.</p>
+</div>
+<div class="rule">
+<span class="readout">Regel 2</span>
+<h3>Jede Umwandlung ist sichtbar</h3>
+<p>DSD zu PCM, ein Resampling, eine Software-Lautstärke, eine Gleitkomma-Quelle: Jedes davon ist eine Stufe im Signalweg, als Änderung markiert, und schaltet die Lampe mit einer Begründung aus. Die Lautstärke bewegt zuerst den eigenen Regler des Geräts, damit die Samples unversehrt bleiben. Bei einer Bluetooth- oder AirPlay-Ausgabe bleibt die Lampe aus, gleich welche Datei, weil die Verbindung selbst den Ton komprimiert.</p>
+</div>
+<div class="rule">
+<span class="readout">Regel 3</span>
+<h3>DSD geht nativ hinaus</h3>
+<p>DSD64 und DSD128 reisen als DoP zu jedem DAC, der es annimmt, mit unversehrten Markern und nie skaliert. Hat ein DAC keinen DSD-Weg, wandelt Verus mit einer Rate um, die das Gerät wirklich hat, und sagt das an der Lampe.</p>
+</div>
+</div>
+</section>
+<section id="formats">
+<div class="section-head">
+<h2>Die Formate, die Sammler wirklich haben.</h2>
+<p>Disc-Images bleiben Images. Verus liest das Inhaltsverzeichnis und spielt die Tracks direkt daraus, so wird aus einem Regal voller ISOs eine Bibliothek, ohne eine einzige Umwandlung auf der Platte.</p>
+</div>
+<div class="formats">
+<div class="fmt"><div class="mono">SACD ISO</div><div class="spec">DSD64, DST-komprimiert</div><p>Stereo- und Mehrkanalbereich, Titel und Interpreten aus dem Disc-Text, Track für Track aus dem Image gespielt.</p></div>
+<div class="fmt"><div class="mono">DSF, DFF</div><div class="spec">DSD64, DSD128</div><p>DSD-Dateien mit einem Track, mit Tags und Cover, als DoP ausgegeben oder nach Ihrer Wahl mit 88,2 oder 176,4 kHz umgewandelt.</p></div>
+<div class="fmt"><div class="mono">Nero NRG</div><div class="spec">SACD- und Audio-CD-Images</div><p>Eine SACD in einer Nero-Hülle liest sich wie das ISO, das sie enthält; ein Audio-CD-Image spielt seine Tracks mit den Pausen, die die Disc hatte.</p></div>
+<div class="fmt"><div class="mono">CUE-Sheets</div><div class="spec">Rips in einer Datei</div><p>Eine FLAC- oder WAV-Datei und ein Cue-Sheet werden zu den Tracks des Albums, geschnitten ohne erneutes Dekodieren, lückenlos über die Schnittstellen.</p></div>
+<div class="fmt"><div class="mono">FLAC, ALAC, WAV, AIFF</div><div class="spec">16 und 24 Bit, bis 384 kHz</div><p>Verlustfreies PCM geht Bit für Bit hinaus. Tags, eingebettete Cover und Ordnerbilder kommen mit.</p></div>
+<div class="fmt"><div class="mono">MP3, AAC, Vorbis</div><div class="spec">Verlustbehaftet, zum Vergleich</div><p>Spielt, und spielt gut, bei ausgeschalteter Lampe: Der Signalweg sagt, dass die Quelle selbst verlustbehaftet ist.</p></div>
+</div>
+</section>
+<section id="library">
+<div class="section-head">
+<h2>Eine Bibliothek, die mit einer echten Sammlung mithält.</h2>
+<p>Laufwerke kommen und gehen, Tags sind falsch, Box-Sets erscheinen als sechs Alben. Verus ist für die Sammlung gebaut, wie sie ist.</p>
+</div>
+<div class="two">
+<div>
+<h3>In der Bibliothek</h3>
+<ul class="list">
+<li><i></i><span><b>Zusammenführen.</b> Ziehen Sie ein Cover auf ein anderes, um die Discs eines Box-Sets oder ein geteiltes Album zu vereinen; das Ziel behält Titel und Cover, jeder Track behält seinen Interpreten, und der Katalog merkt es sich. Eine Compilation, deren Tracks verschiedene Interpreten nennen, ist von Anfang an ein Album.</span></li>
+<li><i></i><span><b>Korrekturen, die jeden Scan überstehen.</b> Berichtigen Sie Titel, Interpret, Jahr oder Cover am Album, und es wirkt bis zu den Tracks. Ein Album ohne Tags kann Titel, Interpret, Jahr und Tracknamen aus seinen Ordner- und Dateinamen übernehmen; Verus bietet das an, wenn es sie lesen kann. Das Schreiben der Korrekturen in die Tags der Dateien ist ein Schalter und standardmäßig aus.</span></li>
+<li><i></i><span><b>Cover, die der Musik folgen.</b> Cover werden den Dateien selbst zugeordnet, und für Alben ohne Cover findet Verus online Vorschläge, die Sie übernehmen oder überspringen.</span></li>
+<li><i></i><span><b>Alles schnell finden.</b> Alben, Interpreten, Tracks und Playlists, jeweils mit einem Register von A bis Z und einem Filter, der die Liste beim Tippen eingrenzt, und bei den Alben die Wahl zwischen SACD und DSD, Hi-Res, CD-Qualität oder verlustbehaftet. Hi-Res- und SACD-Alben tragen eine Marke auf dem Cover. Ein Suchfeld in der oberen Leiste durchsucht alles auf einmal.</span></li>
+<li><i></i><span><b>Die Bibliothek in Zahlen.</b> Eine Übersicht über das, was Sie haben: Alben, Interpreten und Tracks, Spieldauer, Größe auf der Platte und die Aufteilung nach Qualität, darunter die jüngsten Zugänge.</span></li>
+<li><i></i><span><b>Audio-Scan.</b> Misst, was eine Datei wirklich enthält: die genutzten Bits und wie weit das Signal hinaufreicht. Ein CD-Master, der als Hi-Res weiterverkauft wird, wird gefunden und markiert.</span></li>
+<li><i></i><span><b>Wechsellaufwerke.</b> Alben auf einem getrennten Laufwerk verschwinden aus den Regalen und kehren mit ihm zurück; nichts wird vergessen, und nichts wird in eine fehlende Datei hineingespielt.</span></li>
+<li><i></i><span><b>Überwachte Ordner.</b> Markieren Sie einen Ordner, und Verus übernimmt von selbst, was sich darin ändert, ohne dass ein Scan verlangt wird.</span></li>
+<li><i></i><span><b>Netzwerkspeicher.</b> Verus findet die NAS-Geräte in Ihrem Netzwerk, überlässt die Anmeldung dem System und nimmt einen freigegebenen Ordner wie jeden anderen in die Bibliothek auf; beim Start verbindet es die Freigabe erneut.</span></li>
+</ul>
+</div>
+<div>
+<h3>Während es spielt</h3>
+<ul class="list">
+<li><i></i><span><b>Ein Bildschirm für das, was läuft.</b> Das Cover groß, der Songtext, die Pegel über den ganzen Bildschirm, der Signalweg oder das Booklet des Albums, im Fenster oder im Vollbild.</span></li>
+<li><i></i><span><b>Pegelanzeige.</b> LED-Ketten mit achtundzwanzig Segmenten, abgelesen an der dekodierten Musik selbst, vor jeder Lautstärkeregelung: Der leuchtende Balken ist die Lautheit, ein Transient stößt ihn bis zur Spitze hoch, und die Spitze bleibt als einzelnes Segment stehen. Grün bis -6 dB, Bernstein bis 0, Rot darüber.</span></li>
+<li><i></i><span><b>Lückenlos, immer.</b> Live-Alben und durchgehende Mixe laufen ohne Naht durch, aus Dateien, Cue-Sheets oder Disc-Images gleichermaßen.</span></li>
+<li><i></i><span><b>Wiederholung und zufällige Reihenfolge.</b> Wiederholen Sie einen Track oder die ganze Warteschlange, oder hören Sie die Warteschlange in zufälliger Reihenfolge, jeden Track einmal, und kehren Sie zur eigenen Reihenfolge zurück, wenn Sie genug haben.</span></li>
+<li><i></i><span><b>Songtext beim Hören.</b> Aus den Tags der Datei, einer .lrc-Datei daneben oder online von LRCLIB, zur Musik getaktet, wenn die Quelle Zeitangaben hat. Fehlt der Text oder ist er falsch, durchsuchen Sie LRCLIB im Track-Editor, lesen die Fassungen und wählen eine.</span></li>
+<li><i></i><span><b>Lautstärkeangleichung, wenn Sie sie wollen.</b> Alben oder Tracks in gleicher Lautheit, standardmäßig aus, und die Lampe erlischt, solange sie an ist.</span></li>
+<li><i></i><span><b>Streamer und Netzwerk-DACs.</b> Schicken Sie die Warteschlange an einen UPnP- oder DLNA-Player in Ihrem Netzwerk. Er bekommt die Datei unberührt, und der Signalweg sagt das.</span></li>
+<li><i></i><span><b>Jeder Browser.</b> Die Oberfläche wird vom Player selbst ausgeliefert, so ist auch ein Laptop oder Tablet im selben Netzwerk eine Fernbedienung.</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section id="download">
+<div class="section-head">
+<h2>Version 1.0, kostenlos für den privaten Gebrauch</h2>
+<p>Version 1.0 ist kostenlos, für den privaten Gebrauch auf Ihren eigenen Geräten, ohne Einschränkungen. Spätere Versionen können zu anderen Bedingungen angeboten werden. Was diese im Gegenzug erbittet, ist Ihre Rückmeldung. Die Oberfläche gibt es auf Englisch, Deutsch, Spanisch und Französisch.</p>
+</div>
+<div class="downloads">
+<div class="dl">
+<div class="name">macOS<small>Apple Silicon, macOS 11 oder neuer</small></div>
+<p>Ein Installationsprogramm, das eine frühere Version von selbst ersetzt, von Apple signiert und notarisiert.</p>
+<div class="get"><a class="btn primary" data-asset=".pkg .dmg" href="https://github.com/michaelabrowne/VerusFree/releases/latest">Download für Mac</a> <span class="ver">Neueste Version</span></div>
+</div>
+<div class="dl">
+<div class="name">Windows<small>Windows 10 und 11, 64 Bit</small></div>
+<p>Ein Installationsprogramm mit WASAPI-Ausgabe im exklusiven Modus. Es ist noch nicht signiert, deshalb verlangt SmartScreen beim ersten Mal „Weitere Informationen, Trotzdem ausführen“.</p>
+<div class="get"><a class="btn primary" data-asset="-setup.exe" href="https://github.com/michaelabrowne/VerusFree/releases/latest">Download für Windows</a> <span class="ver">Neueste Version</span></div>
+</div>
+</div>
+<p class="fine">Version 1.0 der Anwendungen darf für private Zwecke kostenlos genutzt und nicht weiterverbreitet werden; die vollständigen Bedingungen stehen in der Lizenz, die jedem Download beiliegt. Verus greift nur für zwei Dinge über Ihr eigenes Netzwerk hinaus, und beide steuern Sie selbst: Songtexte von lrclib.net, solange dieser Schalter an ist, und Cover-Vorschläge von MusicBrainz, wenn Sie danach fragen. Es gibt keine Telemetrie.</p>
+<p class="fine" style="margin-top:10px">Frühere Versionen und was sich jeweils geändert hat, stehen auf <a href="https://github.com/michaelabrowne/VerusFree/releases">GitHub</a>. Das <a href="guide.de.html">Benutzerhandbuch</a> behandelt die Installation, das Hinzufügen Ihrer Musik und das Ordnen der Bibliothek; die <a href="Verus-brochure.de.pdf">Broschüre</a> ist die Fassung auf zwei Seiten.</p>
+</section>
+<section id="feedback">
+<div class="section-head">
+<h2>Sagen Sie mir, was Sie hören.</h2>
+<p>Verus wird von einem einzigen Entwickler gemacht, Michael Browne, für eine Sammlung, die Ihrer sehr ähnlich ist. Version 1.0 ist kostenlos, weil Verus jetzt vor allem eines braucht: benutzt zu werden. Welche DACs sich gut verhalten, welche Rips sich nicht öffnen lassen, was die Pegel zeigen sollten.</p>
+</div>
+<p class="fine" style="margin-top:0">Schreiben Sie an <span class="mono" style="color:var(--text)">michael@vigildq.com</span>, mit der Version, Ihrer Plattform und Ihrem DAC. Die Antwort kommt vom Entwickler, nicht von einem Formular.</p>
+</section>
+</main>
+<footer><span>Verus. Copyright © 2026 Michael Browne. Alle Rechte vorbehalten.</span> <span><a href="guide.de.html">Benutzerhandbuch</a> · <a href="Verus-brochure.de.pdf">Broschüre</a> · <a href="#download">Download</a> · <a href="#feedback">Rückmeldung</a></span></footer>
+</div>
+<script>
+  // The download buttons lead to the latest release on GitHub. When GitHub answers, each
+  // button is pointed at its own file there, with the version and size under it, so the page
+  // needs no edit when a release comes out. Without an answer the buttons keep their link
+  // to the release page, which is always the current one.
+  (function () {
+    var buttons = document.querySelectorAll("a[data-asset]");
+    if (!buttons.length || !window.fetch) return;
+    var files = "https://github.com/michaelabrowne/VerusFree/releases/download/";
+    fetch("https://api.github.com/repos/michaelabrowne/VerusFree/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (release) {
+        if (!release || !Array.isArray(release.assets)) return;
+        var version = String(release.tag_name || "").replace(/^v/, "");
+        Array.prototype.forEach.call(buttons, function (button) {
+          // the endings a button will take, the one it would rather have first
+          var endings = button.getAttribute("data-asset").split(" ");
+          var file;
+          for (var i = 0; i < endings.length && !file; i++) {
+            var ending = endings[i];
+            file = release.assets.filter(function (a) {
+              return typeof a.name === "string" && a.name.slice(-ending.length) === ending;
+            })[0];
+          }
+          if (!file || String(file.browser_download_url).indexOf(files) !== 0) return;
+          button.href = file.browser_download_url;
+          var note = button.parentNode.querySelector(".ver");
+          // the word and the decimal mark of the page's own language
+          var page = document.documentElement;
+          var size = (file.size / 1048576).toLocaleString(page.lang || "en", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+          if (note && version) note.textContent = (page.getAttribute("data-version-word") || "Version") + " " + version + ", " + size + " MB";
+        });
+      })
+      .catch(function () {});
+  })();
+
+  // The artwork tile: a quiet generative cover, so the panel shows a real-looking album
+  // without borrowing anyone's.
+  (function () {
+    var c = document.getElementById("cover"), ctx = c.getContext("2d"), w = c.width, h = c.height;
+    var g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#1f3340"); g.addColorStop(1, "#0d1216");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    for (var i = 0; i < 9; i++) {
+      ctx.beginPath();
+      ctx.arc(w * 0.62, h * 0.58, 14 + i * 13, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.strokeStyle = "rgba(143,183,201," + (0.55 - i * 0.05) + ")";
+      ctx.lineWidth = 2.2; ctx.stroke();
+    }
+    var sun = ctx.createRadialGradient(w * 0.3, h * 0.32, 2, w * 0.3, h * 0.32, 46);
+    sun.addColorStop(0, "rgba(224,168,72,.95)"); sun.addColorStop(1, "rgba(224,168,72,0)");
+    ctx.fillStyle = sun; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "rgba(236,236,241,.85)";
+    ctx.font = "500 11px IBM Plex Mono, monospace";
+    ctx.fillText("LOW TIDE", 14, h - 16);
+  })();
+
+  // The level meters: the same hi-fi ladder Verus draws, fed by a made-up programme rather
+  // than the engine. Twenty-eight segments per channel, dense near the top and sparse below,
+  // green to -6 dB, amber to 0, red over, with a held peak.
+  (function () {
+    var el = document.getElementById("meters");
+    var ctx = el.getContext("2d");
+    var LADDER = [-60, -50, -45, -40, -35, -30, -25, -20, -18, -16, -14, -12, -10, -9, -8, -7, -6, -5, -4, -3, -2.5, -2, -1.5, -1, -0.5, 0, 1, 2], TOP = 3, FLOOR = -60;
+    var LABELS = [[0, "0"], [-3, "-3"], [-6, "-6"], [-10, "-10"], [-20, "-20"], [-60, "-∞"]];
+    var colours = { g: "#35f26b", a: "#ffb400", r: "#ff2a2a", text: "#70707b", line: "rgba(255,255,255,.1)" };
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var ch = [{ rms: -14, peak: -8, hold: -6, holdUntil: 0 }, { rms: -16, peak: -9, hold: -7, holdUntil: 0 }];
+    var bar = 9, gap = 5, letter = 14, labelsH = 14;
+    var t0 = performance.now(), last = t0;
+
+    function programme(now, c) {
+      // a slow phrase with a beat on top; the channels differ a little
+      var t = now / 1000 + c * 0.37;
+      var phrase = -16 + 7 * Math.sin(t * 0.35) + 2.5 * Math.sin(t * 1.1 + c);
+      var beat = Math.max(0, Math.sin(t * 2.2 * Math.PI)) ;
+      beat = Math.pow(beat, 6) * 9;
+      return { rms: phrase + beat * 0.6, peak: phrase + beat + 5 + 1.5 * Math.sin(t * 3.3) };
+    }
+
+    function size() {
+      var width = Math.min(el.parentElement.clientWidth, 420);
+      var dpr = window.devicePixelRatio || 1;
+      var height = labelsH + 2 * bar + gap + 6;
+      el.width = Math.round(width * dpr); el.height = Math.round(height * dpr);
+      el.style.width = width + "px"; el.style.height = height + "px";
+      return { width: width, height: height, dpr: dpr };
+    }
+
+    function draw(now) {
+      var s = size();
+      var dt = Math.min(0.1, (now - last) / 1000); last = now;
+      ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
+      ctx.clearRect(0, 0, s.width, s.height);
+      var n = LADDER.length, start = letter, len = s.width - letter - 6, pitch = len / n, seg = pitch * 0.72;
+      ctx.font = "500 10px IBM Plex Mono, monospace"; ctx.textBaseline = "middle"; ctx.textAlign = "center";
+      LABELS.forEach(function (l) {
+        var x = Math.round(start + LADDER.indexOf(l[0]) * pitch) + 0.5;
+        ctx.strokeStyle = colours.line; ctx.beginPath(); ctx.moveTo(x, labelsH - 3); ctx.lineTo(x, labelsH - 1); ctx.stroke();
+        ctx.fillStyle = colours.text; ctx.fillText(l[1], x, 6);
+      });
+      for (var c = 0; c < 2; c++) {
+        var m = ch[c];
+        if (!still) {
+          var p = programme(now, c);
+          m.rms = p.rms > m.rms ? m.rms + (p.rms - m.rms) * Math.min(1, dt * 40) : Math.max(p.rms, m.rms - 24 * dt);
+          m.peak = p.peak > m.peak ? p.peak : Math.max(p.peak, m.peak - 30 * dt);
+          if (p.peak >= m.hold - 0.01) { m.hold = p.peak; m.holdUntil = now + 1500; }
+          else if (now > m.holdUntil) m.hold = Math.max(FLOOR, m.hold - 12 * dt);
+        }
+        var y = labelsH + c * (bar + gap);
+        for (var i = 0; i < n; i++) {
+          var low = LADDER[i], high = i + 1 < n ? LADDER[i + 1] : TOP;
+          var colour = low >= -0.001 ? colours.r : low >= -6.001 ? colours.a : colours.g;
+          var lit = m.rms > low, held = m.hold >= low && m.hold < high;
+          var x = start + i * pitch + (pitch - seg) / 2;
+          ctx.shadowBlur = 0;
+          if (lit || held) { ctx.shadowColor = colour; ctx.shadowBlur = 8; ctx.globalAlpha = 1; }
+          else ctx.globalAlpha = 0.14;
+          ctx.fillStyle = colour; ctx.fillRect(x, y, seg, bar);
+        }
+        ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+        ctx.fillStyle = colours.text; ctx.textAlign = "left";
+        ctx.fillText(c === 0 ? "L" : "R", 1, y + bar / 2);
+        ctx.textAlign = "center";
+      }
+      if (!still) requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+    window.addEventListener("resize", function () { if (still) requestAnimationFrame(draw); });
+  })();
+</script>
+</body>
+</html>

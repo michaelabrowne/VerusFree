@@ -75,6 +75,10 @@
   nav a { text-decoration: none; }
   nav a:hover { color: var(--text); }
   @media (max-width: 640px) { nav { display: none; } }
+  /* the page in the other languages */
+  .langs { display: flex; justify-content: flex-end; gap: 18px; font-size: 13px; color: var(--text-3); margin-top: -8px; }
+  .langs a { text-decoration: none; }
+  .langs a:hover { color: var(--text); }
 
   /* hero */
   .hero { padding-block: 44px 28px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; }
@@ -207,6 +211,7 @@
       <a href="#feedback">Feedback</a>
     </nav>
   </header>
+  <div class="langs" data-keep><a data-lang href="index.html">English</a><a data-lang href="index.de.html">Deutsch</a><a data-lang href="index.es.html">Español</a><a data-lang href="index.fr.html">Français</a></div>
 
   <main id="top">
     <div class="hero">
@@ -393,7 +398,10 @@
           if (!file || String(file.browser_download_url).indexOf(files) !== 0) return;
           button.href = file.browser_download_url;
           var note = button.parentNode.querySelector(".ver");
-          if (note && version) note.textContent = "Version " + version + ", " + (file.size / 1048576).toFixed(1) + " MB";
+          // the word and the decimal mark of the page's own language
+          var page = document.documentElement;
+          var size = (file.size / 1048576).toLocaleString(page.lang || "en", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+          if (note && version) note.textContent = (page.getAttribute("data-version-word") || "Version") + " " + version + ", " + size + " MB";
         });
       })
       .catch(function () {});

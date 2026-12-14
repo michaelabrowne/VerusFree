@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html data-version-word="Versión" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Guía de usuario de Verus</title>
+<meta content="Cómo instalar Verus, añadir tu música, reproducirla bit a bit y poner en orden la biblioteca." name="description"/>
+<link href="icon.svg" rel="icon" type="image/svg+xml"/>
+<link href="icon.png" rel="apple-touch-icon"/>
+<link href="fonts.css" rel="stylesheet"/>
+<style>
+  /* The guide: a contents column that stays put on wide screens and one measure of text.
+     Dark like the site on screen; black on white when printed or saved as a PDF. */
+  :root {
+    color-scheme: dark;
+    --bg: #111114; --panel: #17171b; --line: rgba(255,255,255,.1);
+    --text: #ececf1; --text-2: #b4b4be; --text-3: #7c7c88; --amber: #e0a848; --steel: #8fb7c9;
+    --display: "Sora", "Avenir Next", system-ui, sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+  a { color: var(--amber); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+  header { max-width: 1040px; margin: 0 auto; padding: 28px 24px 0; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-family: var(--display); font-weight: 600; font-size: 18px; }
+  .brand svg { width: 34px; height: 34px; display: block; }
+  h1 { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 6vw, 52px); line-height: 1.08; letter-spacing: -0.02em; margin: 56px 0 12px; }
+  .lede { color: var(--text-2); font-size: 18px; max-width: 60ch; margin: 0; }
+  .version { font-family: var(--mono); font-size: 13px; color: var(--text-3); margin-top: 14px; }
+  .langs { display: flex; gap: 18px; font-size: 13px; margin-top: 14px; }
+  .langs a { color: var(--text-3); text-decoration: none; }
+  .langs a:hover { color: var(--amber); }
+  @media print { .langs { display: none; } }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 24px 80px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; }
+  nav { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+  nav ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+  nav a { display: block; padding: 5px 0 5px 16px; color: var(--text-2); text-decoration: none; }
+  nav a:hover { color: var(--amber); }
+  main { max-width: 68ch; }
+  section { padding-top: 8px; margin-bottom: 44px; scroll-margin-top: 16px; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: 26px; letter-spacing: -0.01em; margin: 0 0 14px; padding-top: 28px; border-top: 1px solid var(--line); }
+  section:first-child h2 { border-top: 0; padding-top: 0; }
+  h3 { font-family: var(--display); font-weight: 600; font-size: 17px; margin: 26px 0 8px; }
+  p, ul, ol, dl { margin: 0 0 14px; color: var(--text-2); }
+  b { color: var(--text); font-weight: 500; }
+  ul, main ol { padding-left: 22px; }
+  li { margin-bottom: 5px; }
+  dt { color: var(--text); font-weight: 500; margin-top: 12px; }
+  dd { margin: 2px 0 0; }
+  .m { font-family: var(--mono); font-size: 0.88em; color: var(--steel); overflow-wrap: anywhere; }
+  .note { border-left: 2px solid var(--amber); padding: 2px 0 2px 14px; color: var(--text); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); color: var(--text-2); }
+  th { color: var(--text-3); font-weight: 500; }
+  footer { max-width: 1040px; margin: 0 auto; padding: 0 24px 48px; color: var(--text-3); font-size: 13px; }
+  @media (max-width: 800px) {
+    .wrap { grid-template-columns: 1fr; gap: 28px; }
+    nav { position: static; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print {
+    :root { color-scheme: light; --bg: #fff; --line: #d6d6dc; --text: #111114; --text-2: #2c2c33; --text-3: #6a6a74; --amber: #8a5a00; --steel: #1f5a73; }
+    body { font-size: 10.5pt; line-height: 1.5; }
+    header { padding: 0; }
+    h1 { margin-top: 36pt; }
+    .wrap { display: block; padding: 20pt 0 0; }
+    nav { position: static; margin-bottom: 20pt; break-after: page; }
+    main { max-width: none; }
+    h2 { break-after: avoid; } h3, dt { break-after: avoid; } dd, li, tr { break-inside: avoid; }
+    footer { padding: 0; }
+  }
+  @page { size: A4; margin: 18mm; }
+</style>
+</head>
+<body>
+<header>
+<a aria-label="Verus" class="brand" href="index.es.html">
+<svg aria-hidden="true" viewbox="0 0 64 64">
+<defs>
+<lineargradient id="vg" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#8fb7c9"></stop>
+<stop offset="1" stop-color="#e0a848"></stop>
+</lineargradient>
+<radialgradient id="lg">
+<stop offset="0" stop-color="#ffd27a"></stop>
+<stop offset="0.5" stop-color="#e0a848"></stop>
+<stop offset="1" stop-color="#e0a848" stop-opacity="0"></stop>
+</radialgradient>
+</defs>
+<rect fill="#1b1b20" height="60" rx="15" stroke="rgba(255,255,255,.1)" width="60" x="2" y="2"></rect>
+<circle cx="32" cy="32" fill="none" r="23" stroke="#8fb7c9" stroke-dasharray="0.1 4.6" stroke-linecap="round" stroke-opacity=".55" stroke-width="1.6"></circle>
+<path d="M19 20 L32 42 L45 20" fill="none" stroke="url(#vg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path>
+<circle cx="32" cy="43" fill="url(#lg)" opacity=".9" r="9"></circle>
+<circle cx="32" cy="43" fill="#ffd27a" r="3.6"></circle>
+</svg>
+      Verus
+    </a>
+<h1>Guía de usuario</h1>
+<p class="lede">Cómo instalar Verus, añadir tu música, reproducirla bit a bit y poner en orden la biblioteca.</p>
+<p class="version">Para la versión 1.0.4 en macOS y Windows</p>
+<div class="langs" data-keep=""><a data-lang="" href="guide.html">English</a><a data-lang="" href="guide.de.html">Deutsch</a><a data-lang="" href="guide.es.html">Español</a><a data-lang="" href="guide.fr.html">Français</a></div>
+</header>
+<div class="wrap">
+<nav aria-label="Contenido"><ol><li><a href="#start">Primeros pasos</a></li><li><a href="#browse">Encontrar música</a></li><li><a href="#play">Reproducir</a></li><li><a href="#lamp">La luz bit-perfect</a></li><li><a href="#fix">Poner en orden la biblioteca</a></li><li><a href="#lists">Listas</a></li><li><a href="#remote">Teléfonos, navegadores y otras habitaciones</a></li><li><a href="#platform">Qué esperar en cada plataforma</a></li><li><a href="#data">Tus datos y tu privacidad</a></li><li><a href="#trouble">Cuando algo no va bien</a></li></ol></nav>
+<main><section id="start"><h2>Primeros pasos</h2>
+<p>Verus es un reproductor de música para una colección que guardas en tus propios discos. Reproduce cada archivo exactamente como se hizo, te muestra todo el camino del archivo al DAC y te avisa cuando algo en ese camino cambia una muestra.</p>
+<h3>Instalación</h3>
+<dl>
+<dt>Mac</dt><dd>Abre el instalador (el archivo <span class="m">.pkg</span>) y sigue los pasos: cierra un Verus en marcha, sustituye una versión anterior y deja tu biblioteca como está. Si prefieres hacerlo a mano, abre la imagen de disco (<span class="m">.dmg</span>) y arrastra Verus a Aplicaciones. Los dos están firmados y notarizados por Apple, así que se abren como cualquier otra descarga.</dd>
+<dt>Windows</dt><dd>Ejecuta el programa de instalación. Instala para todos los usuarios en <span class="m">C:\Program Files\Verus</span> y pide permisos de administrador. La versión 1.0 no está firmada, así que SmartScreen muestra «Windows protegió su PC»: elige Más información y luego Ejecutar de todas formas.</dd>
+</dl>
+<h3>Idioma</h3>
+<p>Verus sigue el idioma de tu sistema: inglés, alemán, español o francés. La bandera de la barra superior lo cambia. El texto de la ruta de señal sigue en inglés.</p>
+<h3>Añadir tu música</h3>
+<ol>
+<li>Abre <b>Carpetas de música</b> al pie de la barra lateral.</li>
+<li>Pulsa <b>Elegir una carpeta</b> (o escribe la ruta) y luego <b>Añadir y escanear</b>. El botón de carpeta de la barra superior abre el mismo selector desde cualquier página.</li>
+<li>Verus lee las etiquetas, los índices de los SACD y las carátulas. El aviso de arriba muestra el progreso, y los álbumes aparecen según se leen.</li>
+</ol>
+<h3>Música en un NAS o en otro ordenador</h3>
+<p>Verus reproduce desde una carpeta compartida una vez que tu ordenador está conectado a ella. En la página Carpetas de música, <b>Almacenamiento en red</b> muestra lo que Verus ha encontrado en tu red y lo que ya está conectado.</p>
+<ol>
+<li>Pulsa <b>Conectar</b> junto a un NAS de la lista, o escribe su nombre o dirección (<span class="m">nas</span>, <span class="m">nas/music</span>) y pulsa Conectar.</li>
+<li>En el ordenador donde funciona Verus se abre la ventana del propio sistema. Inicia sesión y elige el recurso compartido. El sistema guarda la contraseña; Verus nunca la ve.</li>
+<li>El recurso aparece en «Conectados a este ordenador». Pulsa <b>Añadir y escanear</b>.</li>
+</ol>
+<p>Después Verus vuelve a conectar el recurso por sí solo al arrancar. Si el NAS está apagado, sus álbumes se apartan y vuelven cuando vuelve él; junto a la carpeta aparece un botón <b>Reconectar</b>. Cuenta con que el primer escaneo tarde más que desde un disco interno, y más aún por wifi.</p>
+<p>Puedes añadir tantas carpetas como quieras. <b>Buscar cambios</b> lee solo los archivos nuevos o cambiados. <b>Reescanear todo</b> vuelve a leer cada archivo y a buscar las carátulas.</p>
+<p>Pulsa <b>Vigilar</b> junto a una carpeta y Verus la mira cada medio minuto y añade por sí solo lo que haya cambiado, incluido lo que cambió mientras Verus estaba cerrado. Un archivo reescrito en su sitio sin que cambie su carpeta no se detecta; Buscar cambios lo recoge.</p>
+<p class="note">Verus nunca mueve, renombra ni borra tus archivos de música. Solo cambia un archivo cuando activas la escritura de etiquetas (consulta <a href="#fix">Poner en orden la biblioteca</a>).</p>
+</section><section id="browse"><h2>Encontrar música</h2>
+<p>La barra lateral está en secciones: <b>Biblioteca</b> (Álbumes, Artistas, Pistas y Resumen), <b>Escucha</b> (En reproducción y Cola), tus <b>Listas</b> y, al pie, Carpetas de música y Ajustes. La búsqueda es el campo de la barra de arriba. En un teléfono las opciones principales están abajo.</p>
+<dl>
+<dt>Álbumes</dt><dd>Ordena por título (el orden con el que empieza Verus), por artista, por año o por añadidos recientemente; tu elección se recuerda. El encabezado y los filtros siguen a la vista mientras te desplazas, y al volver de un álbum regresas al mismo sitio. El filtro <b>Mostrar</b> reduce la cuadrícula a SACD y DSD, Hi-Res, calidad CD o con pérdida.</dd>
+<dt>Marcas en las carátulas</dt><dd>Una marca ámbar <b>Hi-Res</b> significa PCM por encima de 16 bits o de 48 kHz. Una marca color acero <b>SACD</b> o <b>DSD</b> significa una fuente DSD.</dd>
+<dt>De la A a la Z</dt><dd>Las listas largas llevan una tira de letras en el lateral. Haz clic en una letra, o arrastra por la tira, para saltar allí. Una letra atenuada no tiene nada debajo y te lleva a la siguiente que sí. En Álbumes la tira aparece cuando ordenas por artista o por título.</dd>
+<dt>Pistas</dt><dd>Todas las pistas de la biblioteca, una letra cada vez.</dd>
+<dt>Filtrar</dt><dd>Álbumes, Artistas, Pistas y Listas tienen cada uno un pequeño campo <b>Filtrar</b> arriba a la derecha. Escribe unas letras y la lista se reduce mientras escribes; Escape o la cruz lo vacían. Cada filtro mira una cosa: nombres de álbum en Álbumes, nombres de artista en Artistas, títulos de pista en Pistas, nombres de lista en Listas. En Pistas recorre todos los títulos, sea cual sea su letra, y muestra hasta 300 coincidencias. Para buscar una palabra en todas partes a la vez, usa Buscar.</dd>
+<dt>Buscar</dt><dd>El campo de la barra superior encuentra álbumes, artistas y pistas a la vez mientras escribes. <span class="m">Cmd K</span> en un Mac o <span class="m">Ctrl K</span> en Windows lleva directamente a él; Escape lo vacía.</dd>
+<dt>Resumen</dt><dd>La biblioteca en cifras: álbumes, artistas y pistas, tiempo de reproducción, tamaño en disco y cómo se reparten los álbumes por calidad, con los álbumes añadidos más recientemente debajo.</dd>
+</dl>
+</section><section id="play"><h2>Reproducir</h2>
+<p>Abre un álbum y pulsa <b>Reproducir</b>, o pulsa <b>Añadir a la cola</b> para ponerlo detrás de lo que ya está en espera. Cualquier pista suelta se puede reproducir o poner en cola desde su fila. Una carátula o la fila de una pista bajo el puntero también llevan un pequeño botón de cola, y la página de una lista también.</p>
+<p>En la página de un álbum el encabezado se queda donde está y las pistas se desplazan por debajo. A medida que avanza la música, la lista se desplaza lo justo para mantener a la vista la pista que suena.</p>
+<p>La barra de abajo muestra lo que suena: la carátula, el título y el artista, y una línea con el formato del archivo y el tiempo. Haz clic en la carátula o en el título para ir a donde suena la música: su álbum y lista de pistas, o la lista si empezaste desde una, con la pista que suena a la vista. En el centro están anterior, reproducir o pausa, siguiente y detener. A la derecha está la cadena de señal como una fila de pequeñas etiquetas, cada una con un punto encendido (verde para un eslabón que no toca las muestras, ámbar para uno que las cambia), y luego la luz bit-perfect; debajo, el volumen. Cuando varias cosas cambian las muestras se cuentan en una sola etiqueta («3 changes»), y en una ventana estrecha solo se muestra esa etiqueta. La barra abre tres paneles:</p>
+<dl>
+<dt>Cola</dt><dd>Lo que suena después. Ábrela desde <b>Cola</b> en la barra lateral, que también muestra cuántas pistas hay en espera, o desde la barra del reproductor. Quita elementos uno a uno o vacíala entera.</dd>
+<dt>Letra</dt><dd>La letra de las etiquetas del archivo, o de un archivo <span class="m">.lrc</span> o <span class="m">.txt</span> a su lado. Las letras sincronizadas siguen la música. Con <b>Buscar letras en línea</b> activado en Ajustes, Verus también pregunta a LRCLIB.</dd>
+<dt>Ruta de señal</dt><dd>Pulsa la cadena o la luz. Cada etapa entre el archivo y el dispositivo, completa, en la columna de la derecha; con la cola o la letra abiertas se coloca debajo. Consulta <a href="#lamp">La luz bit-perfect</a>.</dd>
+</dl>
+<p>La reproducción es sin pausas: las pistas que se encadenan en el disco se encadenan aquí, desde archivos, hojas cue e imágenes de disco por igual.</p>
+<h3>Repetición y orden aleatorio</h3>
+<h3>La pantalla En reproducción</h3>
+<p><b>En reproducción</b> en la barra lateral, o el botón de la barra del reproductor que parece una pila de tarjetas, abre una pantalla dedicada a lo que suena. Una fila en la parte superior elige cómo verlo, y Verus recuerda la elección:</p>
+<dl>
+<dt>Carátula</dt><dd>La carátula tan grande como permite la ventana, con el título, el artista y el formato debajo.</dd>
+<dt>Carátula y pistas</dt><dd>La carátula junto a la cola, con la pista que suena marcada. Haz clic en una pista para reproducirla.</dd>
+<dt>Letra</dt><dd>La letra en grande y centrada. Las letras sincronizadas siguen la música.</dd>
+<dt>Carátula y letra</dt><dd>La carátula a un lado, la letra al otro.</dd>
+<dt>Medidores</dt><dd>Los dos medidores de nivel dibujados a toda pantalla.</dd>
+<dt>Señal</dt><dd>La ruta de señal como una cadena de cajas del archivo al DAC, bajo la luz, con las cifras del búfer y el archivo que se reproduce.</dd>
+<dt>Libreto</dt><dd>Las demás imágenes guardadas con el álbum: la contraportada, los escaneos del libreto. Verus mira en la carpeta del álbum y en subcarpetas llamadas Scans, Artwork, Booklet, Covers y similares. Recórrelas con las flechas, las teclas de flecha o la tira de debajo.</dd>
+</dl>
+<p><b>Pantalla completa</b> da a cualquiera de estas vistas toda la pantalla, para un televisor o un segundo monitor; los controles se desvanecen tras unos segundos sin mover el puntero y vuelven cuando se mueve. Escape sale de la pantalla completa, y un segundo Escape cierra la pantalla. Ir a Álbumes o a cualquier otro sitio de la barra lateral también la cierra.</p>
+<p>Hay dos pequeños botones en la barra del reproductor junto a lo que suena, y otra vez en cada lista de pistas: las páginas de álbum y de lista, la lista Pistas y la cola. Son los mismos dos interruptores los pulses donde los pulses, y Verus los recuerda.</p>
+<dl>
+<dt>Orden aleatorio</dt><dd>Reproduce lo que está en cola en orden aleatorio, cada pista una vez. Lo que ya ha sonado se queda donde está, así que Anterior sigue volviendo atrás. Con él activado, <b>Reproducir</b> en un álbum o lista empieza por cualquier pista; un doble clic en una pista empieza por esa. Al desactivarlo la cola vuelve a su propio orden.</dd>
+<dt>Repetición</dt><dd>Pulsa una vez para repetir toda la cola, otra para repetir la pista que suena, otra para desactivar. Una pista o un álbum repetidos siguen sin pausa, como cualquier otra unión.</dd>
+</dl>
+<h3>Medidores de nivel</h3>
+<p>Dos escalas LED de veintiocho segmentos cada una muestran el nivel de la música tal como se decodifica, antes de cualquier control de volumen, así que leen la grabación y no tu nivel de escucha. El verde llega hasta -6 dB, el ámbar de -6 a 0, el rojo por encima de 0; los pasos son de medio decibelio cerca de lo alto, donde importa, y más anchos más abajo. El tramo encendido es la sonoridad. Un pico repentino lo lanza hasta el pico por un instante, como salta la aguja de un medidor rápido, y cae enseguida; el pico en sí queda como un solo segmento encendido, sostenido un momento antes de caer. En Ajustes elige si están arriba a la derecha, tumbados sobre la barra del reproductor o apagados.</p>
+</section><section id="lamp"><h2>La luz bit-perfect</h2>
+<p>La luz solo se enciende cuando se cumple todo esto:</p>
+<ul>
+<li>la fuente es sin pérdida, de enteros y de no más de 24 bits;</li>
+<li>nada la convierte por el camino: ni remuestreo, ni DSD a PCM, ni volumen por software;</li>
+<li>la salida es exclusiva, así que no se mezcla ninguna otra aplicación;</li>
+<li>el volumen del dispositivo está al 100 %;</li>
+<li>el dispositivo va por cable. Bluetooth y AirPlay comprimen el audio por el camino, así que con ellos la luz sigue apagada sea cual sea el archivo.</li>
+</ul>
+<p>Cuando la luz está apagada, el panel de la ruta de señal nombra la etapa que cambió las muestras y por qué. No se oculta nada: si Verus convierte, lo dice.</p>
+<h3>Ajustes de salida</h3>
+<dl>
+<dt>Dispositivo de salida</dt><dd>Elige tu DAC. Los cambios se aplican en la pista siguiente, o al momento si algo está sonando.</dd>
+<dt>Acceso exclusivo</dt><dd>Toma el dispositivo solo para Verus, para que la frecuencia de muestreo siga a la música. Déjalo activado para un DAC.</dd>
+<dt>Remuestrear si hace falta</dt><dd>Cuando el dispositivo no puede funcionar a la frecuencia de la música, Verus convierte a la más cercana que tiene en lugar de rechazar la pista. La luz sigue apagada y la ruta de señal lo muestra. Verus nunca remuestrea una frecuencia que el dispositivo puede aceptar.</dd>
+<dt>Volumen del dispositivo</dt><dd>El deslizador mueve el control propio del dispositivo. Al 100 % las muestras pasan intactas. Un DAC o amplificador con su propio mando es mejor dejarlo aquí.</dd>
+<dt>Volumen por software</dt><dd>El deslizador escala las muestras antes del dispositivo. Para dispositivos sin control propio. Nunca es bit-perfect por debajo del 100 %, y no toca el DSD enviado como DoP.</dd><dt>Nivelación de volumen</dt><dd>Apagada salvo que la actives. <b>Por álbum</b> reproduce los álbumes igual de fuerte y conserva el equilibrio entre las pistas de cada uno; <b>Por pista</b> reproduce cada pista igual de fuerte, lo que va bien con colas y listas mezcladas. Trabaja con la sonoridad que mide el <a href="#fix">análisis de audio</a>, así que mide antes la biblioteca: las pistas aún sin medir suenan tal cual. La música fuerte se baja a -18 LUFS; la suave se sube solo hasta donde permiten sus picos, así que nada satura. La nivelación cambia las muestras, así que la luz está apagada en cada pista que toca y la ruta de señal indica la ganancia. Se aplica desde la pista siguiente, en la salida propia del ordenador; el DSD enviado como DoP y la música enviada a un reproductor de red nunca se tocan.</dd>
+</dl>
+<h3>DSD</h3>
+<dl>
+<dt>DoP</dt><dd>El flujo DSD viaja sin cambios dentro de tramas PCM. El DAC debe aceptar DoP, como hace la mayoría de los DAC USB. DSD64 va a 176,4 kHz y DSD128 a 352,8 kHz.</dd>
+<dt>Convertir a PCM</dt><dd>Para un DAC sin entrada DSD. La conversión tiene pérdida por naturaleza y queda marcada en la ruta de señal.</dd>
+</dl>
+</section><section id="fix"><h2>Poner en orden la biblioteca</h2>
+<p>Abre un álbum y pulsa <b>Editar</b> para corregir su título, artista del álbum, año, género o carátula. Cada pista tiene su propia edición de título, artista, compositor, número de pista y disco. Las correcciones se guardan en el catálogo de Verus y sobreviven a todos los escaneos.</p>
+<h3>Nombres a partir de carpetas y archivos</h3>
+<p>Cuando un álbum no tiene etiquetas, Verus lo lista con el nombre de su carpeta y «Unknown Artist», y sus pistas con los nombres de sus archivos. Si los nombres sirven, el diálogo Editar hace dos ofertas separadas:</p>
+<dl>
+<dt>El nombre de la carpeta sugiere</dt><dd>Un título, un artista del álbum y un año leídos de la carpeta, por ejemplo de <span class="m">Miles Davis - Kind of Blue (1959)</span> o <span class="m">Miles Davis/Kind of Blue</span>. <b>Rellenar abajo</b> los pone en los campos, donde aún puedes cambiarlos antes de guardar.</dd>
+<dt>Los nombres de archivo dan a las pistas un título o un número</dt><dd>Leídos de nombres como <span class="m">01 - So What</span>, <span class="m">02. Freddie Freeloader</span> o <span class="m">2-05 Title</span>. El botón nombra esas pistas al momento.</dd>
+</dl>
+<p>Solo se rellenan los huecos. Lo que vino de una etiqueta no se toca. Los álbumes contenidos en un solo archivo (imágenes SACD, copias con hoja cue) no reciben oferta de pistas.</p>
+<h3>Letra</h3>
+<p>Cuando la letra falta o está mal, abre el diálogo de edición de una pista (Más, Editar) y pulsa <b>Buscar la letra en línea</b>. Verus lista las entradas que LRCLIB tiene para el título y el artista, con el álbum, la duración y si la letra está sincronizada con la música; la entrada cuya duración coincide con tu pista va primero. Lee la letra a la derecha y pulsa <b>Aceptar</b>. <b>Olvidar la letra guardada</b> descarta lo que se conserva para la pista, de modo que la siguiente consulta empieza de nuevo por la letra del propio archivo.</p>
+<h3>Carátulas</h3>
+<dl>
+<dt>Elegir una imagen de carátula</dt><dd>Cualquier JPEG, PNG o WebP tuyo.</dd>
+<dt>Buscar una carátula en línea</dt><dd>Sugerencias de MusicBrainz y de Cover Art Archive. Una búsqueda puede tardar hasta medio minuto, y un contador muestra que sigue trabajando. La búsqueda envía el título y el artista del álbum y nada más.</dd>
+<dt>Álbumes sin carátula</dt><dd>Cuando algunos álbumes no tienen carátula, la página Álbumes ofrece buscarlas para todos. Cada álbum se muestra por turno con sus sugerencias: elige una y pulsa <b>Aceptar</b>, pulsa <b>Omitir</b> para dejar ese álbum como está, o <b>Detener</b> para terminar.</dd>
+<dt>Usar la carátula que está junto a la música</dt><dd>Vuelve a la imagen propia de la carpeta.</dd>
+</dl>
+<h3>Análisis de audio: lo que los archivos contienen de verdad</h3>
+<p>Un archivo etiquetado como 24 bits, 96 kHz no siempre es lo que dice. Algunos son másteres de CD remuestreados a una frecuencia mayor y vendidos otra vez. La etiqueta no puede decírtelo; las muestras sí. En la página de un álbum pulsa <b>Medir</b>, o en Ajustes, en Biblioteca, <b>Medir la biblioteca</b>. Verus lee cada pista sin pérdida de principio a fin y mide:</p>
+<dl>
+<dt>Los bits en uso</dt><dd>Un archivo de 24 bits cuyos ocho bits más bajos nunca se usan contiene audio de 16 bits.</dd>
+<dt>Hasta dónde llega la señal</dt><dd>El audio remuestreado desde 44,1 kHz se corta en seco cerca de 22 kHz, por alta que sea la frecuencia del archivo. Un archivo sin pérdida hecho a partir de un MP3 se corta en seco cerca de 16 kHz.</dd>
+<dt>Sonoridad y pico</dt><dd>Se muestran en <b>Mostrar archivo</b>, en el menú de una pista.</dd>
+</dl>
+<p>La fila de cada pista dice entonces lo que se encontró, y la carátula del álbum lleva una marca cuando algo va mal: <b>Remuestreado</b>, <b>16 bits dentro</b>, <b>CD remuestreado</b> (ambas) o <b>¿Fuente con pérdida?</b>. Un álbum así pierde su marca Hi-Res y el filtro deja de contarlo como Hi-Res. Un álbum medido en el que se encuentra contenido real por encima de 24 kHz conserva la marca.</p>
+<p class="note">El análisis informa de lo que mide, no de lo que vale una grabación. No distingue música de ruido por encima del rango audible, así que una transferencia desde DSD se lee como ancha; una pista suave puede leerse más estrecha de lo que es; y muchas grabaciones excelentes no tienen nada por encima de 20 kHz. El DSD no se mide. Medir una biblioteca grande lleva un rato y sigue en segundo plano.</p>
+<h3>Fusionar, quitar, etiquetas</h3>
+<dl>
+<dt>Fusionar álbumes en este</dt><dd>Une en uno los discos de una caja o un álbum partido. El álbum del que partes conserva su título y carátula, y cada pista conserva su propio artista. Los álbumes deben estar en el mismo disco. En la página Álbumes también puedes arrastrar una carátula sobre otra y confirmar.</dd>
+<dt>Recopilatorios</dt><dd>Los archivos de una carpeta que comparten nombre de álbum pero tienen artistas distintos se listan como un solo álbum de Various Artists, y cada pista muestra quién toca. Una biblioteca escaneada con una versión anterior necesita <b>Reescanear todo</b> una vez para reunir los recopilatorios partidos.</dd>
+<dt>Quitar de la biblioteca</dt><dd>Oculta un álbum y lo deja fuera de los escaneos. Los archivos se quedan. Ajustes lista los álbumes quitados para que puedas restaurarlos.</dd>
+<dt>Escribir las correcciones en las etiquetas de los archivos</dt><dd>Apagado por defecto. Cuando está activado, tus ediciones se escriben también en los archivos, en los formatos que lo permiten.</dd>
+</dl>
+</section><section id="lists"><h2>Listas</h2>
+<p>Crea una lista en <b>Listas</b> y luego añade pistas desde el menú Más de la fila de cualquier pista. Una lista se reproduce como un álbum. Haz doble clic en su nombre para renombrarla, quita pistas desde sus filas o borra la lista entera; la música en sí nunca se toca.</p>
+</section><section id="remote"><h2>Teléfonos, navegadores y otras habitaciones</h2>
+<p>El Verus de tu Mac o PC sirve su propia interfaz, así que cualquier cosa en la misma red puede controlarlo.</p>
+<dl>
+<dt>Un navegador</dt><dd>En Ajustes, en Otros dispositivos, activa la escucha en todas las interfaces de red y reinicia Verus. Ajustes muestra entonces la dirección que hay que abrir en un portátil, una tableta o un teléfono. El cortafuegos de tu ordenador puede preguntar si permite las conexiones entrantes.</dd>
+<dt>Dónde suena</dt><dd>El botón de la barra superior que nombra la salida en uso. Lista las salidas del ordenador donde funciona Verus (elige aquí tu DAC), los reproductores de red que Verus ha encontrado y, en un navegador, <b>Este dispositivo</b>, que suena por el navegador o el teléfono que tienes en la mano.</dd>
+</dl>
+<h3>Streamers y DAC de red</h3>
+<p>Verus puede enviar la música a un reproductor de tu red que hable UPnP o DLNA, como hacen la mayoría de los streamers y DAC de red. Abre la lista de salidas en la barra superior; Verus busca reproductores durante unos tres segundos y los lista. Elige uno y la cola pasa a él, detenida, lista para que pulses reproducir. Elige de nuevo el ordenador para volver.</p>
+<p>El reproductor recoge cada pista de tu ordenador, así que Verus tiene que estar escuchando en todas las interfaces de red (Ajustes, Otros dispositivos) y los dos deben estar en la misma red. Los archivos FLAC, WAV, AIFF, ALAC, MP3 y AAC se envían tal cual; los demás formatos se envían como las mismas muestras en un WAV; el DSD se convierte antes a PCM. Las pistas se unen sin pausa en los reproductores que admiten que se les anuncie la pista siguiente. El control de volumen ajusta el volumen propio del reproductor.</p>
+<p class="note">La luz nunca se enciende para un reproductor de red. Verus responde de lo que envía, y la ruta de señal dice <b>Sent untouched</b> cuando el reproductor recibe las muestras propias del archivo, pero lo que el reproductor haga después con ellas queda fuera de su vista. Se ha probado con un reproductor por software; se agradecen informes de streamers reales.</p>
+<p class="note">Reproducir en Este dispositivo pasa por el sistema de audio propio del navegador o del teléfono y no es bit-perfect. La luz dice la verdad al respecto.</p>
+</section><section id="platform"><h2>Qué esperar en cada plataforma</h2>
+<dl>
+<dt>macOS</dt><dd>Modo exclusivo (hog) y modo entero por CoreAudio. Es la plataforma más probada.</dd>
+<dt>Windows</dt><dd>WASAPI exclusivo. Si el dispositivo rechaza el formato de la música en modo exclusivo, Verus reproduce en modo compartido y lo dice en la ruta de señal; el mezclador de Windows puede entonces convertir la frecuencia. Windows se ha probado menos que el Mac, y se agradecen informes de DAC reales.</dd>
+</dl>
+</section><section id="data"><h2>Tus datos y tu privacidad</h2>
+<p>No hay cuenta ni telemetría. Verus sale de tu propia red solo para dos cosas, y las dos las controlas tú: letras de lrclib.net cuando el interruptor de Ajustes está activado, y sugerencias de carátulas de musicbrainz.org y coverartarchive.org cuando las pides.</p>
+<table>
+<tr><th></th><th>macOS</th><th>Windows</th></tr>
+<tr><td>La aplicación</td><td class="m">/Applications/Verus.app</td><td class="m">C:\Program Files\Verus</td></tr>
+<tr><td>Ajustes, biblioteca, carátulas, letras</td><td class="m">~/Library/Application Support/Verus/</td><td class="m">C:\Users\&lt;you&gt;\AppData\Roaming\Verus\</td></tr>
+</table>
+<p>Actualizar o desinstalar la aplicación no toca la segunda fila, así que tu biblioteca, tus correcciones y tus ajustes sobreviven.</p>
+</section><section id="trouble"><h2>Cuando algo no va bien</h2>
+<dl>
+<dt>Una pista reproduce algo distinto de lo que dice su fila</dt><dd>En la fila de la pista elige Más y luego <b>Mostrar archivo</b> para ver el archivo exacto que Verus reproduce para ella; el panel de la ruta de señal muestra el archivo que suena ahora. Si los dos coinciden, las etiquetas del propio archivo están mal: corrígelas con Editar. Si falta el archivo de una pista, Verus ahora lo dice y no empieza la pista siguiente en su lugar.</dd>
+<dt>La luz está apagada</dt><dd>Abre la ruta de señal. La etapa marcada como cambio es el motivo: un archivo con pérdida, una frecuencia que el dispositivo no acepta, volumen por software, volumen del dispositivo por debajo del 100 % o una salida que no es exclusiva.</dd>
+<dt>«Not exclusive» en Windows</dt><dd>El dispositivo rechazó esa frecuencia o número de canales en modo exclusivo. Prueba otro archivo a 44,1 o 48 kHz y comprueba que ningún otro programa tiene ocupado el dispositivo.</dd>
+<dt>No hay sonido con DSD</dt><dd>Puede que el DAC no acepte DoP. Cambia DSD a Convertir a PCM en Ajustes.</dd>
+<dt>Han desaparecido álbumes</dt><dd>Los álbumes de un disco que no está conectado se apartan y vuelven cuando vuelve el disco.</dd>
+<dt>Un disco volvió con otra letra</dt><dd>En Windows, Verus reconoce el disco y mueve por sí solo la carpeta de la biblioteca a la nueva letra, conservando correcciones, carátulas y listas. Para que la letra no cambie nunca, asigna al disco una letra fija en Administración de discos (Cambiar la letra y rutas de acceso de unidad).</dd>
+<dt>Una carátula no se pudo descargar</dt><dd>Inténtalo de nuevo o elige otra sugerencia. Algunas entradas del archivo son muy grandes o lentas.</dd>
+<dt>Una versión nueva parece la antigua</dt><dd>Sigue en marcha un Verus anterior. Cierra todos los Verus y arranca el nuevo. Ajustes muestra, bajo su encabezado, la versión del Verus que estás mirando.</dd>
+<dt>El teléfono no encuentra Verus</dt><dd>Los dos deben estar en la misma red, y Verus debe estar escuchando en todas las interfaces (ver arriba). Si no, introduce la dirección a mano.</dd>
+</dl>
+<p>Para cualquier otra cosa, o para contar cómo se porta Verus con tu DAC: <a href="mailto:michael@vigildq.com">michael@vigildq.com</a>.</p>
+</section></main>
+</div>
+<footer>Verus lo desarrolla Michael Browne. Copyright © 2026 Michael Browne. Todos los derechos reservados.</footer>
+</body>
+</html>

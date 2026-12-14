@@ -10,6 +10,11 @@ Version 1.0 is free for personal use.
 
 Website: https://michaelabrowne.github.io/VerusFree/
 
+The website, the user guide and the brochure are also in
+[Deutsch](https://michaelabrowne.github.io/VerusFree/index.de.html),
+[Español](https://michaelabrowne.github.io/VerusFree/index.es.html) and
+[Français](https://michaelabrowne.github.io/VerusFree/index.fr.html).
+
 ## Download
 
 Installers are on the [Releases](../../releases) page.

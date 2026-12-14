@@ -30,6 +30,10 @@
   h1 { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 6vw, 52px); line-height: 1.08; letter-spacing: -0.02em; margin: 56px 0 12px; }
   .lede { color: var(--text-2); font-size: 18px; max-width: 60ch; margin: 0; }
   .version { font-family: var(--mono); font-size: 13px; color: var(--text-3); margin-top: 14px; }
+  .langs { display: flex; gap: 18px; font-size: 13px; margin-top: 14px; }
+  .langs a { color: var(--text-3); text-decoration: none; }
+  .langs a:hover { color: var(--amber); }
+  @media print { .langs { display: none; } }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 24px 80px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; }
   nav { position: sticky; top: 24px; align-self: start; font-size: 14px; }
   nav ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
@@ -97,6 +101,7 @@
   <h1>User guide</h1>
   <p class="lede">How to install Verus, add your music, play it bit for bit and put the library right.</p>
   <p class="version">For version 1.0.4 on macOS and Windows</p>
+  <div class="langs" data-keep><a data-lang href="guide.html">English</a><a data-lang href="guide.de.html">Deutsch</a><a data-lang href="guide.es.html">Español</a><a data-lang href="guide.fr.html">Français</a></div>
 </header>
 <div class="wrap">
   <nav aria-label="Contents"><ol><li><a href="#start">Getting started</a></li><li><a href="#browse">Finding music</a></li><li><a href="#play">Playing</a></li><li><a href="#lamp">The bit-perfect lamp</a></li><li><a href="#fix">Putting the library right</a></li><li><a href="#lists">Playlists</a></li><li><a href="#remote">Phones, browsers and other rooms</a></li><li><a href="#platform">What to expect on each platform</a></li><li><a href="#data">Your data and privacy</a></li><li><a href="#trouble">When something is not right</a></li></ol></nav>
