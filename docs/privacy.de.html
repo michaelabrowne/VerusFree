@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+
+<html data-version-word="Version" lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Verus und Datenschutz</title>
+<meta content="Was Verus mit Ihren Daten macht: Sie bleiben auf Ihrem Computer. Kein Konto, keine Telemetrie." name="description"/>
+<link href="icon.svg" rel="icon" type="image/svg+xml"/>
+<link href="icon.png" rel="apple-touch-icon"/>
+<link href="fonts.css" rel="stylesheet"/>
+<style>
+  /* The guide: a contents column that stays put on wide screens and one measure of text.
+     Dark like the site on screen; black on white when printed or saved as a PDF. */
+  :root {
+    color-scheme: dark;
+    --bg: #111114; --panel: #17171b; --line: rgba(255,255,255,.1);
+    --text: #ececf1; --text-2: #b4b4be; --text-3: #7c7c88; --amber: #e0a848; --steel: #8fb7c9;
+    --display: "Sora", "Avenir Next", system-ui, sans-serif;
+    --body: "IBM Plex Sans", "Helvetica Neue", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+  a { color: var(--amber); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+  header { max-width: 1040px; margin: 0 auto; padding: 28px 24px 0; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-family: var(--display); font-weight: 600; font-size: 18px; }
+  .brand svg { width: 34px; height: 34px; display: block; }
+  h1 { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 6vw, 52px); line-height: 1.08; letter-spacing: -0.02em; margin: 56px 0 12px; }
+  .lede { color: var(--text-2); font-size: 18px; max-width: 60ch; margin: 0; }
+  .version { font-family: var(--mono); font-size: 13px; color: var(--text-3); margin-top: 14px; }
+  .langs { display: flex; gap: 18px; font-size: 13px; margin-top: 14px; }
+  .langs a { color: var(--text-3); text-decoration: none; }
+  .langs a:hover { color: var(--amber); }
+  @media print { .langs { display: none; } }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 24px 80px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; }
+  nav { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+  nav ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+  nav a { display: block; padding: 5px 0 5px 16px; color: var(--text-2); text-decoration: none; }
+  nav a:hover { color: var(--amber); }
+  main { max-width: 68ch; }
+  section { padding-top: 8px; margin-bottom: 44px; scroll-margin-top: 16px; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: 26px; letter-spacing: -0.01em; margin: 0 0 14px; padding-top: 28px; border-top: 1px solid var(--line); }
+  section:first-child h2 { border-top: 0; padding-top: 0; }
+  h3 { font-family: var(--display); font-weight: 600; font-size: 17px; margin: 26px 0 8px; }
+  p, ul, ol, dl { margin: 0 0 14px; color: var(--text-2); }
+  b { color: var(--text); font-weight: 500; }
+  ul, main ol { padding-left: 22px; }
+  li { margin-bottom: 5px; }
+  dt { color: var(--text); font-weight: 500; margin-top: 12px; }
+  dd { margin: 2px 0 0; }
+  .m { font-family: var(--mono); font-size: 0.88em; color: var(--steel); overflow-wrap: anywhere; }
+  .note { border-left: 2px solid var(--amber); padding: 2px 0 2px 14px; color: var(--text); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); color: var(--text-2); }
+  th { color: var(--text-3); font-weight: 500; }
+  footer { max-width: 1040px; margin: 0 auto; padding: 0 24px 48px; color: var(--text-3); font-size: 13px; }
+  @media (max-width: 800px) {
+    .wrap { grid-template-columns: 1fr; gap: 28px; }
+    nav { position: static; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print {
+    :root { color-scheme: light; --bg: #fff; --line: #d6d6dc; --text: #111114; --text-2: #2c2c33; --text-3: #6a6a74; --amber: #8a5a00; --steel: #1f5a73; }
+    body { font-size: 10.5pt; line-height: 1.5; }
+    header { padding: 0; }
+    h1 { margin-top: 36pt; }
+    .wrap { display: block; padding: 20pt 0 0; }
+    nav { position: static; margin-bottom: 20pt; break-after: page; }
+    main { max-width: none; }
+    h2 { break-after: avoid; } h3, dt { break-after: avoid; } dd, li, tr { break-inside: avoid; }
+    footer { padding: 0; }
+  }
+  @page { size: A4; margin: 18mm; }
+  .wrap.single { display: block; }
+</style>
+</head>
+<body>
+<header>
+<a aria-label="Verus" class="brand" href="index.de.html">
+<svg aria-hidden="true" viewbox="0 0 64 64">
+<defs>
+<lineargradient id="vg" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#8fb7c9"></stop>
+<stop offset="1" stop-color="#e0a848"></stop>
+</lineargradient>
+<radialgradient id="lg">
+<stop offset="0" stop-color="#ffd27a"></stop>
+<stop offset="0.5" stop-color="#e0a848"></stop>
+<stop offset="1" stop-color="#e0a848" stop-opacity="0"></stop>
+</radialgradient>
+</defs>
+<rect fill="#1b1b20" height="60" rx="15" stroke="rgba(255,255,255,.1)" width="60" x="2" y="2"></rect>
+<circle cx="32" cy="32" fill="none" r="23" stroke="#8fb7c9" stroke-dasharray="0.1 4.6" stroke-linecap="round" stroke-opacity=".55" stroke-width="1.6"></circle>
+<path d="M19 20 L32 42 L45 20" fill="none" stroke="url(#vg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path>
+<circle cx="32" cy="43" fill="url(#lg)" opacity=".9" r="9"></circle>
+<circle cx="32" cy="43" fill="#ffd27a" r="3.6"></circle>
+</svg>
+      Verus
+    </a>
+<h1>Datenschutz</h1>
+<p class="lede">Was Verus mit Ihren Daten macht: Sie bleiben auf Ihrem Computer. Es gibt kein Konto und keine Telemetrie.</p>
+<p class="version">Gilt für Verus für macOS und Windows, einschließlich der Version aus dem Microsoft Store. Zuletzt geändert am 15. Dezember 2026.</p>
+<div class="langs" data-keep=""><a data-lang="" href="privacy.html">English</a><a data-lang="" href="privacy.de.html">Deutsch</a><a data-lang="" href="privacy.es.html">Español</a><a data-lang="" href="privacy.fr.html">Français</a></div>
+</header>
+<div class="wrap single">
+<main><section id="short"><h2>Kurz gesagt</h2>
+<p>Verus ist ein Musikplayer für die Musik, die Ihnen gehört. Es gibt kein Konto zum Anmelden, und Verus sendet nichts über Sie oder Ihr Hören an seinen Entwickler oder an sonst jemanden: keine Nutzungsstatistiken, keine Absturzberichte, keine Werbekennungen. Michael Browne, der Verus entwickelt, erhält von den Anwendungen überhaupt keine Daten.</p>
+</section><section id="local"><h2>Was auf Ihrem Computer bleibt</h2>
+<p>Alles, was Verus weiß, liegt in seinem eigenen Ordner auf dem Computer, auf dem es läuft: der Katalog Ihrer Musik, Ihre Einstellungen, Cover, Songtexte, Playlists, Favoriten, der Verlauf des Gehörten und Ihre Equalizer-Kurven. Nichts davon wird hochgeladen. Den Hörverlauf können Sie auf seiner Seite leeren, und das Löschen dieses Ordners oder das Deinstallieren der Version aus dem Microsoft Store entfernt alles.</p>
+</section><section id="outside"><h2>Wann Verus ins Internet geht</h2>
+<p>Verus kontaktiert nur in vier Fällen einen Dienst außerhalb Ihres eigenen Netzwerks, und jeden davon stoßen Sie selbst an:</p>
+<dl>
+<dt>Songtext</dt><dd>Nur solange <b>Songtexte online suchen</b> in den Einstellungen eingeschaltet ist oder wenn Sie selbst nach einem Songtext suchen. Verus sendet Titel, Interpret, Album und Länge des Tracks an lrclib.net.</dd>
+<dt>Cover</dt><dd>Nur wenn Sie Verus bitten, ein Cover für ein Album zu finden. Es sendet Titel und Interpret dieses Albums an musicbrainz.org und holt das Bild von coverartarchive.org.</dd>
+<dt>Radio</dt><dd>Nur solange ein von Ihnen gestarteter Sender läuft. Verus verbindet sich mit der Stream-Adresse dieses Senders und sendet nichts über das hinaus, was jede Web-Anfrage enthält.</dd>
+<dt>Einen Sender finden</dt><dd>Nur wenn Sie einen Sender nach Namen suchen. Verus sendet die eingegebenen Wörter an radio-browser.info, ein von seiner Gemeinschaft gepflegtes Senderverzeichnis.</dd>
+</dl>
+<p>Diese Dienste werden von anderen betrieben und haben eigene Datenschutzbestimmungen. Wie jede Website, die Sie besuchen, sieht jeder von ihnen die Internetadresse, von der die Anfrage kommt. Radio und Sendersuche gibt es in Verus ab Version 1.1.</p>
+</section><section id="network"><h2>In Ihrem eigenen Netzwerk</h2>
+<p>Verus sucht in Ihrem Heimnetzwerk nach Netzwerk-Playern, freigegebenen Ordnern und anderen Exemplaren von Verus. Dieser Datenverkehr bleibt in Ihrem Netzwerk.</p>
+<p>Wenn Sie das Lauschen für andere Geräte einschalten, damit ein Telefon oder ein anderer Computer Verus aus seinem Browser steuern kann, kann jeder im selben Netzwerk es öffnen; es gibt kein Passwort. Lassen Sie es in einem Netzwerk aus, dem Sie nicht vertrauen.</p>
+</section><section id="site"><h2>Diese Website und die Downloads</h2>
+<p>Diese Website besteht aus einfachen Seiten ohne Cookies, ohne Analyse und ohne Werbung von uns. Sie wird von GitHub gehostet, und die Downloads kommen von GitHub oder aus dem Microsoft Store. Diese Unternehmen können Besuche und Downloads nach ihren eigenen Datenschutzerklärungen aufzeichnen. Um die aktuelle Version anzuzeigen, fragt die Startseite GitHub nach der neuesten Veröffentlichung.</p>
+</section><section id="contact"><h2>Änderungen und Kontakt</h2>
+<p>Sollte Verus jemals anders mit Daten umgehen, steht es auf dieser Seite, bevor die Version erscheint, die es tut, und das Datum oben ändert sich.</p>
+<p>Fragen: <a href="mailto:michael@vigildq.com">michael@vigildq.com</a>.</p>
+</section></main>
+</div>
+<footer>Verus wird von Michael Browne entwickelt. Copyright © 2026 Michael Browne. Alle Rechte vorbehalten.</footer>
+</body>
+</html>
