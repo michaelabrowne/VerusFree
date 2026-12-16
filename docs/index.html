@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verus, a bit-perfect music player and library for Mac and Windows</title>
-<meta name="description" content="Verus is a bit-perfect music player and library for Mac and Windows: SACD ISO, DSD, FLAC and the rest, straight to your DAC. Version 1.0 is free for personal use.">
+<meta name="description" content="Verus is a bit-perfect music player and library for Mac and Windows: SACD ISO, DSD, FLAC and the rest, straight to your DAC. Version 1.1 is free for personal use.">
 <meta name="author" content="Michael Browne">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Verus">
-<meta property="og:description" content="A bit-perfect music player and library for Mac and Windows. Version 1.0 is free for personal use.">
+<meta property="og:description" content="A bit-perfect music player and library for Mac and Windows. Version 1.1 is free for personal use.">
 <meta property="og:url" content="https://michaelabrowne.github.io/VerusFree/">
 <meta property="og:image" content="https://michaelabrowne.github.io/VerusFree/card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -157,9 +157,10 @@
   .list li i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; margin-top: 3px; }
   .list li i::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
 
-  .downloads { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-  .dl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) auto; gap: 20px; align-items: center; padding-block: 20px; border-bottom: 1px solid var(--line); }
-  @media (max-width: 800px) { .dl { grid-template-columns: 1fr; gap: 10px; } }
+  /* the rows share one set of columns, so the texts line up whatever the buttons' widths */
+  .downloads { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) auto; column-gap: 20px; border-top: 1px solid var(--line); }
+  .dl { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; gap: 20px; align-items: center; padding-block: 20px; border-bottom: 1px solid var(--line); }
+  @media (max-width: 800px) { .downloads { display: flex; flex-direction: column; } .dl { grid-template-columns: 1fr; gap: 10px; } }
   .dl .name { font-family: var(--display); font-weight: 600; font-size: 17px; }
   .dl .name small { display: block; font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--text-3); margin-top: 4px; }
   .dl p { color: var(--text-2); font-size: 14px; }
@@ -222,7 +223,7 @@
           <a class="btn primary" href="#download">Download for Mac or Windows</a>
           <a class="btn" href="#why">How it works</a>
         </div>
-        <p class="platforms">macOS and Windows. Version 1.0 is free for personal use.</p>
+        <p class="platforms">macOS and Windows. Version 1.1 is free for personal use.</p>
       </div>
 
       <div class="panel" aria-label="What the Verus player shows while playing">
@@ -306,6 +307,8 @@
             <li><i></i><span><b>Corrections that survive rescans.</b> Fix a title, an artist, a year or a cover on the album and it trickles down to the tracks. An untagged album can take its title, artist, year and track names from its folder and file names, offered when Verus can read them. Writing fixes into the files' tags is a switch, off by default.</span></li>
             <li><i></i><span><b>Artwork that follows the music.</b> Covers are matched to the files themselves, and for albums that have none Verus finds suggestions online for you to accept or skip.</span></li>
             <li><i></i><span><b>Find anything fast.</b> Albums, artists, tracks and playlists, each with an A to Z index and a filter that narrows the list as you type, and on Albums a choice of SACD and DSD, hi-res, CD quality or lossy. Hi-res and SACD albums carry a mark on the cover. One search field on the top bar looks through all of it at once.</span></li>
+            <li><i></i><span><b>Favourites and history.</b> A heart on any track keeps it on its own page, and Verus remembers what you played last and most.</span></li>
+            <li><i></i><span><b>Playlists from other players.</b> An M3U list from another program becomes a playlist of your own tracks, even when it was written on another drive.</span></li>
             <li><i></i><span><b>The library in figures.</b> An overview of what you have: albums, artists and tracks, playing time, size on disk and the split by quality, with the latest arrivals underneath.</span></li>
             <li><i></i><span><b>Audio scan.</b> Measures what a file really holds: the bits in use and how far up the signal goes. A CD master resold as hi-res is found and marked.</span></li>
             <li><i></i><span><b>Removable drives.</b> Albums on a disconnected drive disappear from the shelves and come back when it does; nothing is forgotten and nothing is played into a missing file.</span></li>
@@ -321,9 +324,11 @@
             <li><i></i><span><b>Gapless, always.</b> Live albums and continuous mixes play through without a seam, from files, cue sheets or disc images alike.</span></li>
             <li><i></i><span><b>Repeat and random order.</b> Repeat a track or the whole queue, or take the queue in a random order, each track once, and go back to its own order when you have had enough.</span></li>
             <li><i></i><span><b>Lyrics while playing.</b> From the file's tags, an .lrc beside it, or LRCLIB online, timed to the music when the source has timings. When the words are missing or wrong, search LRCLIB from the track editor, read the versions and choose one.</span></li>
+            <li><i></i><span><b>A parametric equaliser.</b> Up to 32 bands drawn as the curve they make, curves kept under a name, and headphone corrections read from AutoEq or Equalizer APO files. The lamp goes out while it is on, and the signal path names the curve.</span></li>
+            <li><i></i><span><b>Internet radio.</b> Find a station by name or add one by its address, lossless streams included, and keep your own list.</span></li>
             <li><i></i><span><b>Volume levelling, if you want it.</b> Albums or tracks at the same loudness, off by default, and the lamp goes out while it is on.</span></li>
             <li><i></i><span><b>Streamers and network DACs.</b> Send the queue to a UPnP or DLNA player on your network. It is given the file untouched, and the signal path says so.</span></li>
-            <li><i></i><span><b>Any browser.</b> The interface is served from the player itself, so a laptop or a tablet on the same network is a controller too.</span></li>
+            <li><i></i><span><b>Any browser, and your phone.</b> The interface is served from the player itself, so a laptop or a tablet on the same network is a controller too, and a code on the top bar opens it on a phone.</span></li>
           </ul>
         </div>
       </div>
@@ -331,8 +336,8 @@
 
     <section id="download">
       <div class="section-head">
-        <h2>Version 1.0, free for personal use</h2>
-        <p>Version 1.0 is free, for personal use on your own devices, with nothing held back. Later versions may be offered on other terms. What this one asks in return is your feedback. The interface comes in English, German, Spanish and French.</p>
+        <h2>Version 1.1, free for personal use</h2>
+        <p>Version 1.1 is free, for personal use on your own devices, with nothing held back. Later versions may be offered on other terms. What this one asks in return is your feedback. The interface comes in English, German, Spanish and French.</p>
       </div>
       <div class="downloads">
         <div class="dl">
@@ -345,21 +350,22 @@
         </div>
         <div class="dl">
           <div class="name">Windows<small>Windows 10 and 11, 64 bit</small></div>
-          <p>An installer with exclusive-mode WASAPI output. It is not signed yet, so SmartScreen asks for "More info, Run anyway" the first time.</p>
+          <p>From the Microsoft Store, which installs Verus and keeps it up to date, or as a setup program; both play through exclusive-mode WASAPI. The setup program is not signed yet, so SmartScreen asks for "More info, Run anyway" the first time.</p>
           <div class="get">
-            <a class="btn primary" href="https://github.com/michaelabrowne/VerusFree/releases/latest" data-asset="-setup.exe">Download for Windows</a>
+            <a class="btn primary" href="https://apps.microsoft.com/detail/9P9JHJTKQH6D">Get it from the Microsoft Store</a>
+            <a class="btn" href="https://github.com/michaelabrowne/VerusFree/releases/latest" data-asset="-setup.exe">Download the setup program</a>
             <span class="ver">Latest release</span>
           </div>
         </div>
       </div>
-      <p class="fine">Version 1.0 of the applications is free to use for personal purposes and may not be redistributed; the full terms are in the licence that comes with each download. Verus reaches outside your own network for two things only, both of which you control: lyrics from lrclib.net while that switch is on, and cover suggestions from MusicBrainz when you ask for them. There is no telemetry.</p>
+      <p class="fine">Version 1.1 of the applications is free to use for personal purposes and may not be redistributed; the full terms are in the licence that comes with each download. Verus reaches outside your own network for four things only, each of which you ask for: lyrics from lrclib.net while that switch is on, cover suggestions from MusicBrainz, the radio station you start and the search for one. There is no telemetry; the <a href="privacy.html">privacy page</a> has the detail.</p>
       <p class="fine" style="margin-top:10px">Earlier versions, and what changed in each, are on <a href="https://github.com/michaelabrowne/VerusFree/releases">GitHub</a>. The <a href="guide.html">user guide</a> covers installing, adding your music and putting the library right; the <a href="Verus-brochure.pdf">brochure</a> is the two-page version.</p>
     </section>
 
     <section id="feedback">
       <div class="section-head">
         <h2>Tell me what you hear.</h2>
-        <p>Verus is made by one developer, Michael Browne, for a collection much like yours. Version 1.0 is free because what Verus needs most now is to be used: which DACs behave, which rips do not open, what the meters should show.</p>
+        <p>Verus is made by one developer, Michael Browne, for a collection much like yours. Version 1.1 is free because what Verus needs most now is to be used: which DACs behave, which rips do not open, what the meters should show.</p>
       </div>
       <p class="fine" style="margin-top:0">Write to <span class="mono" style="color:var(--text)">michael@vigildq.com</span> with the version, your platform and your DAC. Replies come from the developer, not a form.</p>
     </section>
@@ -367,7 +373,7 @@
 
   <footer>
     <span>Verus. Copyright &copy; 2026 Michael Browne. All rights reserved.</span>
-    <span><a href="guide.html">User guide</a> &nbsp;&middot;&nbsp; <a href="Verus-brochure.pdf">Brochure</a> &nbsp;&middot;&nbsp; <a href="#download">Download</a> &nbsp;&middot;&nbsp; <a href="#feedback">Feedback</a></span>
+    <span><a href="guide.html">User guide</a> &nbsp;&middot;&nbsp; <a href="Verus-brochure.pdf">Brochure</a> &nbsp;&middot;&nbsp; <a href="#download">Download</a> &nbsp;&middot;&nbsp; <a href="#feedback">Feedback</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy</a></span>
   </footer>
 </div>
 

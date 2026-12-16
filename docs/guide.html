@@ -100,7 +100,7 @@
     </a>
   <h1>User guide</h1>
   <p class="lede">How to install Verus, add your music, play it bit for bit and put the library right.</p>
-  <p class="version">For version 1.0.5 on macOS and Windows</p>
+  <p class="version">For version 1.1.0 on macOS and Windows</p>
   <div class="langs" data-keep><a data-lang href="guide.html">English</a><a data-lang href="guide.de.html">Deutsch</a><a data-lang href="guide.es.html">Español</a><a data-lang href="guide.fr.html">Français</a></div>
 </header>
 <div class="wrap">
@@ -110,7 +110,7 @@
 <h3>Installing</h3>
 <dl>
 <dt>Mac</dt><dd>Open the installer (the <span class="m">.pkg</span> file) and follow the steps: it closes a running Verus, replaces an earlier version and leaves your library as it is. If you would rather do it by hand, open the disk image (<span class="m">.dmg</span>) and drag Verus onto Applications. Both are signed and notarised by Apple, so they open like any other download.</dd>
-<dt>Windows</dt><dd>Run the setup program. It installs for everyone into <span class="m">C:\Program Files\Verus</span> and asks for administrator rights. Version 1.0 is not signed, so SmartScreen shows "Windows protected your PC": choose More info, then Run anyway.</dd>
+<dt>Windows</dt><dd>Install Verus from the Microsoft Store, which also keeps it up to date, or run the setup program from the download page. The setup program installs for everyone into <span class="m">C:\Program Files\Verus</span> and asks for administrator rights; it is not signed, so SmartScreen shows "Windows protected your PC": choose More info, then Run anyway. The two keep separate libraries and settings, and only one of them runs at a time, so keep the one you prefer.</dd>
 </dl>
 <h3>Language</h3>
 <p>Verus follows the language of your system: English, German, Spanish or French. The flag on the top bar changes it. The wording of the signal path stays English.</p>
@@ -132,7 +132,7 @@
 <p>Press <b>Watch</b> beside a folder and Verus looks at it every half minute and adds what has changed by itself, including what changed while Verus was closed. A file rewritten in place without its folder changing is not noticed; Scan for changes picks that up.</p>
 <p class="note">Verus never moves, renames or deletes your music files. It only changes a file when you switch on tag writing (see <a href="#fix">Putting the library right</a>).</p>
 </section><section id="browse"><h2>Finding music</h2>
-<p>The sidebar is in sections: <b>Library</b> (Albums, Artists, Tracks and Overview), <b>Listening</b> (Now playing and Queue), your <b>Playlists</b>, and at the foot Music folders and Settings. Search is the field on the bar along the top. On a phone the main choices sit along the bottom.</p>
+<p>The sidebar is in sections: <b>Library</b> (Albums, Artists, Tracks, Favourites, History and Overview), <b>Listening</b> (Now playing, Queue, Radio and Equaliser), your <b>Playlists</b>, and at the foot Music folders and Settings. Search is the field on the bar along the top. On a phone the main choices sit along the bottom.</p>
 <dl>
 <dt>Albums</dt><dd>Sort by title (the order Verus starts with), by artist, by year or by recently added; your choice is remembered. The heading and filters stay in view while you scroll, and coming back from an album returns you to the same place. The <b>Show</b> filter narrows the grid to SACD and DSD, hi-res, CD quality or lossy.</dd>
 <dt>Marks on covers</dt><dd>An amber <b>Hi-Res</b> mark means PCM above 16 bit or above 48 kHz. A steel <b>SACD</b> or <b>DSD</b> mark means a DSD source.</dd>
@@ -140,6 +140,8 @@
 <dt>Tracks</dt><dd>Every track in the library, one letter at a time.</dd>
 <dt>Filter</dt><dd>Albums, Artists, Tracks and Playlists each have a small <b>Filter</b> field at the top right. Type a few letters and the list narrows as you type; Escape or the cross clears it. Each filter looks at one thing: album names on Albums, artist names on Artists, track titles on Tracks, playlist names on Playlists. On Tracks it looks through every title, whatever its letter, and shows up to 300 matches. To look for a word anywhere at once, use Search.</dd>
 <dt>Search</dt><dd>The field on the top bar finds albums, artists and tracks together as you type. <span class="m">Cmd K</span> on a Mac or <span class="m">Ctrl K</span> on Windows goes straight to it; Escape clears it.</dd>
+<dt>Favourites</dt><dd>Press the heart on a track's row, or on the player bar while it plays, and the track is kept on the Favourites page, the newest first. Press it again to take the track off.</dd>
+<dt>History</dt><dd>What you have listened to: <b>Recently played</b>, or <b>Most played</b> with the number of plays. A track counts once it has played for half a minute. <b>Clear the history</b> forgets it all.</dd>
 <dt>Overview</dt><dd>The library in figures: albums, artists and tracks, playing time, size on disk and how the albums divide by quality, with the albums added most recently underneath.</dd>
 </dl>
 </section><section id="play"><h2>Playing</h2>
@@ -152,6 +154,17 @@
 <dt>Signal path</dt><dd>Press the chain or the lamp. Every stage between the file and the device, in full, in the column on the right; with the queue or the lyrics open it sits beneath them. See <a href="#lamp">The bit-perfect lamp</a>.</dd>
 </dl>
 <p>Playback is gapless: tracks that run into each other on the record run into each other here, from files, cue sheets and disc images alike.</p>
+<h3>The equaliser</h3>
+<p><b>Equaliser</b> in the sidebar opens a page with a switch, the curve drawn as it will sound, and the bands that make it: up to 32 peaks and shelves, and a preamp. Drag a point on the curve or type its frequency, gain and Q; a change is heard at once.</p>
+<dl>
+<dt>Your curves</dt><dd>Give a curve a name and it is kept in a list to switch back to. Each one can be renamed, changed and saved again, written to a file, or deleted.</dd>
+<dt>Headphone corrections</dt><dd><b>Read a curve from a file</b> takes the filter list that AutoEq and Equalizer APO use (ParametricEQ.txt), so a correction measured for your model of headphone can be brought in. <b>Save this curve to a file</b> writes the same kind of file.</dd>
+<dt>Clipping</dt><dd>A curve that boosts can push loud music past full scale. Verus says by how much and offers to lower the preamp to fit.</dd>
+</dl>
+<p class="note">The equaliser changes the samples, so the lamp is off while it is on and the signal path names the curve. Switched off, or with everything at 0 dB, the music is untouched. DSD sent as DoP and music sent to a network player are not equalised.</p>
+<h3>Radio</h3>
+<p><b>Radio</b> in the sidebar keeps your internet radio stations. <b>Find a station</b> looks one up by name and shows each stream's format and country; play a result straight away or add it to your list. A station can also be added by its stream address: MP3, AAC, Ogg or FLAC, or the <span class="m">.pls</span> or <span class="m">.m3u</span> file that points to one.</p>
+<p>A station plays on the computer's own output, in place of the queue, and has no length to wind through. Streams in HLS are not played, and if a stream drops Verus does not reconnect by itself: start the station again.</p>
 <h3>Repeat and random order</h3>
 <h3>The now-playing screen</h3>
 <p><b>Now playing</b> in the sidebar, or the button on the player bar that looks like a stack of cards, opens a screen given over to what is playing. A row along its top chooses how to look at it, and Verus remembers the choice:</p>
@@ -230,11 +243,12 @@
 <dt>Write corrections into the files' tags</dt><dd>Off by default. When on, your edits are also written into the files, for the formats that allow it.</dd>
 </dl>
 </section><section id="lists"><h2>Playlists</h2>
-<p>Create a playlist under <b>Playlists</b>, then add tracks from the More menu on any track's row. A playlist plays like an album. Double-click its name to rename it, remove tracks from their rows, or delete the whole playlist; the music itself is never touched.</p>
+<p>Create a playlist under <b>Playlists</b>, then add tracks from the More menu on any track's row. The playing track can be added from the player bar, where the same button can also make a new playlist for it. <b>Read a playlist file from another player (M3U)</b>, on the Playlists page, turns a list made in another program into a playlist of your own tracks, matching each entry by the end of its path, so a list written on another drive still finds its music. A playlist plays like an album. Double-click its name to rename it, remove tracks from their rows, or delete the whole playlist; the music itself is never touched.</p>
 </section><section id="remote"><h2>Phones, browsers and other rooms</h2>
 <p>The Verus on your Mac or PC serves its own interface, so anything on the same network can control it.</p>
 <dl>
 <dt>A browser</dt><dd>In Settings, under Other devices, switch on listening on every network interface and restart Verus. Settings then shows the address to open on a laptop, tablet or phone. Your computer's firewall may ask whether to allow incoming connections.</dd>
+<dt>A phone as the remote</dt><dd>The phone button on the top bar shows the address as a code. Point the phone's camera at it, on the same Wi-Fi, and Verus opens in the phone's browser; the music still plays on the computer.</dd>
 <dt>Where it plays</dt><dd>The button on the top bar that names the output in use. It lists the outputs of the computer running Verus (choose your DAC here), the network players Verus has found and, in a browser, <b>This device</b>, which plays through the browser or phone in your hand.</dd>
 </dl>
 <h3>Streamers and network DACs</h3>
@@ -248,13 +262,13 @@
 <dt>Windows</dt><dd>Exclusive WASAPI. If the device refuses the music's format in exclusive mode, Verus plays in shared mode and says so in the signal path; the Windows mixer may then convert the rate. Windows has had less testing than the Mac, and reports from real DACs are welcome.</dd>
 </dl>
 </section><section id="data"><h2>Your data and privacy</h2>
-<p>There is no account and no telemetry. Verus reaches outside your own network for two things only, both of which you control: lyrics from lrclib.net when the Settings switch is on, and cover suggestions from musicbrainz.org and coverartarchive.org when you ask for them.</p>
+<p>There is no account and no telemetry. Verus reaches outside your own network for four things only, each of which you ask for: lyrics from lrclib.net when the Settings switch is on, cover suggestions from musicbrainz.org and coverartarchive.org, the radio station you start, and the station search, which sends the words you type to radio-browser.info. The <a href="privacy.html">privacy page</a> has the detail.</p>
 <table>
 <tr><th></th><th>macOS</th><th>Windows</th></tr>
 <tr><td>The app</td><td class="m">/Applications/Verus.app</td><td class="m">C:\Program Files\Verus</td></tr>
 <tr><td>Settings, library, covers, lyrics</td><td class="m">~/Library/Application Support/Verus/</td><td class="m">C:\Users\&lt;you&gt;\AppData\Roaming\Verus\</td></tr>
 </table>
-<p>Updating or uninstalling the app leaves the second row alone, so your library, corrections and settings survive.</p>
+<p>Updating or uninstalling the app leaves the second row alone, so your library, corrections and settings survive. The Microsoft Store version is the exception: Windows keeps its data in a place of its own and removes it when the app is uninstalled.</p>
 </section><section id="trouble"><h2>When something is not right</h2>
 <dl>
 <dt>A track plays something other than what its row says</dt><dd>On the track's row choose More, then <b>Show file</b>, to see the exact file Verus plays for it; the signal path panel shows the file that is playing now. If the two agree, the file's own tags are wrong: correct them with Edit. If a track's file is missing, Verus now says so and does not start the next track in its place.</dd>
@@ -263,6 +277,7 @@
 <dt>No sound from DSD</dt><dd>The DAC may not accept DoP. Switch DSD to Convert to PCM in Settings.</dd>
 <dt>Albums have vanished</dt><dd>Albums on a drive that is not connected step aside and return when the drive does.</dd>
 <dt>A drive came back under another letter</dt><dd>On Windows, Verus recognises the drive and moves the library folder to the new letter by itself, keeping corrections, covers and playlists. To stop the letter changing at all, give the drive a fixed letter in Disk Management (Change Drive Letter and Paths).</dd>
+<dt>A radio station stays silent</dt><dd>Stations move their streams now and then. Look the station up again with Find a station, or take its current stream address from the station's own site.</dd>
 <dt>A cover would not download</dt><dd>Try again, or pick another suggestion. Some archive entries are very large or slow.</dd>
 <dt>A new version looks like the old one</dt><dd>An older Verus is still running. Quit every Verus and start the new one. Settings shows the version of the Verus you are looking at, under its heading.</dd>
 <dt>The phone cannot find Verus</dt><dd>Both must be on the same network, and Verus must be listening on every interface (see above). Otherwise enter the address by hand.</dd>

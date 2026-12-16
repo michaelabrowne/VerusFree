@@ -5,11 +5,11 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Verus, un lecteur de musique bit-perfect avec bibliothèque pour Mac et Windows</title>
-<meta content="Verus est un lecteur de musique bit-perfect avec bibliothèque pour Mac et Windows : SACD ISO, DSD, FLAC et tout le reste, directement vers votre DAC. La version 1.0 est gratuite pour un usage personnel." name="description"/>
+<meta content="Verus est un lecteur de musique bit-perfect avec bibliothèque pour Mac et Windows : SACD ISO, DSD, FLAC et tout le reste, directement vers votre DAC. La version 1.1 est gratuite pour un usage personnel." name="description"/>
 <meta content="Michael Browne" name="author"/>
 <meta content="website" property="og:type"/>
 <meta content="Verus" property="og:title"/>
-<meta content="Un lecteur de musique bit-perfect avec bibliothèque pour Mac et Windows. La version 1.0 est gratuite pour un usage personnel." property="og:description"/>
+<meta content="Un lecteur de musique bit-perfect avec bibliothèque pour Mac et Windows. La version 1.1 est gratuite pour un usage personnel." property="og:description"/>
 <meta content="https://michaelabrowne.github.io/VerusFree/" property="og:url"/>
 <meta content="https://michaelabrowne.github.io/VerusFree/card.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
@@ -158,9 +158,10 @@
   .list li i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; margin-top: 3px; }
   .list li i::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
 
-  .downloads { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-  .dl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) auto; gap: 20px; align-items: center; padding-block: 20px; border-bottom: 1px solid var(--line); }
-  @media (max-width: 800px) { .dl { grid-template-columns: 1fr; gap: 10px; } }
+  /* the rows share one set of columns, so the texts line up whatever the buttons' widths */
+  .downloads { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) auto; column-gap: 20px; border-top: 1px solid var(--line); }
+  .dl { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; gap: 20px; align-items: center; padding-block: 20px; border-bottom: 1px solid var(--line); }
+  @media (max-width: 800px) { .downloads { display: flex; flex-direction: column; } .dl { grid-template-columns: 1fr; gap: 10px; } }
   .dl .name { font-family: var(--display); font-weight: 600; font-size: 17px; }
   .dl .name small { display: block; font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--text-3); margin-top: 4px; }
   .dl p { color: var(--text-2); font-size: 14px; }
@@ -212,7 +213,7 @@
 <h1>La musique,<br/>bit pour <span>bit</span>.</h1>
 <p class="lede">Verus lit vos copies de SACD, vos DSD et vos FLAC exactement tels qu'ils ont été masterisés, directement vers votre DAC, et vous prévient dès que quoi que ce soit dans la chaîne modifierait un échantillon.</p>
 <div class="actions"><a class="btn primary" href="#download">Télécharger pour Mac ou Windows</a> <a class="btn" href="#why">Comment ça marche</a></div>
-<p class="platforms">macOS et Windows. La version 1.0 est gratuite pour un usage personnel.</p>
+<p class="platforms">macOS et Windows. La version 1.1 est gratuite pour un usage personnel.</p>
 </div>
 <div aria-label="Ce que le lecteur Verus affiche pendant la lecture" class="panel">
 <div class="now">
@@ -285,6 +286,8 @@
 <li><i></i><span><b>Des corrections qui survivent aux analyses.</b> Corrigez un titre, un artiste, une année ou une pochette sur l'album et cela descend jusqu'aux pistes. Un album sans tags peut prendre son titre, son artiste, son année et les noms de ses pistes dans les noms de son dossier et de ses fichiers, proposés quand Verus peut les lire. L'écriture des corrections dans les tags des fichiers est un interrupteur, désactivé par défaut.</span></li>
 <li><i></i><span><b>Des pochettes qui suivent la musique.</b> Les pochettes sont associées aux fichiers eux-mêmes, et pour les albums qui n'en ont pas Verus trouve des suggestions en ligne que vous acceptez ou passez.</span></li>
 <li><i></i><span><b>Tout trouver vite.</b> Albums, artistes, pistes et playlists, chacun avec un index de A à Z et un filtre qui resserre la liste à mesure que vous tapez, et sur Albums le choix entre SACD et DSD, Hi-Res, qualité CD ou avec perte. Les albums Hi-Res et SACD portent une marque sur la pochette. Un champ de recherche dans la barre du haut parcourt tout à la fois.</span></li>
+<li><i></i><span><b>Favoris et historique.</b> Un cœur sur n'importe quelle piste la conserve sur sa propre page, et Verus se souvient de ce que vous avez écouté en dernier et le plus souvent.</span></li>
+<li><i></i><span><b>Playlists d'autres lecteurs.</b> Une liste M3U d'un autre programme devient une playlist de vos propres pistes, même si elle a été écrite sur un autre disque.</span></li>
 <li><i></i><span><b>La bibliothèque en chiffres.</b> Une vue d'ensemble de ce que vous avez : albums, artistes et pistes, durée d'écoute, taille sur le disque et répartition par qualité, avec les dernières arrivées en dessous.</span></li>
 <li><i></i><span><b>Analyse audio.</b> Mesure ce qu'un fichier contient vraiment : les bits utilisés et jusqu'où monte le signal. Un master de CD revendu comme Hi-Res est repéré et marqué.</span></li>
 <li><i></i><span><b>Disques amovibles.</b> Les albums d'un disque débranché disparaissent des rayons et reviennent avec lui ; rien n'est oublié et rien n'est joué vers un fichier absent.</span></li>
@@ -300,17 +303,19 @@
 <li><i></i><span><b>Sans blanc, toujours.</b> Les albums en public et les mixes continus s'enchaînent sans couture, depuis des fichiers, des feuilles cue ou des images disque.</span></li>
 <li><i></i><span><b>Répétition et ordre aléatoire.</b> Répétez une piste ou toute la file d'attente, ou parcourez la file dans un ordre aléatoire, chaque piste une fois, et revenez à son ordre propre quand vous en avez assez.</span></li>
 <li><i></i><span><b>Les paroles pendant la lecture.</b> Depuis les tags du fichier, un .lrc à côté ou LRCLIB en ligne, synchronisées sur la musique quand la source a des minutages. Quand les paroles manquent ou sont fausses, cherchez dans LRCLIB depuis l'éditeur de piste, lisez les versions et choisissez-en une.</span></li>
+<li><i></i><span><b>Un égaliseur paramétrique.</b> Jusqu'à 32 bandes dessinées sous la forme de la courbe qu'elles composent, des courbes conservées sous un nom, et des corrections de casque lues depuis des fichiers AutoEq ou Equalizer APO. Le voyant s'éteint tant qu'il est activé, et le chemin du signal nomme la courbe.</span></li>
+<li><i></i><span><b>Radio Internet.</b> Trouvez une station par son nom ou ajoutez-la par son adresse, flux sans perte compris, et tenez votre propre liste.</span></li>
 <li><i></i><span><b>Normalisation du volume, si vous la voulez.</b> Albums ou pistes au même niveau sonore, désactivée par défaut, et le voyant s'éteint tant qu'elle est active.</span></li>
 <li><i></i><span><b>Streamers et DAC réseau.</b> Envoyez la file d'attente à un lecteur UPnP ou DLNA de votre réseau. Il reçoit le fichier intact, et le chemin du signal le dit.</span></li>
-<li><i></i><span><b>N'importe quel navigateur.</b> L'interface est servie par le lecteur lui-même, si bien qu'un portable ou une tablette sur le même réseau est aussi une télécommande.</span></li>
+<li><i></i><span><b>N'importe quel navigateur, et votre téléphone.</b> L'interface est servie par le lecteur lui-même, si bien qu'un portable ou une tablette sur le même réseau est aussi une télécommande, et un code dans la barre du haut l'ouvre sur un téléphone.</span></li>
 </ul>
 </div>
 </div>
 </section>
 <section id="download">
 <div class="section-head">
-<h2>Version 1.0, gratuite pour un usage personnel</h2>
-<p>La version 1.0 est gratuite, pour un usage personnel sur vos propres appareils, sans rien retenir. Les versions ultérieures pourront être proposées à d'autres conditions. Ce que celle-ci demande en retour, ce sont vos retours. L'interface existe en anglais, allemand, espagnol et français.</p>
+<h2>Version 1.1, gratuite pour un usage personnel</h2>
+<p>La version 1.1 est gratuite, pour un usage personnel sur vos propres appareils, sans rien retenir. Les versions ultérieures pourront être proposées à d'autres conditions. Ce que celle-ci demande en retour, ce sont vos retours. L'interface existe en anglais, allemand, espagnol et français.</p>
 </div>
 <div class="downloads">
 <div class="dl">
@@ -320,22 +325,22 @@
 </div>
 <div class="dl">
 <div class="name">Windows<small>Windows 10 et 11, 64 bits</small></div>
-<p>Un programme d'installation avec sortie WASAPI en mode exclusif. Il n'est pas encore signé, donc SmartScreen demande « Informations complémentaires, Exécuter quand même » la première fois.</p>
-<div class="get"><a class="btn primary" data-asset="-setup.exe" href="https://github.com/michaelabrowne/VerusFree/releases/latest">Télécharger pour Windows</a> <span class="ver">Dernière version</span></div>
+<p>Depuis le Microsoft Store, qui installe Verus et le tient à jour, ou sous forme de programme d'installation ; les deux jouent en WASAPI mode exclusif. Le programme d'installation n'est pas encore signé, donc SmartScreen demande « Informations complémentaires, Exécuter quand même » la première fois.</p>
+<div class="get"><a class="btn primary" href="https://apps.microsoft.com/detail/9P9JHJTKQH6D">Obtenir sur le Microsoft Store</a> <a class="btn" data-asset="-setup.exe" href="https://github.com/michaelabrowne/VerusFree/releases/latest">Télécharger l'installateur</a> <span class="ver">Dernière version</span></div>
 </div>
 </div>
-<p class="fine">La version 1.0 des applications est gratuite pour un usage personnel et ne peut pas être redistribuée ; les conditions complètes figurent dans la licence fournie avec chaque téléchargement. Verus ne sort de votre propre réseau que pour deux choses, que vous contrôlez toutes deux : les paroles de lrclib.net tant que cet interrupteur est activé, et les suggestions de pochettes de MusicBrainz quand vous les demandez. Il n'y a aucune télémétrie.</p>
+<p class="fine">La version 1.1 des applications est gratuite pour un usage personnel et ne peut pas être redistribuée ; les conditions complètes figurent dans la licence fournie avec chaque téléchargement. Verus ne sort de votre propre réseau que pour quatre choses, que vous demandez chacune : les paroles de lrclib.net tant que cet interrupteur est activé, les suggestions de pochettes de MusicBrainz, la station de radio que vous lancez et la recherche d'une station. Il n'y a aucune télémétrie ; la <a href="privacy.fr.html">page de confidentialité</a> donne le détail.</p>
 <p class="fine" style="margin-top:10px">Les versions antérieures, et ce qui a changé dans chacune, sont sur <a href="https://github.com/michaelabrowne/VerusFree/releases">GitHub</a>. Le <a href="guide.fr.html">guide de l'utilisateur</a> couvre l'installation, l'ajout de votre musique et la remise en ordre de la bibliothèque ; la <a href="Verus-brochure.fr.pdf">brochure</a> est la version en deux pages.</p>
 </section>
 <section id="feedback">
 <div class="section-head">
 <h2>Dites-moi ce que vous entendez.</h2>
-<p>Verus est fait par un seul développeur, Michael Browne, pour une collection qui ressemble beaucoup à la vôtre. La version 1.0 est gratuite parce que ce dont Verus a le plus besoin maintenant, c'est d'être utilisé : quels DAC se comportent bien, quelles copies ne s'ouvrent pas, ce que les niveaux devraient montrer.</p>
+<p>Verus est fait par un seul développeur, Michael Browne, pour une collection qui ressemble beaucoup à la vôtre. La version 1.1 est gratuite parce que ce dont Verus a le plus besoin maintenant, c'est d'être utilisé : quels DAC se comportent bien, quelles copies ne s'ouvrent pas, ce que les niveaux devraient montrer.</p>
 </div>
 <p class="fine" style="margin-top:0">Écrivez à <span class="mono" style="color:var(--text)">michael@vigildq.com</span> en indiquant la version, votre plateforme et votre DAC. Les réponses viennent du développeur, pas d'un formulaire.</p>
 </section>
 </main>
-<footer><span>Verus. Copyright © 2026 Michael Browne. Tous droits réservés.</span> <span><a href="guide.fr.html">Guide de l'utilisateur</a> · <a href="Verus-brochure.fr.pdf">Brochure</a> · <a href="#download">Téléchargement</a> · <a href="#feedback">Retours</a></span></footer>
+<footer><span>Verus. Copyright © 2026 Michael Browne. Tous droits réservés.</span> <span><a href="guide.fr.html">Guide de l'utilisateur</a> · <a href="Verus-brochure.fr.pdf">Brochure</a> · <a href="#download">Téléchargement</a> · <a href="#feedback">Retours</a> · <a href="privacy.fr.html">Confidentialité</a></span></footer>
 </div>
 <script>
   // The download buttons lead to the latest release on GitHub. When GitHub answers, each

@@ -22,12 +22,17 @@ first public release.
    share them, and it makes no claim on them. You are responsible for having
    the right to play and store the recordings in your library.
 
-5. Online services. The applications make two kinds of request outside your
+5. Online services. The applications make four kinds of request outside your
    own network, and no others. Lyrics: to lrclib.net, only when "Look lyrics
    up online" is on in Settings, sending a track's title, artist, album and
    length. Covers: to musicbrainz.org and coverartarchive.org, only when you
    ask Verus to find a cover for an album, sending that album's title and
-   artist. The applications send no telemetry.
+   artist. Radio: to the address of a station you start, only while it
+   plays, sending nothing beyond what any web request carries. Station
+   search: to radio-browser.info, a community directory of stations, only
+   when you search for a station, sending the words you typed. The stations
+   and the directory are services of their own, with their own terms. The
+   applications send no telemetry.
 
 6. Updates and feedback. The developer may release updates but is under no
    obligation to. Feedback and suggestions you send may be used freely to

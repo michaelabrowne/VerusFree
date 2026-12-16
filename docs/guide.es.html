@@ -101,7 +101,7 @@
     </a>
 <h1>Guía de usuario</h1>
 <p class="lede">Cómo instalar Verus, añadir tu música, reproducirla bit a bit y poner en orden la biblioteca.</p>
-<p class="version">Para la versión 1.0.5 en macOS y Windows</p>
+<p class="version">Para la versión 1.1.0 en macOS y Windows</p>
 <div class="langs" data-keep=""><a data-lang="" href="guide.html">English</a><a data-lang="" href="guide.de.html">Deutsch</a><a data-lang="" href="guide.es.html">Español</a><a data-lang="" href="guide.fr.html">Français</a></div>
 </header>
 <div class="wrap">
@@ -111,7 +111,7 @@
 <h3>Instalación</h3>
 <dl>
 <dt>Mac</dt><dd>Abre el instalador (el archivo <span class="m">.pkg</span>) y sigue los pasos: cierra un Verus en marcha, sustituye una versión anterior y deja tu biblioteca como está. Si prefieres hacerlo a mano, abre la imagen de disco (<span class="m">.dmg</span>) y arrastra Verus a Aplicaciones. Los dos están firmados y notarizados por Apple, así que se abren como cualquier otra descarga.</dd>
-<dt>Windows</dt><dd>Ejecuta el programa de instalación. Instala para todos los usuarios en <span class="m">C:\Program Files\Verus</span> y pide permisos de administrador. La versión 1.0 no está firmada, así que SmartScreen muestra «Windows protegió su PC»: elige Más información y luego Ejecutar de todas formas.</dd>
+<dt>Windows</dt><dd>Instala Verus desde Microsoft Store, que además lo mantiene al día, o ejecuta el programa de instalación de la página de descargas. El programa de instalación instala para todos los usuarios en <span class="m">C:\Program Files\Verus</span> y pide permisos de administrador; no está firmado, así que SmartScreen muestra «Windows protegió su PC»: elige Más información y luego Ejecutar de todas formas. Las dos versiones tienen bibliotecas y ajustes separados y solo una de ellas funciona a la vez, así que quédate con la que prefieras.</dd>
 </dl>
 <h3>Idioma</h3>
 <p>Verus sigue el idioma de tu sistema: inglés, alemán, español o francés. La bandera de la barra superior lo cambia. El texto de la ruta de señal sigue en inglés.</p>
@@ -133,7 +133,7 @@
 <p>Pulsa <b>Vigilar</b> junto a una carpeta y Verus la mira cada medio minuto y añade por sí solo lo que haya cambiado, incluido lo que cambió mientras Verus estaba cerrado. Un archivo reescrito en su sitio sin que cambie su carpeta no se detecta; Buscar cambios lo recoge.</p>
 <p class="note">Verus nunca mueve, renombra ni borra tus archivos de música. Solo cambia un archivo cuando activas la escritura de etiquetas (consulta <a href="#fix">Poner en orden la biblioteca</a>).</p>
 </section><section id="browse"><h2>Encontrar música</h2>
-<p>La barra lateral está en secciones: <b>Biblioteca</b> (Álbumes, Artistas, Pistas y Resumen), <b>Escucha</b> (En reproducción y Cola), tus <b>Listas</b> y, al pie, Carpetas de música y Ajustes. La búsqueda es el campo de la barra de arriba. En un teléfono las opciones principales están abajo.</p>
+<p>La barra lateral está en secciones: <b>Biblioteca</b> (Álbumes, Artistas, Pistas, Favoritos, Historial y Resumen), <b>Escucha</b> (En reproducción, Cola, Radio y Ecualizador), tus <b>Listas</b> y, al pie, Carpetas de música y Ajustes. La búsqueda es el campo de la barra de arriba. En un teléfono las opciones principales están abajo.</p>
 <dl>
 <dt>Álbumes</dt><dd>Ordena por título (el orden con el que empieza Verus), por artista, por año o por añadidos recientemente; tu elección se recuerda. El encabezado y los filtros siguen a la vista mientras te desplazas, y al volver de un álbum regresas al mismo sitio. El filtro <b>Mostrar</b> reduce la cuadrícula a SACD y DSD, Hi-Res, calidad CD o con pérdida.</dd>
 <dt>Marcas en las carátulas</dt><dd>Una marca ámbar <b>Hi-Res</b> significa PCM por encima de 16 bits o de 48 kHz. Una marca color acero <b>SACD</b> o <b>DSD</b> significa una fuente DSD.</dd>
@@ -141,6 +141,8 @@
 <dt>Pistas</dt><dd>Todas las pistas de la biblioteca, una letra cada vez.</dd>
 <dt>Filtrar</dt><dd>Álbumes, Artistas, Pistas y Listas tienen cada uno un pequeño campo <b>Filtrar</b> arriba a la derecha. Escribe unas letras y la lista se reduce mientras escribes; Escape o la cruz lo vacían. Cada filtro mira una cosa: nombres de álbum en Álbumes, nombres de artista en Artistas, títulos de pista en Pistas, nombres de lista en Listas. En Pistas recorre todos los títulos, sea cual sea su letra, y muestra hasta 300 coincidencias. Para buscar una palabra en todas partes a la vez, usa Buscar.</dd>
 <dt>Buscar</dt><dd>El campo de la barra superior encuentra álbumes, artistas y pistas a la vez mientras escribes. <span class="m">Cmd K</span> en un Mac o <span class="m">Ctrl K</span> en Windows lleva directamente a él; Escape lo vacía.</dd>
+<dt>Favoritos</dt><dd>Pulsa el corazón en la fila de una pista, o en la barra del reproductor mientras suena, y la pista queda en la página Favoritos, la más reciente primero. Púlsalo de nuevo para quitarla.</dd>
+<dt>Historial</dt><dd>Lo que has escuchado: <b>Escuchado recientemente</b>, o <b>Lo más escuchado</b> con el número de escuchas. Una pista cuenta cuando ha sonado medio minuto. <b>Borrar el historial</b> lo olvida todo.</dd>
 <dt>Resumen</dt><dd>La biblioteca en cifras: álbumes, artistas y pistas, tiempo de reproducción, tamaño en disco y cómo se reparten los álbumes por calidad, con los álbumes añadidos más recientemente debajo.</dd>
 </dl>
 </section><section id="play"><h2>Reproducir</h2>
@@ -153,6 +155,17 @@
 <dt>Ruta de señal</dt><dd>Pulsa la cadena o la luz. Cada etapa entre el archivo y el dispositivo, completa, en la columna de la derecha; con la cola o la letra abiertas se coloca debajo. Consulta <a href="#lamp">La luz bit-perfect</a>.</dd>
 </dl>
 <p>La reproducción es sin pausas: las pistas que se encadenan en el disco se encadenan aquí, desde archivos, hojas cue e imágenes de disco por igual.</p>
+<h3>El ecualizador</h3>
+<p><b>Ecualizador</b> en la barra lateral abre una página con un interruptor, la curva dibujada tal como sonará y las bandas que la forman: hasta 32 picos y estantes, y un preamplificador. Arrastra un punto de la curva o escribe su frecuencia, ganancia y Q; un cambio se oye al instante.</p>
+<dl>
+<dt>Tus curvas</dt><dd>Ponle un nombre a una curva y queda en una lista para volver a ella. Cada una se puede renombrar, cambiar y guardar de nuevo, escribir en un archivo o eliminar.</dd>
+<dt>Correcciones de auriculares</dt><dd><b>Leer una curva desde un archivo</b> toma la lista de filtros que usan AutoEq y Equalizer APO (ParametricEQ.txt), así que puedes traer una corrección medida para tu modelo de auriculares. <b>Guardar esta curva en un archivo</b> escribe un archivo del mismo tipo.</dd>
+<dt>Saturación</dt><dd>Una curva que realza puede llevar la música fuerte más allá del fondo de escala. Verus dice cuánto y ofrece bajar el preamplificador lo necesario.</dd>
+</dl>
+<p class="note">El ecualizador cambia las muestras, así que la luz permanece apagada mientras está activado y la ruta de señal nombra la curva. Desactivado, o con todo a 0 dB, la música queda intacta. El DSD enviado como DoP y la música enviada a un reproductor de red no se ecualizan.</p>
+<h3>Radio</h3>
+<p><b>Radio</b> en la barra lateral guarda tus emisoras de radio por internet. <b>Buscar una emisora</b> encuentra una por su nombre y muestra el formato y el país de cada emisión; reproduce un resultado al momento o añádelo a tu lista. Una emisora también se puede añadir por su dirección de emisión: MP3, AAC, Ogg o FLAC, o el archivo <span class="m">.pls</span> o <span class="m">.m3u</span> que apunta a una.</p>
+<p>Una emisora suena en la salida del propio ordenador, en lugar de la cola, y no tiene duración por la que avanzar. Las emisiones en HLS no se reproducen, y si una emisión se corta Verus no se reconecta solo: inicia la emisora de nuevo.</p>
 <h3>Repetición y orden aleatorio</h3>
 <h3>La pantalla En reproducción</h3>
 <p><b>En reproducción</b> en la barra lateral, o el botón de la barra del reproductor que parece una pila de tarjetas, abre una pantalla dedicada a lo que suena. Una fila en la parte superior elige cómo verlo, y Verus recuerda la elección:</p>
@@ -231,11 +244,12 @@
 <dt>Escribir las correcciones en las etiquetas de los archivos</dt><dd>Apagado por defecto. Cuando está activado, tus ediciones se escriben también en los archivos, en los formatos que lo permiten.</dd>
 </dl>
 </section><section id="lists"><h2>Listas</h2>
-<p>Crea una lista en <b>Listas</b> y luego añade pistas desde el menú Más de la fila de cualquier pista. Una lista se reproduce como un álbum. Haz doble clic en su nombre para renombrarla, quita pistas desde sus filas o borra la lista entera; la música en sí nunca se toca.</p>
+<p>Crea una lista en <b>Listas</b> y luego añade pistas desde el menú Más de la fila de cualquier pista. La pista que suena se puede añadir desde la barra del reproductor, donde el mismo botón también puede crear una lista nueva para ella. <b>Leer un archivo de lista de otro reproductor (M3U)</b>, en la página Listas, convierte una lista hecha en otro programa en una lista de tus propias pistas, emparejando cada entrada por el final de su ruta, de modo que una lista escrita en otra unidad sigue encontrando su música. Una lista se reproduce como un álbum. Haz doble clic en su nombre para renombrarla, quita pistas desde sus filas o borra la lista entera; la música en sí nunca se toca.</p>
 </section><section id="remote"><h2>Teléfonos, navegadores y otras habitaciones</h2>
 <p>El Verus de tu Mac o PC sirve su propia interfaz, así que cualquier cosa en la misma red puede controlarlo.</p>
 <dl>
 <dt>Un navegador</dt><dd>En Ajustes, en Otros dispositivos, activa la escucha en todas las interfaces de red y reinicia Verus. Ajustes muestra entonces la dirección que hay que abrir en un portátil, una tableta o un teléfono. El cortafuegos de tu ordenador puede preguntar si permite las conexiones entrantes.</dd>
+<dt>Un móvil como mando</dt><dd>El botón del móvil en la barra superior muestra la dirección como un código. Apunta la cámara del móvil hacia él, en la misma wifi, y Verus se abre en el navegador del móvil; la música sigue sonando en el ordenador.</dd>
 <dt>Dónde suena</dt><dd>El botón de la barra superior que nombra la salida en uso. Lista las salidas del ordenador donde funciona Verus (elige aquí tu DAC), los reproductores de red que Verus ha encontrado y, en un navegador, <b>Este dispositivo</b>, que suena por el navegador o el teléfono que tienes en la mano.</dd>
 </dl>
 <h3>Streamers y DAC de red</h3>
@@ -249,13 +263,13 @@
 <dt>Windows</dt><dd>WASAPI exclusivo. Si el dispositivo rechaza el formato de la música en modo exclusivo, Verus reproduce en modo compartido y lo dice en la ruta de señal; el mezclador de Windows puede entonces convertir la frecuencia. Windows se ha probado menos que el Mac, y se agradecen informes de DAC reales.</dd>
 </dl>
 </section><section id="data"><h2>Tus datos y tu privacidad</h2>
-<p>No hay cuenta ni telemetría. Verus sale de tu propia red solo para dos cosas, y las dos las controlas tú: letras de lrclib.net cuando el interruptor de Ajustes está activado, y sugerencias de carátulas de musicbrainz.org y coverartarchive.org cuando las pides.</p>
+<p>No hay cuenta ni telemetría. Verus sale de tu propia red solo para cuatro cosas, y cada una la pides tú: letras de lrclib.net cuando el interruptor de Ajustes está activado, sugerencias de carátulas de musicbrainz.org y coverartarchive.org, la emisora de radio que inicias y la búsqueda de emisoras, que envía las palabras que escribes a radio-browser.info. La <a href="privacy.es.html">página de privacidad</a> da el detalle.</p>
 <table>
 <tr><th></th><th>macOS</th><th>Windows</th></tr>
 <tr><td>La aplicación</td><td class="m">/Applications/Verus.app</td><td class="m">C:\Program Files\Verus</td></tr>
 <tr><td>Ajustes, biblioteca, carátulas, letras</td><td class="m">~/Library/Application Support/Verus/</td><td class="m">C:\Users\&lt;you&gt;\AppData\Roaming\Verus\</td></tr>
 </table>
-<p>Actualizar o desinstalar la aplicación no toca la segunda fila, así que tu biblioteca, tus correcciones y tus ajustes sobreviven.</p>
+<p>Actualizar o desinstalar la aplicación no toca la segunda fila, así que tu biblioteca, tus correcciones y tus ajustes sobreviven. La versión de Microsoft Store es la excepción: Windows guarda sus datos en un lugar propio y los borra cuando se desinstala la aplicación.</p>
 </section><section id="trouble"><h2>Cuando algo no va bien</h2>
 <dl>
 <dt>Una pista reproduce algo distinto de lo que dice su fila</dt><dd>En la fila de la pista elige Más y luego <b>Mostrar archivo</b> para ver el archivo exacto que Verus reproduce para ella; el panel de la ruta de señal muestra el archivo que suena ahora. Si los dos coinciden, las etiquetas del propio archivo están mal: corrígelas con Editar. Si falta el archivo de una pista, Verus ahora lo dice y no empieza la pista siguiente en su lugar.</dd>
@@ -264,6 +278,7 @@
 <dt>No hay sonido con DSD</dt><dd>Puede que el DAC no acepte DoP. Cambia DSD a Convertir a PCM en Ajustes.</dd>
 <dt>Han desaparecido álbumes</dt><dd>Los álbumes de un disco que no está conectado se apartan y vuelven cuando vuelve el disco.</dd>
 <dt>Un disco volvió con otra letra</dt><dd>En Windows, Verus reconoce el disco y mueve por sí solo la carpeta de la biblioteca a la nueva letra, conservando correcciones, carátulas y listas. Para que la letra no cambie nunca, asigna al disco una letra fija en Administración de discos (Cambiar la letra y rutas de acceso de unidad).</dd>
+<dt>Una emisora de radio se queda en silencio</dt><dd>Las emisoras cambian sus emisiones de vez en cuando. Busca la emisora de nuevo con Buscar una emisora, o toma su dirección de emisión actual del sitio de la propia emisora.</dd>
 <dt>Una carátula no se pudo descargar</dt><dd>Inténtalo de nuevo o elige otra sugerencia. Algunas entradas del archivo son muy grandes o lentas.</dd>
 <dt>Una versión nueva parece la antigua</dt><dd>Sigue en marcha un Verus anterior. Cierra todos los Verus y arranca el nuevo. Ajustes muestra, bajo su encabezado, la versión del Verus que estás mirando.</dd>
 <dt>El teléfono no encuentra Verus</dt><dd>Los dos deben estar en la misma red, y Verus debe estar escuchando en todas las interfaces (ver arriba). Si no, introduce la dirección a mano.</dd>

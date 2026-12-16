@@ -101,7 +101,7 @@
     </a>
 <h1>Benutzerhandbuch</h1>
 <p class="lede">So installieren Sie Verus, fügen Ihre Musik hinzu, spielen sie Bit für Bit und bringen die Bibliothek in Ordnung.</p>
-<p class="version">Für Version 1.0.5 unter macOS und Windows</p>
+<p class="version">Für Version 1.1.0 unter macOS und Windows</p>
 <div class="langs" data-keep=""><a data-lang="" href="guide.html">English</a><a data-lang="" href="guide.de.html">Deutsch</a><a data-lang="" href="guide.es.html">Español</a><a data-lang="" href="guide.fr.html">Français</a></div>
 </header>
 <div class="wrap">
@@ -111,7 +111,7 @@
 <h3>Installieren</h3>
 <dl>
 <dt>Mac</dt><dd>Öffnen Sie das Installationsprogramm (die <span class="m">.pkg</span>-Datei) und folgen Sie den Schritten: Es beendet ein laufendes Verus, ersetzt eine frühere Version und lässt Ihre Bibliothek, wie sie ist. Wenn Sie es lieber von Hand tun, öffnen Sie das Disk-Image (<span class="m">.dmg</span>) und ziehen Verus auf „Programme“. Beide sind von Apple signiert und notarisiert und öffnen sich daher wie jeder andere Download.</dd>
-<dt>Windows</dt><dd>Starten Sie das Setup-Programm. Es installiert für alle Benutzer nach <span class="m">C:\Program Files\Verus</span> und verlangt Administratorrechte. Version 1.0 ist nicht signiert, deshalb zeigt SmartScreen „Der Computer wurde durch Windows geschützt“: Wählen Sie „Weitere Informationen“, dann „Trotzdem ausführen“.</dd>
+<dt>Windows</dt><dd>Installieren Sie Verus aus dem Microsoft Store, der es auch aktuell hält, oder starten Sie das Setup-Programm von der Download-Seite. Das Setup-Programm installiert für alle Benutzer nach <span class="m">C:\Program Files\Verus</span> und verlangt Administratorrechte; es ist nicht signiert, deshalb zeigt SmartScreen „Der Computer wurde durch Windows geschützt“: Wählen Sie „Weitere Informationen“, dann „Trotzdem ausführen“. Die beiden haben getrennte Bibliotheken und Einstellungen, und es läuft immer nur eine von ihnen, also behalten Sie die, die Ihnen lieber ist.</dd>
 </dl>
 <h3>Sprache</h3>
 <p>Verus folgt der Sprache Ihres Systems: Englisch, Deutsch, Spanisch oder Französisch. Die Flagge in der oberen Leiste ändert sie. Die Angaben im Signalweg bleiben englisch.</p>
@@ -133,7 +133,7 @@
 <p>Drücken Sie <b>Überwachen</b> neben einem Ordner, und Verus sieht alle halbe Minute nach und übernimmt von selbst, was sich geändert hat, auch das, was sich geändert hat, während Verus geschlossen war. Eine Datei, die an Ort und Stelle überschrieben wird, ohne dass sich ihr Ordner ändert, wird nicht bemerkt; „Nach Änderungen scannen“ erfasst sie.</p>
 <p class="note">Verus verschiebt, benennt oder löscht Ihre Musikdateien nie. Es ändert eine Datei nur, wenn Sie das Schreiben von Tags einschalten (siehe <a href="#fix">Die Bibliothek in Ordnung bringen</a>).</p>
 </section><section id="browse"><h2>Musik finden</h2>
-<p>Die Seitenleiste ist in Abschnitte gegliedert: <b>Bibliothek</b> (Alben, Interpreten, Tracks und Übersicht), <b>Hören</b> (Aktuelle Wiedergabe und Warteschlange), Ihre <b>Playlists</b> und am Fuß Musikordner und Einstellungen. Die Suche ist das Feld in der Leiste am oberen Rand. Auf einem Telefon liegen die wichtigsten Punkte am unteren Rand.</p>
+<p>Die Seitenleiste ist in Abschnitte gegliedert: <b>Bibliothek</b> (Alben, Interpreten, Tracks, Favoriten, Verlauf und Übersicht), <b>Hören</b> (Aktuelle Wiedergabe, Warteschlange, Radio und Equalizer), Ihre <b>Playlists</b> und am Fuß Musikordner und Einstellungen. Die Suche ist das Feld in der Leiste am oberen Rand. Auf einem Telefon liegen die wichtigsten Punkte am unteren Rand.</p>
 <dl>
 <dt>Alben</dt><dd>Sortieren Sie nach Titel (damit beginnt Verus), nach Interpret, nach Jahr oder nach zuletzt hinzugefügt; Ihre Wahl wird gemerkt. Überschrift und Filter bleiben beim Scrollen sichtbar, und wenn Sie aus einem Album zurückkommen, landen Sie an derselben Stelle. Der Filter <b>Anzeigen</b> grenzt das Raster auf SACD und DSD, Hi-Res, CD-Qualität oder verlustbehaftet ein.</dd>
 <dt>Marken auf Covern</dt><dd>Eine bernsteinfarbene Marke <b>Hi-Res</b> bedeutet PCM über 16 Bit oder über 48 kHz. Eine stahlfarbene Marke <b>SACD</b> oder <b>DSD</b> bedeutet eine DSD-Quelle.</dd>
@@ -141,6 +141,8 @@
 <dt>Tracks</dt><dd>Jeder Track der Bibliothek, ein Buchstabe nach dem anderen.</dd>
 <dt>Filter</dt><dd>Alben, Interpreten, Tracks und Playlists haben oben rechts jeweils ein kleines Feld <b>Filter</b>. Tippen Sie ein paar Buchstaben, und die Liste wird beim Tippen enger; Escape oder das Kreuz leert es. Jeder Filter betrachtet eine Sache: Albumnamen bei Alben, Interpretennamen bei Interpreten, Tracktitel bei Tracks, Playlistnamen bei Playlists. Bei Tracks durchsucht er jeden Titel, gleich unter welchem Buchstaben, und zeigt bis zu 300 Treffer. Um ein Wort überall zugleich zu suchen, nehmen Sie die Suche.</dd>
 <dt>Suche</dt><dd>Das Feld in der oberen Leiste findet beim Tippen Alben, Interpreten und Tracks zusammen. <span class="m">Cmd K</span> auf einem Mac oder <span class="m">Strg K</span> unter Windows führt direkt dorthin; Escape leert es.</dd>
+<dt>Favoriten</dt><dd>Drücken Sie das Herz in der Zeile eines Tracks oder in der Playerleiste, während er läuft, und der Track bleibt auf der Seite Favoriten, der neueste zuerst. Drücken Sie es erneut, um den Track wieder herauszunehmen.</dd>
+<dt>Verlauf</dt><dd>Was Sie gehört haben: <b>Zuletzt gespielt</b> oder <b>Am häufigsten gespielt</b> mit der Zahl der Wiedergaben. Ein Track zählt, sobald er eine halbe Minute gelaufen ist. <b>Verlauf leeren</b> vergisst alles.</dd>
 <dt>Übersicht</dt><dd>Die Bibliothek in Zahlen: Alben, Interpreten und Tracks, Spieldauer, Größe auf der Platte und wie sich die Alben nach Qualität aufteilen, darunter die zuletzt hinzugefügten Alben.</dd>
 </dl>
 </section><section id="play"><h2>Abspielen</h2>
@@ -153,6 +155,17 @@
 <dt>Signalweg</dt><dd>Drücken Sie auf die Kette oder die Lampe. Jede Stufe zwischen Datei und Gerät, vollständig, in der Spalte rechts; sind Warteschlange oder Songtext offen, steht er darunter. Siehe <a href="#lamp">Die Bitperfekt-Lampe</a>.</dd>
 </dl>
 <p>Die Wiedergabe ist lückenlos: Tracks, die auf der Platte ineinander übergehen, gehen auch hier ineinander über, aus Dateien, Cue-Sheets und Disc-Images gleichermaßen.</p>
+<h3>Der Equalizer</h3>
+<p><b>Equalizer</b> in der Seitenleiste öffnet eine Seite mit einem Schalter, der Kurve, gezeichnet, wie sie klingen wird, und den Bändern, aus denen sie besteht: bis zu 32 Glocken und Shelves sowie eine Vorverstärkung. Ziehen Sie einen Punkt auf der Kurve oder geben Sie Frequenz, Verstärkung und Güte ein; eine Änderung ist sofort zu hören.</p>
+<dl>
+<dt>Ihre Kurven</dt><dd>Geben Sie einer Kurve einen Namen, und sie bleibt in einer Liste zum Zurückschalten. Jede lässt sich umbenennen, ändern und erneut speichern, in eine Datei schreiben oder löschen.</dd>
+<dt>Kopfhörerkorrekturen</dt><dd><b>Kurve aus einer Datei lesen</b> nimmt die Filterliste, die AutoEq und Equalizer APO verwenden (ParametricEQ.txt), so lässt sich eine für Ihr Kopfhörermodell gemessene Korrektur übernehmen. <b>Diese Kurve in eine Datei speichern</b> schreibt eine Datei derselben Art.</dd>
+<dt>Übersteuern</dt><dd>Eine Kurve, die anhebt, kann laute Musik über die Vollaussteuerung treiben. Verus sagt, um wie viel, und bietet an, die Vorverstärkung passend abzusenken.</dd>
+</dl>
+<p class="note">Der Equalizer verändert die Samples: Solange er an ist, bleibt die Lampe aus, und der Signalweg nennt die Kurve. Ausgeschaltet oder mit allem auf 0 dB bleibt die Musik unberührt. DSD als DoP und Musik, die an einen Netzwerk-Player geht, werden nicht entzerrt.</p>
+<h3>Radio</h3>
+<p><b>Radio</b> in der Seitenleiste führt Ihre Internetradiosender. <b>Einen Sender finden</b> sucht einen nach Namen und zeigt Format und Land jedes Streams; spielen Sie ein Ergebnis sofort ab oder fügen Sie es Ihrer Liste hinzu. Ein Sender lässt sich auch über seine Stream-Adresse hinzufügen: MP3, AAC, Ogg oder FLAC, oder die <span class="m">.pls</span>- oder <span class="m">.m3u</span>-Datei, die darauf zeigt.</p>
+<p>Ein Sender spielt auf dem eigenen Ausgang des Computers, anstelle der Warteschlange, und hat keine Länge, in der man spulen könnte. Streams in HLS werden nicht abgespielt, und bricht ein Stream ab, verbindet sich Verus nicht von selbst neu: Starten Sie den Sender noch einmal.</p>
 <h3>Wiederholung und zufällige Reihenfolge</h3>
 <h3>Der Bildschirm Aktuelle Wiedergabe</h3>
 <p><b>Aktuelle Wiedergabe</b> in der Seitenleiste oder die Schaltfläche in der Player-Leiste, die wie ein Kartenstapel aussieht, öffnet einen Bildschirm, der ganz dem gehört, was läuft. Eine Reihe am oberen Rand wählt die Ansicht, und Verus merkt sich die Wahl:</p>
@@ -231,11 +244,12 @@
 <dt>Korrekturen in die Tags der Dateien schreiben</dt><dd>Standardmäßig aus. Ist es an, werden Ihre Bearbeitungen auch in die Dateien geschrieben, bei den Formaten, die das erlauben.</dd>
 </dl>
 </section><section id="lists"><h2>Playlists</h2>
-<p>Legen Sie unter <b>Playlists</b> eine Playlist an und fügen Sie dann Tracks über das Menü Mehr in der Zeile eines Tracks hinzu. Eine Playlist spielt wie ein Album. Doppelklicken Sie auf ihren Namen, um sie umzubenennen, entfernen Sie Tracks aus ihren Zeilen oder löschen Sie die ganze Playlist; die Musik selbst wird nie berührt.</p>
+<p>Legen Sie unter <b>Playlists</b> eine Playlist an und fügen Sie dann Tracks über das Menü Mehr in der Zeile eines Tracks hinzu. Der laufende Track lässt sich aus der Playerleiste hinzufügen, wo dieselbe Schaltfläche auch eine neue Playlist für ihn anlegen kann. <b>Playlist-Datei eines anderen Players lesen (M3U)</b> auf der Seite Playlists macht aus einer Liste eines anderen Programms eine Playlist Ihrer eigenen Tracks; jeder Eintrag wird vom Ende seines Pfads her zugeordnet, sodass auch eine auf einem anderen Laufwerk geschriebene Liste ihre Musik findet. Eine Playlist spielt wie ein Album. Doppelklicken Sie auf ihren Namen, um sie umzubenennen, entfernen Sie Tracks aus ihren Zeilen oder löschen Sie die ganze Playlist; die Musik selbst wird nie berührt.</p>
 </section><section id="remote"><h2>Telefone, Browser und andere Räume</h2>
 <p>Das Verus auf Ihrem Mac oder PC liefert seine eigene Oberfläche aus, also kann alles im selben Netzwerk es steuern.</p>
 <dl>
 <dt>Ein Browser</dt><dd>Schalten Sie in den Einstellungen unter Andere Geräte das Lauschen auf jeder Netzwerkschnittstelle ein und starten Sie Verus neu. Die Einstellungen zeigen dann die Adresse, die Sie auf einem Laptop, Tablet oder Telefon öffnen. Die Firewall Ihres Computers fragt möglicherweise, ob eingehende Verbindungen erlaubt werden sollen.</dd>
+<dt>Ein Telefon als Fernbedienung</dt><dd>Die Telefon-Schaltfläche in der oberen Leiste zeigt die Adresse als Code. Richten Sie die Kamera des Telefons darauf, im selben WLAN, und Verus öffnet sich im Browser des Telefons; die Musik spielt weiterhin auf dem Computer.</dd>
 <dt>Wo es spielt</dt><dd>Die Schaltfläche in der oberen Leiste, die die benutzte Ausgabe nennt. Sie listet die Ausgaben des Computers auf, auf dem Verus läuft (hier wählen Sie Ihren DAC), die Netzwerk-Player, die Verus gefunden hat, und in einem Browser <b>Dieses Gerät</b>, das über den Browser oder das Telefon in Ihrer Hand spielt.</dd>
 </dl>
 <h3>Streamer und Netzwerk-DACs</h3>
@@ -249,13 +263,13 @@
 <dt>Windows</dt><dd>Exklusives WASAPI. Lehnt das Gerät das Format der Musik im exklusiven Modus ab, spielt Verus im gemeinsamen Modus und sagt das im Signalweg; der Windows-Mixer wandelt dann möglicherweise die Rate um. Windows ist weniger getestet als der Mac, und Berichte von echten DACs sind willkommen.</dd>
 </dl>
 </section><section id="data"><h2>Ihre Daten und Ihre Privatsphäre</h2>
-<p>Es gibt kein Konto und keine Telemetrie. Verus greift nur für zwei Dinge über Ihr eigenes Netzwerk hinaus, und beide steuern Sie selbst: Songtexte von lrclib.net, wenn der Schalter in den Einstellungen an ist, und Cover-Vorschläge von musicbrainz.org und coverartarchive.org, wenn Sie danach fragen.</p>
+<p>Es gibt kein Konto und keine Telemetrie. Verus greift nur für vier Dinge über Ihr eigenes Netzwerk hinaus, und jedes davon stoßen Sie selbst an: Songtexte von lrclib.net, wenn der Schalter in den Einstellungen an ist, Cover-Vorschläge von musicbrainz.org und coverartarchive.org, den Radiosender, den Sie starten, und die Sendersuche, die die eingegebenen Wörter an radio-browser.info sendet. Die <a href="privacy.de.html">Datenschutzseite</a> nennt die Einzelheiten.</p>
 <table>
 <tr><th></th><th>macOS</th><th>Windows</th></tr>
 <tr><td>Die App</td><td class="m">/Applications/Verus.app</td><td class="m">C:\Program Files\Verus</td></tr>
 <tr><td>Einstellungen, Bibliothek, Cover, Songtexte</td><td class="m">~/Library/Application Support/Verus/</td><td class="m">C:\Users\&lt;you&gt;\AppData\Roaming\Verus\</td></tr>
 </table>
-<p>Aktualisieren oder Deinstallieren der App lässt die zweite Zeile unberührt, also bleiben Bibliothek, Korrekturen und Einstellungen erhalten.</p>
+<p>Aktualisieren oder Deinstallieren der App lässt die zweite Zeile unberührt, also bleiben Bibliothek, Korrekturen und Einstellungen erhalten. Die Version aus dem Microsoft Store ist die Ausnahme: Windows bewahrt ihre Daten an einem eigenen Ort auf und entfernt sie, wenn die App deinstalliert wird.</p>
 </section><section id="trouble"><h2>Wenn etwas nicht stimmt</h2>
 <dl>
 <dt>Ein Track spielt etwas anderes, als seine Zeile sagt</dt><dd>Wählen Sie in der Zeile des Tracks Mehr, dann <b>Datei zeigen</b>, um die genaue Datei zu sehen, die Verus dafür spielt; der Bereich Signalweg zeigt die Datei, die gerade läuft. Stimmen beide überein, sind die Tags der Datei selbst falsch: Berichtigen Sie sie mit Bearbeiten. Fehlt die Datei eines Tracks, sagt Verus das jetzt und startet nicht an ihrer Stelle den nächsten Track.</dd>
@@ -264,6 +278,7 @@
 <dt>Kein Ton bei DSD</dt><dd>Der DAC nimmt vielleicht kein DoP an. Stellen Sie DSD in den Einstellungen auf In PCM umwandeln.</dd>
 <dt>Alben sind verschwunden</dt><dd>Alben auf einem nicht verbundenen Laufwerk treten beiseite und kehren zurück, wenn das Laufwerk wieder da ist.</dd>
 <dt>Ein Laufwerk kam unter einem anderen Buchstaben zurück</dt><dd>Unter Windows erkennt Verus das Laufwerk und verlegt den Bibliotheksordner von selbst auf den neuen Buchstaben, wobei Korrekturen, Cover und Playlists erhalten bleiben. Damit sich der Buchstabe gar nicht ändert, geben Sie dem Laufwerk in der Datenträgerverwaltung einen festen Buchstaben (Laufwerkbuchstaben und -pfade ändern).</dd>
+<dt>Ein Radiosender bleibt stumm</dt><dd>Sender verlegen ihre Streams hin und wieder. Suchen Sie den Sender mit Einen Sender finden erneut oder nehmen Sie seine aktuelle Stream-Adresse von der Website des Senders.</dd>
 <dt>Ein Cover ließ sich nicht herunterladen</dt><dd>Versuchen Sie es erneut oder wählen Sie einen anderen Vorschlag. Manche Einträge des Archivs sind sehr groß oder langsam.</dd>
 <dt>Eine neue Version sieht aus wie die alte</dt><dd>Ein älteres Verus läuft noch. Beenden Sie jedes Verus und starten Sie das neue. Die Einstellungen zeigen unter ihrer Überschrift die Version des Verus, das Sie vor sich haben.</dd>
 <dt>Das Telefon findet Verus nicht</dt><dd>Beide müssen im selben Netzwerk sein, und Verus muss auf jeder Schnittstelle lauschen (siehe oben). Andernfalls geben Sie die Adresse von Hand ein.</dd>

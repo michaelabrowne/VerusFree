@@ -6,7 +6,7 @@ A bit-perfect music player and library for macOS and Windows. Verus plays SACD r
 FLAC exactly as they were mastered, straight into your DAC, and tells you the moment anything
 in the chain would change a sample.
 
-Version 1.0 is free for personal use.
+Version 1.1 is free for personal use.
 
 Website: https://michaelabrowne.github.io/VerusFree/
 
@@ -19,7 +19,9 @@ The website, the user guide and the brochure are also in
 
 ## Download
 
-Installers are on the [Releases](../../releases) page.
+Installers are on the [Releases](../../releases) page. On Windows, Verus is also in the
+[Microsoft Store](https://apps.microsoft.com/detail/9P9JHJTKQH6D), which installs it and keeps it
+up to date.
 
 | System | File | Needs |
 |---|---|---|
@@ -38,6 +40,8 @@ Installers are on the [Releases](../../releases) page.
 - **A library for a real collection.** Artwork, corrections that survive rescans, merging of
   box sets, removable and network drives, folders watched for changes, one search across
   everything, lyrics, and an audio scan that measures each file's real bit depth and bandwidth.
+- **For everyday listening.** A parametric equaliser that reads AutoEq and Equalizer APO
+  files, internet radio, favourites and history, and playlists brought over from other players.
 - **In English, German, Spanish and French.**
 - **Any browser on your network is a remote**, or a player of its own.
 
@@ -57,14 +61,18 @@ replaces an earlier version and leaves your library as it is. Or open the disk i
 and drag Verus to Applications. Both are signed with an Apple Developer ID and notarised by
 Apple, so they open like any other download.
 
-**Windows.** Run the installer. It is not yet signed, so SmartScreen shows "Windows protected
-your PC": choose More info, then Run anyway.
+**Windows.** Install Verus from the [Microsoft Store](https://apps.microsoft.com/detail/9P9JHJTKQH6D),
+or run the installer from the Releases page. The installer is not yet signed, so SmartScreen
+shows "Windows protected your PC": choose More info, then Run anyway. The two keep separate
+libraries and settings, so keep one of them.
 
 ## Privacy
 
 No account and no telemetry. The only requests Verus makes beyond your own network are
-lyrics lookups for tracks that carry none (LRCLIB; a switch in Settings turns them off) and
-the cover searches you ask for (MusicBrainz and the Cover Art Archive).
+lyrics lookups for tracks that carry none (LRCLIB; a switch in Settings turns them off), the
+cover searches you ask for (MusicBrainz and the Cover Art Archive), the radio station you
+start, and the station search, which sends the words you type to radio-browser.info. The
+[privacy page](https://michaelabrowne.github.io/VerusFree/privacy.html) has the detail.
 
 ## Feedback
 
