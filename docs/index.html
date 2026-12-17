@@ -164,6 +164,9 @@
   .dl .name { font-family: var(--display); font-weight: 600; font-size: 17px; }
   .dl .name small { display: block; font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--text-3); margin-top: 4px; }
   .dl p { color: var(--text-2); font-size: 14px; }
+  .dl .also { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 13px; }
+  .dl .also a { color: var(--text-3); }
+  .dl .also a:hover { color: var(--amber); }
   .dl .btn { justify-self: start; white-space: nowrap; }
   .dl .get { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 204px; }
   .dl .get .btn { align-self: stretch; justify-content: center; }
@@ -355,6 +358,17 @@
             <a class="btn primary" href="https://apps.microsoft.com/detail/9P9JHJTKQH6D">Get it from the Microsoft Store</a>
             <a class="btn" href="https://github.com/michaelabrowne/VerusFree/releases/latest" data-asset="-setup.exe">Download the setup program</a>
             <span class="ver">Latest release</span>
+          </div>
+        </div>
+        <div class="dl">
+          <div class="name">User guide<small>PDF, to read or print</small></div>
+          <div>
+            <p>How to install Verus, add your music, play it and put the library right. It is also <a href="guide.html">here as a web page</a>, and as a PDF in each language:</p>
+            <p class="also" data-keep><a data-lang download href="Verus-user-guide.pdf">English</a> <a data-lang download href="Verus-user-guide.de.pdf">Deutsch</a> <a data-lang download href="Verus-user-guide.es.pdf">Español</a> <a data-lang download href="Verus-user-guide.fr.pdf">Français</a></p>
+          </div>
+          <div class="get">
+            <a class="btn primary" download href="Verus-user-guide.pdf">Download the user guide</a>
+            <a class="btn" download href="Verus-brochure.pdf">Download the brochure</a>
           </div>
         </div>
       </div>

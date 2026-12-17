@@ -34,6 +34,9 @@
   .langs a { color: var(--text-3); text-decoration: none; }
   .langs a:hover { color: var(--amber); }
   @media print { .langs { display: none; } }
+  .pdf { font-size: 13px; margin-top: 10px; }
+  .pdf a { color: var(--amber); }
+  @media print { .pdf { display: none; } }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 24px 80px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; }
   nav { position: sticky; top: 24px; align-self: start; font-size: 14px; }
   nav ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
@@ -101,6 +104,7 @@
   <h1>User guide</h1>
   <p class="lede">How to install Verus, add your music, play it bit for bit and put the library right.</p>
   <p class="version">For version 1.1.0 on macOS and Windows</p>
+  <p class="pdf"><a download href="Verus-user-guide.pdf">Download this guide as a PDF</a></p>
   <div class="langs" data-keep><a data-lang href="guide.html">English</a><a data-lang href="guide.de.html">Deutsch</a><a data-lang href="guide.es.html">Español</a><a data-lang href="guide.fr.html">Français</a></div>
 </header>
 <div class="wrap">

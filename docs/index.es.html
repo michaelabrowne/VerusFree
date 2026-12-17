@@ -165,6 +165,9 @@
   .dl .name { font-family: var(--display); font-weight: 600; font-size: 17px; }
   .dl .name small { display: block; font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--text-3); margin-top: 4px; }
   .dl p { color: var(--text-2); font-size: 14px; }
+  .dl .also { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 13px; }
+  .dl .also a { color: var(--text-3); }
+  .dl .also a:hover { color: var(--amber); }
   .dl .btn { justify-self: start; white-space: nowrap; }
   .dl .get { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 204px; }
   .dl .get .btn { align-self: stretch; justify-content: center; }
@@ -327,6 +330,14 @@
 <div class="name">Windows<small>Windows 10 y 11, 64 bits</small></div>
 <p>Desde Microsoft Store, que instala Verus y lo mantiene al día, o como programa de instalación; ambos reproducen mediante WASAPI en modo exclusivo. El programa de instalación todavía no está firmado, así que SmartScreen pide «Más información, Ejecutar de todas formas» la primera vez.</p>
 <div class="get"><a class="btn primary" href="https://apps.microsoft.com/detail/9P9JHJTKQH6D">Obtener en Microsoft Store</a> <a class="btn" data-asset="-setup.exe" href="https://github.com/michaelabrowne/VerusFree/releases/latest">Descargar el instalador</a> <span class="ver">Última versión</span></div>
+</div>
+<div class="dl">
+<div class="name">Guía de usuario<small>PDF, para leer o imprimir</small></div>
+<div>
+<p>Cómo instalar Verus, añadir tu música, reproducirla y poner en orden la biblioteca. La guía también está <a href="guide.es.html">aquí como página web</a>, y en PDF en cada idioma:</p>
+<p class="also" data-keep=""><a data-lang="" download="" href="Verus-user-guide.pdf">English</a> <a data-lang="" download="" href="Verus-user-guide.de.pdf">Deutsch</a> <a data-lang="" download="" href="Verus-user-guide.es.pdf">Español</a> <a data-lang="" download="" href="Verus-user-guide.fr.pdf">Français</a></p>
+</div>
+<div class="get"><a class="btn primary" download="" href="Verus-user-guide.es.pdf">Descargar la guía</a> <a class="btn" download="" href="Verus-brochure.es.pdf">Descargar el folleto</a></div>
 </div>
 </div>
 <p class="fine">La versión 1.1 de las aplicaciones se puede usar gratis con fines personales y no se puede redistribuir; las condiciones completas están en la licencia que acompaña a cada descarga. Verus sale de tu propia red solo para cuatro cosas, y cada una la pides tú: letras de lrclib.net mientras ese interruptor esté activado, sugerencias de carátulas de MusicBrainz, la emisora de radio que inicias y la búsqueda de una. No hay telemetría; la <a href="privacy.es.html">página de privacidad</a> da el detalle.</p>
